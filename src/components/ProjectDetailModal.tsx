@@ -126,6 +126,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         return { role: 'INBOX TRIAGE & SUMMARIZATION', type: 'AUTONOMOUS DAEMON', status: 'BUILT' };
       case 7:
         return { role: 'OPERATIONS AUTOMATION', type: 'COMMUNITY WORKFLOW ENGINE', status: 'BUILT' };
+      case 9:
+        return { role: 'CONVERSATION DESIGN + AUTOMATION', type: 'ENQUIRY RESPONSE SYSTEM', status: 'DEMO' };
       default:
         return { role: 'SYSTEM DESIGN + AUTOMATION', type: `${project.category.toUpperCase()} SYSTEM`, status: 'BUILT' };
     }

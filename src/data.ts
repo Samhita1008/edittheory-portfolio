@@ -141,6 +141,67 @@ export const PROJECTS: Project[] = [
     tags: ['React + TypeScript', 'n8n Orchestration', 'Groq', 'Google Sheets CRM', 'Gmail API', 'Full-Stack Product']
   },
   {
+    id: 'project-enquiry-assistant',
+    agentNumber: 9,
+    title: 'Enquiry Assistant (demo)',
+    category: 'Enquiry Response',
+    badge: 'Demo on Telegram',
+    codeAvailabilityNote: 'Workflow file private (on request)',
+    demoModeNote: 'Built and tested on sample data. The demo runs on Telegram. A WhatsApp version is the next step and needs the WhatsApp Business API set up first. Not piloted with a real business yet.',
+    oneLiner: 'Replies to a new enquiry straight away, answers common doubts from approved business information, books a call, and keeps a manager in control from a second bot.',
+    description: 'An n8n workflow that answers customer enquiries instantly, including after office hours, books a call on the calendar, and gives the team a manager bot to stay in control.',
+    overview: 'An enquiry sent after office hours often waits until the next morning, and by then the customer has asked someone else. This assistant replies at once in a natural tone, answers common doubts and objections from a Business Knowledge sheet the business approves, and books a call. Every enquiry is logged to a leads sheet, and a separate manager bot lets the team see what came in and step in. Anything outside the approved information goes to a person.',
+    howItWorks: [
+      {
+        step: '01',
+        title: 'INSTANT REPLY',
+        description: 'A customer messages the client bot. It replies straight away in a natural tone, at any hour.'
+      },
+      {
+        step: '02',
+        title: 'APPROVED ANSWERS',
+        description: 'Common doubts and objections are answered from a Business Knowledge sheet that the business controls. Anything it does not cover goes to the team.'
+      },
+      {
+        step: '03',
+        title: 'BOOKING',
+        description: 'The assistant offers a time and books the call on the calendar.'
+      },
+      {
+        step: '04',
+        title: 'LEAD LOG AND MANAGER BOT',
+        description: 'Each enquiry is saved to a leads sheet. The manager bot shows the team what came in so a person can step in at any point.'
+      }
+    ],
+    technologyLine: 'n8n · Google Sheets · Google Calendar · Telegram',
+    githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
+    liveUrl: '/projects.html',
+    images: [],
+    mockupSlides: [
+      {
+        title: 'Instant Reply',
+        description: 'The client bot answers a new enquiry straight away, including outside office hours.',
+        metrics: 'Replies at any hour'
+      },
+      {
+        title: 'Approved Answers Only',
+        description: 'Doubts and objections are answered from a Business Knowledge sheet the business approves. Everything else goes to a person.',
+        metrics: 'Business-controlled'
+      },
+      {
+        title: 'Call Booking',
+        description: 'Books a call on the calendar from inside the chat.',
+        metrics: 'Enquiry to booked call'
+      },
+      {
+        title: 'Manager Bot',
+        description: 'A second bot shows the team each enquiry so they can step in.',
+        metrics: 'Human in control'
+      }
+    ],
+    tags: ['n8n', 'Google Sheets', 'Google Calendar', 'Telegram']
+  },
+  {
     id: 'project-rwa-society',
     agentNumber: 7,
     title: 'RWA Complaint and Vendor Coordination',
