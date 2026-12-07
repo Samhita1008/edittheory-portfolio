@@ -173,7 +173,7 @@ export const PROJECTS: Project[] = [
         description: 'Each enquiry is saved to a leads sheet. The manager bot shows the team what came in so a person can step in at any point.'
       }
     ],
-    technologyLine: 'n8n · Google Sheets · Google Calendar · Telegram',
+    technologyLine: 'n8n · Groq · Google Sheets · Google Calendar · Telegram',
     githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
     liveUrl: '/projects.html',
     images: [],
@@ -199,7 +199,7 @@ export const PROJECTS: Project[] = [
         metrics: 'Human in control'
       }
     ],
-    tags: ['n8n', 'Google Sheets', 'Google Calendar', 'Telegram']
+    tags: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'Telegram']
   },
   {
     id: 'project-rwa-society',
