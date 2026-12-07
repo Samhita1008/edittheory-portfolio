@@ -176,7 +176,34 @@ export const PROJECTS: Project[] = [
     technologyLine: 'n8n · Groq · Google Sheets · Google Calendar · Telegram',
     githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
     liveUrl: '/projects.html',
-    images: [],
+    images: ['/images/agent9-client-bot.png'],
+    outputImages: [
+      {
+        url: '/images/agent9-client-bot.png',
+        title: 'Client Bot',
+        caption: 'The customer asks about a discount and complains. The assistant stays calm, makes no promises and brings the team in.'
+      },
+      {
+        url: '/images/agent9-manager-bot.png',
+        title: 'Manager Bot',
+        caption: 'The manager sees what the customer said and what the assistant replied, and answers from here. The reply reaches the customer.'
+      },
+      {
+        url: '/images/agent9-workflow.png',
+        title: 'n8n Workflow',
+        caption: 'One workflow handles the customer, the manager, booking and the follow-up.'
+      },
+      {
+        url: '/images/agent9-demo-leads.png',
+        title: 'Demo Leads Sheet',
+        caption: 'Every enquiry is logged with its stage and the full conversation. Sample data.'
+      },
+      {
+        url: '/images/agent9-business-knowledge.png',
+        title: 'Business Knowledge Sheet',
+        caption: 'The only information the assistant answers from. The business edits it. Sample data.'
+      }
+    ],
     mockupSlides: [
       {
         title: 'Instant Reply',
