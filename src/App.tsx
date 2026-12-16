@@ -10,7 +10,6 @@ import ClientPortal from './components/ClientPortal';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import HeroZoom, { STAGE_STOPS, scrollToStage } from './components/HeroZoom';
-import { FloatingDetails } from './components/Effects';
 
 const LOGO = '/images/Edit Theory.png';
 
@@ -315,7 +314,6 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#6C151E] font-sans text-[#F5DABF]">
       <ScrollBar />
-      <FloatingDetails />
       {/* NAV */}
       <nav className="fixed inset-x-0 top-0 z-50 mix-blend-normal">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
