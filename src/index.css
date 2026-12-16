@@ -193,3 +193,31 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 .portal-light [class*="bg-zinc-9"] input { background:#FCF2E6; color:#3b0b11; }
 .portal-light h1, .portal-light h2, .portal-light h3, .portal-light h4 { color:#6C151E !important; -webkit-text-fill-color:#6C151E; }
 .portal-light [class*="bg-zinc-9"] h1, .portal-light [class*="bg-zinc-9"] h2, .portal-light [class*="bg-zinc-9"] h3, .portal-light [class*="bg-zinc-9"] h4 { color:#F5DABF !important; -webkit-text-fill-color:#F5DABF; }
+
+/* Soft cursor-following light: a background atmosphere, not a decorative overlay. */
+.cursor-atmosphere {
+  --cursor-x: 50%;
+  --cursor-y: 42%;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(560px circle at var(--cursor-x) var(--cursor-y),
+      rgba(255, 239, 220, 0.105) 0%,
+      rgba(245, 218, 191, 0.052) 30%,
+      rgba(245, 218, 191, 0.018) 52%,
+      transparent 72%);
+  mix-blend-mode: screen;
+  transition: opacity 900ms ease;
+  will-change: background;
+}
+.cursor-atmosphere--active { opacity: 0.72; }
+@media (hover: none), (pointer: coarse) {
+  .cursor-atmosphere { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-atmosphere { display: none; }
+}
+
