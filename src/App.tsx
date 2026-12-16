@@ -7,6 +7,7 @@ import ClientPortal from './components/ClientPortal';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import HeroZoom, { STAGE_STOPS, scrollToStage } from './components/HeroZoom';
+import NetworkBackground from './components/NetworkBackground';
 
 const LOGO = '/images/Edit Theory.png';
 
@@ -599,8 +600,9 @@ export default function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq-section" className="bg-[#6C151E] px-4 py-24 sm:px-8">
-        <div className="mx-auto max-w-3xl">
+      <section id="faq-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 sm:px-8">
+        <NetworkBackground />
+        <div className="relative z-10 mx-auto max-w-3xl">
           <p className="text-base text-[#F5DABF]">Frequently Asked Questions</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Clear Answers on Automation.</RevealLine></h2>
           <p className="mt-4 text-base text-[#F5DABF]/75">
