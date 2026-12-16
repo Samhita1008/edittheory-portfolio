@@ -324,3 +324,23 @@ export function ProcessConnectLine() {
     </div>
   );
 }
+
+
+// Quiet, palette-aware linework that drifts behind the portfolio content.
+export function FloatingDetails() {
+  return (
+    <div className="ambient-details" aria-hidden="true">
+      <span className="ambient-mark ambient-mark--cream ambient-mark--one" />
+      <span className="ambient-mark ambient-mark--ink ambient-mark--two" />
+      <span className="ambient-mark ambient-mark--cream ambient-mark--three" />
+      <span className="ambient-mark ambient-mark--ink ambient-mark--four" />
+      <span className="ambient-mark ambient-mark--cream ambient-mark--five" />
+      <span className="ambient-mark ambient-mark--ink ambient-mark--six" />
+      <span className="ambient-orbit ambient-orbit--cream ambient-orbit--one" />
+      <span className="ambient-orbit ambient-orbit--ink ambient-orbit--two" />
+      <span className="ambient-orbit ambient-orbit--cream ambient-orbit--three" />
+      <span className="ambient-cross ambient-cross--one" />
+      <span className="ambient-cross ambient-cross--two" />
+    </div>
+  );
+}
