@@ -1,8 +1,11 @@
-import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, MotionValue, motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, ChevronDown, ExternalLink, FileText, Github, Instagram, Linkedin, Lock, Mail, Send } from 'lucide-react';
 import { CLIENT_TIERS, PROCESS_STEPS, PROJECTS, SERVICES } from './data';
-import { Project } from './types';
+import { BUILDS, DEMOS, getVideoUrl } from './showcase';
+import { Project, ShowcaseEntry } from './types';
+import { ShowcaseDetail, ShowcaseSection } from './components/Showcase';
+import { VideoModal } from './components/VideoPlayer';
 import ClientPortal from './components/ClientPortal';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
@@ -250,8 +253,8 @@ function ProcessStory() {
 
 export default function App() {
   const stageRef = useRef<HTMLElement>(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [selectedEntry, setSelectedEntry] = useState<ShowcaseEntry | null>(null);
+  const [videoEntry, setVideoEntry] = useState<ShowcaseEntry | null>(null);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [viewerOpen, setViewerOpen] = useState(false);
@@ -293,24 +296,6 @@ export default function App() {
     setViewerOpen(true);
   };
 
-  const allTags = useMemo(() => {
-    const tags = new Set<string>();
-    PROJECTS.forEach((p) => p.tags.forEach((t) => tags.add(t)));
-    return Array.from(tags);
-  }, []);
-
-  const filtered = useMemo(() => {
-    const q = searchTerm.toLowerCase().trim();
-    return PROJECTS.filter((p) => {
-      const s =
-        p.title.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q));
-      return s && (selectedTag ? p.tags.includes(selectedTag) : true);
-    });
-  }, [searchTerm, selectedTag]);
-
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setFormSubmitted(true);
@@ -341,7 +326,8 @@ export default function App() {
             <button type="button" className={`${navLink} hidden sm:block`} onClick={() => scrollToStage(stageRef, STAGE_STOPS.about)}>
               About
             </button>
-            <a href="#projects-section" className={navLink}>Systems Built</a>
+            <a href="#demos-section" className={navLink}>Demos</a>
+            <a href="#projects-section" className={navLink}>Projects</a>
             <a href="#process-section" className={`${navLink} hidden sm:block`}>Work Process</a>
             <a href="#client-portal-section" className={`${navLink} hidden md:block`}>Portal Space</a>
             <a href="#contact-section" className="whitespace-nowrap rounded-sm bg-[#F5DABF] px-4 py-1.5 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
@@ -359,167 +345,29 @@ export default function App() {
       <ServiceBand />
       <BuildSection />
 
+      {/* DEMOS */}
+      <ShowcaseSection
+        id="demos-section"
+        bg="#6C151E"
+        eyebrow="Demos"
+        heading="Five end-to-end systems."
+        intro="One system per business type. Each is designed as five connected workflows with AI at two or more stages, a person approving before anything risky goes out, a data store, and an owner report. Every card says plainly how far it has got."
+        entries={DEMOS}
+        onOpen={setSelectedEntry}
+        onWatch={(e) => setVideoEntry(e)}
+      />
+
       {/* PROJECTS */}
-      <section id="projects-section" className="bg-[#6C151E] px-4 pb-24 pt-6 sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 pt-16">
-            <p className="text-base text-[#F5DABF]">Strategic Case Studies</p>
-            <h2 className="mt-2 font-display text-[clamp(2.2rem,6vw,5rem)] font-bold leading-[0.98] tracking-tight"><RevealLine>Systems Design &amp; Mechanics</RevealLine></h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#F5DABF]/80">
-              Production-grade systems engineering: architecture blueprints, orchestration logic, and end-to-end automation.
-            </p>
-          </div>
-          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter systems by tag">
-              <button
-                type="button"
-                onClick={() => setSelectedTag(null)}
-                aria-pressed={selectedTag === null}
-                className={`rounded-sm border px-3 py-1 text-sm transition ${selectedTag === null ? 'border-[#F5DABF] bg-[#F5DABF] text-[#6C151E]' : 'border-[#F5DABF]/25 text-[#F5DABF]/80 hover:border-[#F5DABF]'}`}
-              >
-                All
-              </button>
-              {allTags.slice(0, 8).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setSelectedTag(selectedTag === t ? null : t)}
-                  aria-pressed={selectedTag === t}
-                  className={`rounded-sm border px-3 py-1 text-sm transition ${selectedTag === t ? 'border-[#F5DABF] bg-[#F5DABF] text-[#6C151E]' : 'border-[#F5DABF]/25 text-[#F5DABF]/80 hover:border-[#F5DABF]'}`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <label className="relative block md:w-64">
-              <span className="sr-only">Search systems</span>
-              <input
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search systems"
-                className="w-full rounded-sm border border-[#F5DABF]/25 bg-transparent px-4 py-2 text-sm text-[#F5DABF] placeholder:text-[#F5DABF]/45 focus:border-[#F5DABF]"
-              />
-            </label>
-          </div>
-
-          {filtered.length === 0 && (
-            <div className="mx-auto max-w-sm rounded-sm border border-[#F5DABF]/20 p-8 text-center text-sm text-[#F5DABF]/70">
-              No results found matching your active tags or search terms.
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchTerm('');
-                  setSelectedTag(null);
-                }}
-                className="mt-3 block w-full text-[#F5DABF] underline"
-              >
-                Clear filters
-              </button>
-            </div>
-          )}
-
-          <div>
-            {filtered.map((proj) => (
-              <motion.article
-                key={proj.id}
-                id={proj.id}
-                className="group relative grid gap-5 py-9 md:grid-cols-[88px_minmax(0,1fr)_auto] md:gap-8"
-              >
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px origin-left bg-[#F5DABF]/30"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, margin: '-10% 0px' }}
-                  transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
-                />
-                <span className="font-anton text-5xl leading-none text-[#F5DABF] md:text-6xl" aria-label={`Agent ${proj.agentNumber}`}>
-                  {String(proj.agentNumber).padStart(2, '0')}
-                </span>
-
-                <div className="min-w-0 space-y-3">
-                  <p className="text-sm text-[#F5DABF]/65">
-                    {proj.category}
-                    {proj.badge ? ` — ${proj.badge}` : ''}
-                  </p>
-                  <h3>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(proj)}
-                      className="text-left font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-tight transition-colors group-hover:text-[#F5DABF]"
-                    >
-                      {proj.title}
-                    </button>
-                  </h3>
-                  {proj.engagementNote && (
-                    <p className="inline-block rounded-sm bg-[#F5DABF]/15 px-3 py-1 text-sm text-[#F5DABF]">{proj.engagementNote}</p>
-                  )}
-                  <p className="max-w-3xl text-base leading-relaxed text-[#F5DABF]/85">{proj.description}</p>
-                  <p className="text-sm text-[#F5DABF]/60">{proj.tags.join(', ')}</p>
-                </div>
-
-                <div className="flex flex-col gap-3 md:items-end md:justify-between">
-                  {proj.isFlagship ? (
-                    <div className="flex flex-wrap items-center gap-3">
-                      {proj.liveUrl && (
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-sm bg-[#F5DABF] px-4 py-2 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]"
-                        >
-                          Live Demo <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(proj)}
-                        className="inline-flex items-center gap-2 py-1 text-sm font-semibold transition hover:text-[#F5DABF]"
-                      >
-                        Case Study <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(proj)}
-                      className="inline-flex items-center gap-2 py-1 text-sm font-semibold transition hover:text-[#F5DABF]"
-                    >
-                      View System <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
-                    </button>
-                  )}
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#F5DABF]/65">
-                    {proj.githubUrl && (
-                      <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-[#F5DABF]">
-                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        {proj.isFlagship ? 'Case Study / Code' : proj.codeAvailabilityNote ? 'GitHub' : 'Workflow / Code'}
-                      </a>
-                    )}
-                    {!proj.isFlagship && !proj.githubUrl && proj.notionUrl && (
-                      <a href={proj.notionUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-[#F5DABF]">
-                        <FileText className="h-3.5 w-3.5" aria-hidden="true" /> Project &amp; architecture
-                      </a>
-                    )}
-                    {proj.codeAvailabilityNote && (
-                      <span className="inline-flex items-center gap-1">
-                        <Lock className="h-3.5 w-3.5" aria-hidden="true" />{' '}
-                        {proj.codeAvailabilityNote.includes('request') && !proj.codeAvailabilityNote.includes('Workflow')
-                          ? 'Available on request'
-                          : proj.codeAvailabilityNote}
-                      </span>
-                    )}
-                    {proj.loomUrl && (
-                      <a href={proj.loomUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#F5DABF]">
-                        Loom
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-
-          {/* GitHub spotlight */}
+      <ShowcaseSection
+        id="projects-section"
+        bg="#0F3D3A"
+        eyebrow="Projects"
+        heading="Larger builds."
+        intro="Bigger systems built and tested end to end. None is claimed as a client deployment. Each card states what was tested and what is still simulated."
+        entries={BUILDS}
+        onOpen={setSelectedEntry}
+        onWatch={(e) => setVideoEntry(e)}
+      >
           <div className="mt-12 rounded-sm bg-[#8c2a35] p-7 sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl space-y-3">
@@ -541,8 +389,7 @@ export default function App() {
               </a>
             </div>
           </div>
-        </div>
-      </section>
+      </ShowcaseSection>
 
       {/* PROCESS (pinned, silhouette lights up) */}
       <ProcessStory />
@@ -755,7 +602,8 @@ export default function App() {
           <span>© 2025 - 2026. AI Automation for D2C Brands &amp; Local Businesses.</span>
           <div className="flex items-center gap-5">
             <a href="#about-section" className="hover:text-[#F5DABF]">About</a>
-            <a href="#projects-section" className="hover:text-[#F5DABF]">Systems Built</a>
+            <a href="#demos-section" className="hover:text-[#F5DABF]">Demos</a>
+            <a href="#projects-section" className="hover:text-[#F5DABF]">Projects</a>
             <a href="#process-section" className="hover:text-[#F5DABF]">Work Process</a>
             <a href="#contact-section" className="hover:text-[#F5DABF]">Contact</a>
           </div>
@@ -768,6 +616,16 @@ export default function App() {
         </div>
       </footer>
 
+      <ShowcaseDetail
+        entry={selectedEntry}
+        onClose={() => setSelectedEntry(null)}
+        onWatch={(e) => setVideoEntry(e)}
+        onOpenLegacy={(id) => {
+          const found = PROJECTS.find((p) => p.id === id);
+          if (found) setSelectedProject(found);
+        }}
+      />
+      <VideoModal src={videoEntry ? getVideoUrl(videoEntry.id) : null} title={videoEntry?.title ?? ''} onClose={() => setVideoEntry(null)} />
       <ProjectDetailModal
         project={selectedProject}
         allProjects={PROJECTS}

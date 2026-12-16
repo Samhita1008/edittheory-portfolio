@@ -72,3 +72,42 @@ export interface AuthState {
   } | null;
   accessToken: string | null;
 }
+
+/** How far a build has actually got. Shown on every card so nothing is overstated. */
+export type BuildStatus = 'completed' | 'in-progress' | 'concept';
+
+export type StageState = 'built' | 'planned';
+
+export type TriggerKind = 'Webhook' | 'Schedule' | 'Chat message' | 'Form' | 'Email' | 'Sheet change' | 'Manual';
+
+export interface ShowcaseWorkflow {
+  name: string;
+  trigger: TriggerKind;
+  /** What this workflow does, in one or two plain sentences. */
+  does: string;
+  ai?: string;
+  state: StageState;
+}
+
+export interface ShowcaseEntry {
+  /** Also the video file name: src/videos/<id>.mp4 */
+  id: string;
+  kind: 'demo' | 'project';
+  number: number;
+  title: string;
+  category: string;
+  status: BuildStatus;
+  oneLiner: string;
+  problem: string;
+  /** Plain statement of where this build is and where it is not. */
+  honestyNote: string;
+  workflows: ShowcaseWorkflow[];
+  humanApproval: string;
+  dataStore: string;
+  ownerView: string;
+  stack: string[];
+  /** Id of an existing case study in PROJECTS, if one exists. */
+  legacyId?: string;
+  githubUrl?: string;
+  liveUrl?: string;
+}
