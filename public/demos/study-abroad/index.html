@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Abroad Webinar Demo | Edit Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --bg1:#fbeedd; --bg2:#F5DABF;
+    --navy:#6C151E; --blue:#6C151E; --blue2:#8c2a35; --sky:#A8382C;
+    --muted:#8a5a5f; --line:rgba(108,21,30,.2);
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; background:var(--bg2); }
+  body { margin:0; min-height:100vh; background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%) no-repeat; color:var(--navy); font-family:var(--sans); overflow-x:hidden; }
+
+  /* logo watermark: the image file is used exactly as supplied. Only its position and opacity move. */
+  .markpos { position:fixed; inset:0; z-index:0; display:grid; align-items:center; justify-items:end; overflow:hidden; pointer-events:none; mix-blend-mode:multiply; }
+  .mark { width:min(86vmin,880px); margin-right:13vw; will-change:transform; }
+  .mark img { display:block; width:100%; height:auto; opacity:.09; clip-path:inset(0 1.9% 0.6% 0); animation:drift 18s ease-in-out infinite, breathe 10s ease-in-out infinite; }
+  @keyframes drift { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-20px); } }
+  @keyframes breathe { 0%,100% { opacity:.075; } 50% { opacity:.118; } }
+
+  .markpos, #vx-logo { display:none !important; }
+  #bg { position:fixed; left:0; top:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  .page { position:relative; z-index:1; }
+
+  /* nav */
+  .nav { max-width:1180px; margin:0 auto; padding:22px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { font-family:var(--serif); font-size:28px; font-weight:600; color:var(--navy); text-decoration:none; letter-spacing:.2px; }
+  .brand small { font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-left:10px; font-weight:400; }
+  .nav nav { display:flex; align-items:center; gap:26px; }
+  .nav a.link { color:var(--muted); text-decoration:none; font-size:15px; transition:color .2s; }
+  .nav a.link:hover { color:var(--navy); }
+  .pill { background:var(--blue); color:#fff; text-decoration:none; font-weight:600; font-size:15px; padding:12px 22px; border-radius:999px; transition:background .2s; }
+  .pill:hover { background:var(--navy); }
+
+  /* hero */
+  .hero { max-width:1180px; margin:0 auto; padding:56px 28px 84px; display:grid; grid-template-columns:1.15fr .85fr; gap:64px; align-items:center; }
+  .label { font-family:var(--mono); font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-family:var(--serif); font-weight:500; font-size:clamp(42px,6.2vw,80px); line-height:1.02; letter-spacing:-.5px; margin:16px 0 22px; color:var(--navy); }
+  h1 em { display:block; font-style:italic; color:var(--blue2); font-weight:500; }
+  h1 .ln { display:block; overflow:hidden; padding-bottom:.08em; }
+  h1 .ln > span { display:block; animation:rise .9s cubic-bezier(.2,.7,.2,1) 1.6s both; }
+  h1 .ln:nth-child(2) > span { animation-delay:1.74s; }
+  @keyframes rise { from { transform:translateY(108%); } to { transform:translateY(0); } }
+  .lead { font-size:19px; line-height:1.7; color:var(--muted); max-width:520px; margin:0 0 34px; }
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); max-width:600px; }
+  .fact { padding:18px 18px 0 0; }
+  .fact + .fact { padding-left:18px; border-left:1px solid var(--line); }
+  .fact b { display:block; font-family:var(--serif); font-weight:500; font-size:34px; line-height:1.1; margin:8px 0 6px; color:var(--navy); }
+  .fact span.t { font-size:13.5px; line-height:1.5; color:var(--muted); }
+
+  /* form */
+  .form { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:22px; padding:30px; backdrop-filter:blur(3px); box-shadow:0 30px 60px -40px rgba(11,42,99,.45); }
+  .form h2 { font-family:var(--serif); font-weight:500; font-size:34px; margin:10px 0 6px; color:var(--navy); }
+  .form p.sm { margin:0 0 22px; font-size:14.5px; color:var(--muted); }
+  label { display:block; font-weight:600; font-size:13.5px; margin:0 0 7px; color:var(--navy); }
+  .hint { font-weight:400; color:var(--muted); }
+  input[type=text], input[type=tel], input[type=email] { width:100%; padding:14px 16px; font-size:16px; font-family:var(--sans); color:var(--navy); background:rgba(255,255,255,.92); border:1px solid rgba(108,21,30,.26); border-radius:12px; margin-bottom:16px; transition:border-color .2s, box-shadow .2s; }
+  input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(140,42,53,.15); }
+  .consent { display:flex; gap:11px; align-items:flex-start; margin:2px 0 22px; }
+  .consent input { margin-top:3px; width:18px; height:18px; flex:none; accent-color:var(--blue); }
+  .consent label { font-weight:400; font-size:13px; line-height:1.55; color:var(--muted); margin:0; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:16px; font-family:var(--sans); font-size:17px; font-weight:600; color:#fff; background:var(--blue); border:0; border-radius:999px; cursor:pointer; transition:background .2s, transform .25s ease-out; will-change:transform; }
+  .btn:hover { background:var(--navy); }
+  .btn:disabled { opacity:.7; cursor:wait; }
+  .trap { position:absolute; left:-9999px; height:0; overflow:hidden; }
+
+  /* how it works */
+  .how { max-width:1180px; margin:0 auto; padding:24px 28px 96px; }
+  .how h3 { font-family:var(--serif); font-weight:500; font-size:clamp(32px,4vw,48px); margin:12px 0 34px; color:var(--navy); }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+  .step { padding:26px 26px 8px 0; }
+  .step + .step { padding-left:26px; border-left:1px solid var(--line); }
+  .step .n { font-family:var(--mono); font-size:13px; letter-spacing:.14em; color:var(--blue2); }
+  .step h4 { font-family:var(--serif); font-weight:500; font-size:28px; margin:10px 0 10px; color:var(--navy); }
+  .step p { margin:0; font-size:15.5px; line-height:1.65; color:var(--muted); }
+
+  footer { border-top:1px solid var(--line); text-align:center; padding:26px 16px 40px; font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+
+  .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  .js .reveal.in { opacity:1; transform:none; }
+
+  /* cursor ring, desktop only */
+  .ring { position:fixed; left:0; top:0; width:34px; height:34px; margin:-17px 0 0 -17px; border:1.5px solid var(--blue2); border-radius:50%; pointer-events:none; z-index:60; opacity:0; transition:width .2s, height .2s, margin .2s, opacity .25s, background .2s; }
+  .ring.on { opacity:.8; }
+  .ring.big { width:60px; height:60px; margin:-30px 0 0 -30px; background:rgba(140,42,53,.08); }
+
+  @media (max-width:900px) {
+    .markpos { align-items:start; justify-items:center; }
+    .mark { width:118vw; margin:10vh 0 0 0; }
+    .hero { grid-template-columns:1fr; gap:40px; padding-top:28px; padding-bottom:56px; }
+    .nav a.link { display:none; }
+    .brand small { display:none; }
+    .facts { grid-template-columns:1fr; border-top:0; }
+    .fact, .fact + .fact { padding:16px 0; border-left:0; border-top:1px solid var(--line); }
+    .steps { grid-template-columns:1fr; border-top:0; }
+    .step, .step + .step { padding:22px 0; border-left:0; border-top:1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    h1 .ln > span { animation:none; }
+    .mark img { animation:none; opacity:.09; }
+    .js .reveal { opacity:1; transform:none; transition:none; }
+  }
+
+  /* opening loader, 2 seconds. Logo only fades, never altered */
+  #vx-load { display:none; }
+  .js #vx-load { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:linear-gradient(180deg,var(--bg1),var(--bg2)); animation:vxLift .5s cubic-bezier(.7,0,.2,1) 1.5s forwards; }
+  .vx-rule { position:absolute; background:var(--blue2); opacity:.3; animation:vxRule 1.2s cubic-bezier(.2,.7,.2,1) both; }
+  .vx-h { height:1px; width:22vw; transform-origin:left; --a:scaleX(0); }
+  .vx-v { width:1px; height:22vh; transform-origin:top; --a:scaleY(0); }
+  .vx-core { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 24px; }
+  .vx-core img { width:min(34vmin,210px); height:auto; mix-blend-mode:multiply; clip-path:inset(0 1.9% 4% 0); animation:vxFade .7s ease both; }
+  .vx-name { font-family:var(--serif); font-weight:600; font-size:38px; margin-top:14px; animation:vxUp .7s ease .2s both; }
+  .vx-sub { font-family:var(--mono); font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:var(--muted); margin-top:4px; animation:vxUp .7s ease .35s both; }
+  .vx-track { width:200px; height:1px; margin-top:28px; background:var(--line); }
+  .vx-track i { display:block; height:100%; background:var(--blue); transform-origin:left; animation:vxBar 1.45s cubic-bezier(.6,0,.3,1) both; }
+  @keyframes vxRule { from { transform:var(--a); } }
+  @keyframes vxFade { from { opacity:0; } }
+  @keyframes vxUp { from { opacity:0; transform:translateY(12px); } }
+  @keyframes vxBar { from { transform:scaleX(0); } }
+  @keyframes vxLift { from { clip-path:inset(0 0 0 0); } to { clip-path:inset(0 0 100% 0); visibility:hidden; } }
+  @media (prefers-reduced-motion:reduce) { .js #vx-load { display:none; } }
+</style>
+</head>
+<body>
+
+<div id="vx-load" aria-hidden="true">
+  <span class="vx-rule vx-h" style="left:0;top:18%"></span>
+  <span class="vx-rule vx-v" style="left:14%;top:8%"></span>
+  <span class="vx-rule vx-h" style="right:0;bottom:18%;transform-origin:right"></span>
+  <span class="vx-rule vx-v" style="right:14%;bottom:8%;transform-origin:bottom"></span>
+  <div class="vx-core">
+    <img id="vx-logo" alt="">
+    <div class="vx-name">Edit Theory</div>
+    <div class="vx-sub">Demo page</div>
+    <div class="vx-track"><i></i></div>
+  </div>
+</div>
+
+<!-- Edit Theory logo, background watermark -->
+<div class="markpos" aria-hidden="true"><div class="mark" id="mark"><img alt="" src="/images/Edit Theory.png"></div></div>
+<script>document.getElementById('vx-logo').src = document.querySelector('#mark img').src;</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="nav">
+    <a class="brand" href="#top">Edit Theory<small>Study Abroad Demo</small></a>
+    <nav>
+      <a class="link" href="#how">How it works</a>
+      <a class="pill" href="#register">Reserve a seat</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <span class="label">Free live webinar</span>
+      <h1>
+        <span class="ln"><span>Thinking about</span></span>
+        <span class="ln"><span><em>studying abroad?</em></span></span>
+      </h1>
+      <p class="lead">Register in under a minute. You get a confirmation on WhatsApp straight away, and a daily reminder in the week before the webinar.</p>
+      <div class="facts">
+        <div class="fact"><span class="label">Confirmation</span><b>Instant</b><span class="t">on WhatsApp, the moment you register</span></div>
+        <div class="fact"><span class="label">Reminders</span><b>Daily</b><span class="t">in the week of the webinar</span></div>
+        <div class="fact"><span class="label">Your questions</span><b>Answered</b><span class="t">on WhatsApp, with a counsellor when needed</span></div>
+      </div>
+    </div>
+
+    <!-- Demo form: nothing is submitted anywhere. -->
+    <form class="form" id="register" method="get" action="#register" data-demo="1">
+      <span class="label">Reserve your seat</span>
+      <h2>Register for free</h2>
+      <p class="sm">It takes under a minute.</p>
+
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" required maxlength="60" autocomplete="name">
+
+      <label for="phone">WhatsApp number <span class="hint">(10 digits)</span></label>
+      <input type="tel" id="phone" name="phone" required inputmode="numeric" pattern="[0-9+ ]{10,15}" autocomplete="tel">
+
+      <label for="email">Email <span class="hint">(optional)</span></label>
+      <input type="email" id="email" name="email" maxlength="120" autocomplete="email">
+
+      <!-- Leave blank to register for the next open webinar. Set a Webinar ID to target a specific one. -->
+      <input type="hidden" name="webinar_id" value="">
+
+      <!-- Spam trap, keep empty -->
+      <div class="trap" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="consent" name="consent" value="yes" required>
+        <label for="consent">I agree to receive webinar confirmation and reminders on WhatsApp from the consultancy. This is a demo, so nothing is sent. I can reply STOP at any time to opt out.</label>
+      </div>
+
+      <button class="btn" id="go" type="submit">Register for free <span aria-hidden="true">&#8599;</span></button>
+    </form>
+  </section>
+
+  <section class="how" id="how">
+    <span class="label reveal">How it works</span>
+    <h3 class="reveal">What happens after you register</h3>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h4>A message right away</h4><p>You get a WhatsApp confirmation as soon as you register, so you know your seat is saved.</p></div>
+      <div class="step reveal"><span class="n">02</span><h4>Reminders that week</h4><p>A short note each day in the final week, so you do not miss it.</p></div>
+      <div class="step reveal"><span class="n">03</span><h4>Ask anything</h4><p>Message us on WhatsApp any time. Common questions are answered at once, and a counsellor steps in when needed.</p></div>
+    </div>
+  </section>
+
+  <footer>Edit Theory &middot; Demo page, sample content only</footer>
+</div>
+
+<div class="ring" id="ring"></div>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ---------- scroll reveal ---------- */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .15 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ---------- double submit guard ---------- */
+  var form = document.getElementById('register'), go = document.getElementById('go');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    go.disabled = true; go.textContent = 'Demo only: nothing was sent';
+  });
+
+  /* ---------- living line field + logo drift ---------- */
+  var cv = document.getElementById('bg'), cx = cv.getContext('2d');
+  var mark = document.getElementById('mark');
+  var W, H, dpr, segs = [];
+  var mouse = { x: -9999, y: -9999, on: false };
+  var pmx = 0, pmy = 0, cmx = 0, cmy = 0;
+  var SLATE = [140, 90, 96], BLUE = [108, 21, 30], SKY = [168, 56, 44];
+
+  function rnd(n) { return Math.random() * n; }
+
+  function build() {
+    W = innerWidth; H = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    segs = [];
+    var n = Math.min(240, Math.round(W * H / 9000));
+    for (var i = 0; i < n; i++) {
+      var k = Math.random();
+      var col = k < .12 ? SKY : (k < .4 ? BLUE : SLATE);
+      var base = col === SKY ? .5 : (col === BLUE ? .28 : .24);
+      var vert = Math.random() < .5;
+      var s = { x: rnd(W), y: rnd(H), len: 16 + rnd(col === SKY ? 80 : 120), vert: vert, col: col, a: base,
+                ph: rnd(6.28), sp: .25 + rnd(.55), amp: 4 + rnd(16), depth: .2 + rnd(.8), vx: 0, vy: 0, inf: 0 };
+      segs.push(s);
+      if (Math.random() < .22) {              /* corner bracket: second segment shares an end */
+        segs.push({ x: s.x, y: s.y, len: 14 + rnd(70), vert: !vert, col: col, a: base, ph: s.ph, sp: s.sp, amp: s.amp,
+                    depth: s.depth, vx: 0, vy: 0, inf: 0 });
+      }
+    }
+  }
+
+  function mix(a, b, t) {
+    return Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t);
+  }
+
+  function draw(t, still) {
+    cx.clearRect(0, 0, W, H);
+    var sy = window.scrollY || 0, R = 210, span = H + 200;
+
+    /* logo watermark: slow cursor and scroll parallax, translation only */
+    if (!still) {
+      cmx += (pmx - cmx) * .05; cmy += (pmy - cmy) * .05;
+      mark.style.transform = 'translate3d(' + (-cmx * 38) + 'px,' + (-cmy * 38 - sy * .1) + 'px,0)';
+    }
+
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      var drift = still ? 0 : Math.sin(t * .001 * s.sp + s.ph) * s.amp;
+      var bx = s.x + (s.vert ? 0 : drift);
+      var by = s.y + (s.vert ? drift : 0) - sy * .09 * s.depth;
+      by = ((by + 100) % span + span) % span - 100;
+
+      var mx = bx + (s.vert ? 0 : s.len / 2), my = by + (s.vert ? s.len / 2 : 0);
+      var dx = mx - mouse.x, dy = my - mouse.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var inf = 0, tx = 0, ty = 0;
+      if (mouse.on && !still && d < R) {
+        inf = 1 - d / R;
+        var f = inf * inf * 52;
+        tx = dx / d * f; ty = dy / d * f;
+      }
+      s.vx += (tx - s.vx) * .12; s.vy += (ty - s.vy) * .12; s.inf += (inf - s.inf) * .16;
+
+      var x1 = bx + s.vx, y1 = by + s.vy, L = s.len * (1 + s.inf * .7);
+      var x2 = s.vert ? x1 : x1 + L, y2 = s.vert ? y1 + L : y1;
+      var a = Math.min(1, s.a + s.inf * .5);
+      cx.strokeStyle = 'rgba(' + mix(s.col, SKY, Math.min(1, s.inf * 1.2)) + ',' + a + ')';
+      cx.lineWidth = 1 + s.inf * .9;
+      cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke();
+    }
+  }
+
+  build();
+  if (reduce) { draw(0, true); addEventListener('resize', function () { build(); draw(0, true); }); }
+  else {
+    (function loop(t) { draw(t, false); requestAnimationFrame(loop); })(0);
+    addEventListener('resize', build);
+    addEventListener('mousemove', function (e) {
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+      pmx = e.clientX / innerWidth - .5; pmy = e.clientY / innerHeight - .5;
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { mouse.on = false; });
+    addEventListener('touchmove', function (e) { var p = e.touches[0]; mouse.x = p.clientX; mouse.y = p.clientY; mouse.on = true; }, { passive: true });
+    addEventListener('touchend', function () { mouse.on = false; });
+  }
+
+  /* ---------- desktop cursor ring + magnetic button ---------- */
+  if (!fine || reduce) return;
+  var ring = document.getElementById('ring');
+  var rx = innerWidth / 2, ry = innerHeight / 2, px = rx, py = ry;
+  addEventListener('mousemove', function (e) { px = e.clientX; py = e.clientY; ring.classList.add('on'); }, { passive: true });
+  document.addEventListener('mouseleave', function () { ring.classList.remove('on'); });
+  document.querySelectorAll('a,button,input,label').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { ring.classList.add('big'); });
+    el.addEventListener('mouseleave', function () { ring.classList.remove('big'); });
+  });
+  (function follow() {
+    rx += (px - rx) * .17; ry += (py - ry) * .17;
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    requestAnimationFrame(follow);
+  })();
+  go.addEventListener('mousemove', function (e) {
+    var r = go.getBoundingClientRect();
+    go.style.transform = 'translate(' + ((e.clientX - (r.left + r.width / 2)) * .1) + 'px,' + ((e.clientY - (r.top + r.height / 2)) * .28) + 'px)';
+  });
+  go.addEventListener('mouseleave', function () { go.style.transform = ''; });
+})();
+</script>
+</body>
+</html>

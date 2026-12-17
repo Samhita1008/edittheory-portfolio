@@ -43,6 +43,7 @@ export const DEMOS: ShowcaseEntry[] = [
     stack: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'Telegram demo channel'],
     legacyId: 'project-enquiry-assistant',
     githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
+    liveUrl: '/demos/study-abroad/index.html',
   },
   {
     id: 'demo-real-estate',
