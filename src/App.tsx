@@ -98,7 +98,7 @@ const HELP_ITEMS = [
 
 function BuildSection() {
   return (
-    <section id="build-section" className="relative overflow-hidden bg-[#0F3D3A] px-4 py-24 text-[#F5DABF] sm:px-8">
+    <section id="build-section" className="relative overflow-hidden bg-[#0F3D3A]/85 px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
       <LineField tone="dark" />
       <div className="relative mx-auto max-w-6xl">
         <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>Focused on real client conversions.</RevealLine></h2>
@@ -208,7 +208,7 @@ function ProcessStory() {
   const lit = useTransform(scrollYProgress, [0.02, 0.98], [0, 1]);
 
   return (
-    <section id="process-section" ref={ref} className="relative bg-[#F5DABF] text-[#6C151E]" style={{ height: '420vh' }}>
+    <section id="process-section" ref={ref} className="relative bg-[#F5DABF]/90 text-[#6C151E] backdrop-blur-md" style={{ height: '420vh' }}>
       <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
         <LineField tone="light" density={0.8} />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
@@ -451,7 +451,7 @@ export default function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 sm:px-8">
+      <section id="faq-section" className="relative overflow-hidden bg-[#6C151E]/85 px-4 py-24 sm:px-8 backdrop-blur-md">
         <LineField tone="dark" />
         <div className="relative mx-auto max-w-3xl">
           <p className="text-base text-[#F5DABF]">Frequently Asked Questions</p>
@@ -511,7 +511,7 @@ export default function App() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact-section" className="relative overflow-hidden bg-[#0F3D3A] px-4 py-24 text-[#F5DABF] sm:px-8">
+      <section id="contact-section" className="relative overflow-hidden bg-[#0F3D3A]/85 px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
         <LineField tone="dark" />
         <div className="relative mx-auto max-w-6xl">
           <p className="text-base">Connect Today</p>
@@ -602,7 +602,7 @@ export default function App() {
       </section>
 
       {/* FOOTER */}
-      <footer className="overflow-hidden bg-[#6C151E] px-4 pb-8 pt-20 sm:px-8">
+      <footer className="overflow-hidden bg-[#6C151E]/85 px-4 pb-8 pt-20 sm:px-8 backdrop-blur-md">
         <GiantName />
         <div className="mt-6" />
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-[#F5DABF]/65 md:flex-row">
