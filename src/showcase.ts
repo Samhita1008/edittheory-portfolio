@@ -41,7 +41,6 @@ export const DEMOS: ShowcaseEntry[] = [
     dataStore: 'Google Sheets (students, chats, FAQ, reminders)',
     ownerView: 'Weekly report sheet and summary message (planned)',
     stack: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'Telegram demo channel'],
-    legacyId: 'project-enquiry-assistant',
     githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
     liveUrl: '/demos/study-abroad/index.html',
   },
@@ -141,9 +140,32 @@ export const DEMOS: ShowcaseEntry[] = [
 
 export const BUILDS: ShowcaseEntry[] = [
   {
-    id: 'project-rwa',
+    id: 'project-enquiry-assistant',
     kind: 'project',
     number: 1,
+    title: 'Enquiry Assistant',
+    category: 'AI enquiry management',
+    status: 'completed',
+    oneLiner: 'Replies to customer enquiries instantly, answers from business-approved information, books calls and keeps the team in control.',
+    problem: 'Businesses lose potential customers when enquiries arrive after hours or wait too long for a response.',
+    honestyNote: 'Built and tested on sample data through a Telegram demo. Not piloted with a real business. WhatsApp integration requires the business API setup.',
+    workflows: [
+      { name: 'Instant enquiry replies', trigger: 'Chat message', does: 'Responds to new customer enquiries at any hour in a natural tone.', ai: 'Reply drafting from approved business information', state: 'built' },
+      { name: 'Approved knowledge answers', trigger: 'Chat message', does: 'Answers common questions and objections from a Business Knowledge sheet controlled by the business. Uncovered questions go to the team.', ai: 'Question matching against approved answers', state: 'built' },
+      { name: 'Call booking', trigger: 'Chat message', does: 'Offers an available time and books the call on the calendar.', state: 'built' },
+      { name: 'Lead logging', trigger: 'Chat message', does: 'Saves each enquiry to a leads sheet.', state: 'built' },
+      { name: 'Manager bot and team handover', trigger: 'Chat message', does: 'Gives the team visibility into incoming enquiries and lets a person step in at any point.', state: 'built' },
+    ],
+    humanApproval: 'The team can monitor every enquiry and take over at any point. Questions outside the approved knowledge are handed to a person.',
+    dataStore: 'Google Sheets (Business Knowledge and Demo Leads)',
+    ownerView: 'Manager bot for enquiry visibility and team intervention',
+    stack: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'Telegram'],
+    githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
+  },
+  {
+    id: 'project-rwa',
+    kind: 'project',
+    number: 2,
     title: 'RWA Complaint & Vendor Coordination',
     category: 'Society operations',
     status: 'completed',
@@ -166,7 +188,7 @@ export const BUILDS: ShowcaseEntry[] = [
   {
     id: 'project-concierge',
     kind: 'project',
-    number: 2,
+    number: 3,
     title: 'Edit Theory Concierge',
     category: 'Full-stack booking product',
     status: 'completed',
@@ -191,7 +213,7 @@ export const BUILDS: ShowcaseEntry[] = [
   {
     id: 'project-contract-redlining',
     kind: 'project',
-    number: 3,
+    number: 4,
     title: 'Contract Redlining Agent',
     category: 'Legal operations',
     status: 'in-progress',
@@ -215,7 +237,7 @@ export const BUILDS: ShowcaseEntry[] = [
   {
     id: 'project-lead-engine',
     kind: 'project',
-    number: 4,
+    number: 5,
     title: 'Lead Generation Engine',
     category: 'Lead discovery and outreach',
     status: 'completed',
