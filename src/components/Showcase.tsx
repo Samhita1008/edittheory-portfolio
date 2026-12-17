@@ -22,7 +22,7 @@ export function StatusBadge({ status }: { status: BuildStatus }) {
 function StatusTag({ status }: { status: BuildStatus }) {
   const dot = status === 'completed' ? 'bg-[#F5DABF]' : status === 'in-progress' ? 'border border-[#F5DABF] bg-[#F5DABF]/40' : 'border border-dashed border-[#F5DABF]/70';
   return (
-    <span className="inline-flex items-center gap-2 text-sm text-[#F5DABF]">
+    <span className="inline-flex items-center gap-1.5 text-xs text-[#F5DABF]">
       <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
       {STATUS_META[status].label}
     </span>
@@ -38,7 +38,7 @@ interface CardProps {
 function Row({ entry, onOpen, onWatch }: CardProps) {
   const hasVideo = !!getVideoUrl(entry.id);
   return (
-    <motion.article id={entry.id} className="group relative grid gap-5 py-9 md:grid-cols-[88px_minmax(0,1fr)_auto] md:gap-8">
+    <motion.article id={entry.id} className="group relative grid items-center gap-3 py-5 md:grid-cols-[48px_minmax(0,1fr)_auto] md:gap-6">
       <motion.span
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px origin-left bg-[#F5DABF]/30"
@@ -47,11 +47,11 @@ function Row({ entry, onOpen, onWatch }: CardProps) {
         viewport={{ once: true, margin: '-10% 0px' }}
         transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
       />
-      <span className="font-anton text-5xl leading-none text-[#F5DABF] md:text-6xl" aria-label={`${entry.kind} ${entry.number}`}>
+      <span className="font-anton text-2xl leading-none text-[#F5DABF]/70" aria-label={`${entry.kind} ${entry.number}`}>
         {String(entry.number).padStart(2, '0')}
       </span>
-      <div className="min-w-0 space-y-3">
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#F5DABF]/65">
+      <div className="min-w-0 space-y-1.5">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#F5DABF]/60">
           <span>{entry.category}</span>
           <StatusTag status={entry.status} />
         </p>
@@ -59,27 +59,27 @@ function Row({ entry, onOpen, onWatch }: CardProps) {
           <button
             type="button"
             onClick={() => onOpen(entry)}
-            className="text-left font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-tight"
+            className="text-left font-display text-xl font-bold leading-tight tracking-tight md:text-2xl"
           >
             {entry.title}
           </button>
         </h3>
-        <p className="max-w-3xl text-base leading-relaxed text-[#F5DABF]/85">{entry.oneLiner}</p>
+        <p className="max-w-2xl text-sm leading-relaxed text-[#F5DABF]/70">{entry.oneLiner}</p>
       </div>
-      <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-end md:justify-between">
+      <div className="flex items-center gap-5 md:justify-end">
         {hasVideo ? (
           <button
             type="button"
             onClick={() => onWatch(entry)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#F5DABF] px-4 py-2 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-sm bg-[#F5DABF] px-3 py-1.5 text-xs font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]"
           >
-            <Play className="h-4 w-4 fill-current" aria-hidden="true" /> Watch
+            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" /> Watch
           </button>
         ) : (
-          <span className="text-sm text-[#F5DABF]/55">Video coming soon</span>
+          <span className="text-xs text-[#F5DABF]/45">Video soon</span>
         )}
-        <button type="button" onClick={() => onOpen(entry)} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-          Details <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
+        <button type="button" onClick={() => onOpen(entry)} className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold">
+          Details <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
         </button>
       </div>
     </motion.article>
@@ -100,13 +100,13 @@ interface SectionProps {
 
 export function ShowcaseSection({ id, bg, eyebrow, heading, intro, entries, onOpen, onWatch, children }: SectionProps) {
   return (
-    <section id={id} className="relative overflow-hidden px-4 py-24 text-[#F5DABF] sm:px-8" style={{ background: bg === "#0F3D3A" ? "rgba(15, 61, 58, 0.86)" : "rgba(108, 21, 30, 0.86)", backdropFilter: "blur(16px)" }}>
+    <section id={id} className="relative overflow-hidden px-4 py-16 text-[#F5DABF] sm:px-8" style={{ background: bg === "#0F3D3A" ? "rgba(15, 61, 58, 0.86)" : "rgba(108, 21, 30, 0.86)", backdropFilter: "blur(16px)" }}>
       <LineField tone="dark" />
       <div className="relative mx-auto max-w-6xl">
-        <p className="text-base">{eyebrow}</p>
-        <h2 className="mt-2 font-display text-[clamp(2.2rem,6vw,5rem)] font-bold leading-[0.98] tracking-tight">{heading}</h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#F5DABF]/80">{intro}</p>
-        <div className="mt-12">
+        <p className="text-sm text-[#F5DABF]/70">{eyebrow}</p>
+        <h2 className="mt-1 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-tight tracking-tight">{heading}</h2>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F5DABF]/70">{intro}</p>
+        <div className="mt-8">
           {entries.map((e) => (
             <Row key={e.id} entry={e} onOpen={onOpen} onWatch={onWatch} />
           ))}
@@ -179,7 +179,7 @@ export function ShowcaseDetail({ entry, onClose, onWatch, onOpenLegacy }: Detail
                 onClick={() => onWatch(entry)}
                 className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#F5DABF] px-5 py-2.5 text-sm font-bold text-[#6C151E] transition hover:bg-white"
               >
-                <Play className="h-4 w-4 fill-current" aria-hidden="true" /> Watch workflow
+                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" /> Watch workflow
               </button>
             ) : (
               <span className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-dashed border-[#F5DABF]/40 px-4 py-2 text-sm text-[#F5DABF]/70">
