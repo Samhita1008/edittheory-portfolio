@@ -57,7 +57,7 @@ function ServiceBand() {
   const x = useTransform(scrollYProgress, [0, 1], ['6%', '-38%']);
   const words = [...SERVICES, ...SERVICES].map((s) => s.title);
   return (
-    <div ref={ref} aria-label={SERVICES.map((s) => s.title).join(', ')} className="overflow-hidden bg-[#6C151E] py-10 md:py-14">
+    <div ref={ref} aria-label={SERVICES.map((s) => s.title).join(', ')} className="overflow-hidden bg-[#6C151E]/85 py-10 md:py-14 backdrop-blur-md">
       <motion.div style={{ x }} className="flex w-max items-center gap-10 whitespace-nowrap font-anton text-[clamp(44px,8vw,112px)] uppercase leading-none text-[#F5DABF]" aria-hidden="true">
         {words.map((w, i) => (
           <span key={i} className="flex items-center gap-10">
@@ -404,7 +404,7 @@ export default function App() {
       </section>
 
       {/* PRICING */}
-      <section id="pricing-section" className="relative overflow-hidden bg-[#F5DABF] px-4 py-24 text-[#6C151E] sm:px-8">
+      <section id="pricing-section" className="relative overflow-hidden bg-[#F5DABF]/90 px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
         <LineField tone="light" />
         <div className="relative mx-auto max-w-6xl">
           <p className="text-base text-[#8c2a35]">The Pricing Framework</p>
