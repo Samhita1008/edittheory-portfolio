@@ -352,9 +352,9 @@ export default function App() {
       <ShowcaseSection
         id="demos-section"
         bg="#6C151E"
-        eyebrow="Demos"
-        heading="Five end-to-end systems."
-        intro="One system per business type. Each is designed as five connected workflows with AI at two or more stages, a person approving before anything risky goes out, a data store, and an owner report. Every card says plainly how far it has got."
+        eyebrow="End-to-end systems"
+        heading="Demos"
+        intro="One complete automation per business type. Each entry shows its status: Completed, In progress, or Concept."
         entries={DEMOS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -364,9 +364,9 @@ export default function App() {
       <ShowcaseSection
         id="projects-section"
         bg="#0F3D3A"
-        eyebrow="Projects"
-        heading="Larger builds."
-        intro="Bigger systems built and tested end to end. None is claimed as a client deployment. Each card states what was tested and what is still simulated."
+        eyebrow="Larger builds"
+        heading="Projects"
+        intro="Bigger systems, built and tested on sample data. None is presented as a client deployment."
         entries={BUILDS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
