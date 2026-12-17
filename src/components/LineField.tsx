@@ -62,7 +62,7 @@ export default function LineField({ tone = 'dark', density = 1 }: { tone?: Tone;
         const s: Seg = {
           x: rnd(W), y: rnd(H), len: 16 + rnd(tier === 2 ? 70 : 120), vert, tier,
           a: tier === 2 ? 0.34 : tier === 1 ? 0.2 : 0.13,
-          ph: rnd(6.28), sp: 0.25 + rnd(0.55), amp: 4 + rnd(16), depth: 0.2 + rnd(0.8), vx: 0, vy: 0, inf: 0,
+          ph: rnd(6.28), sp: 0.45 + rnd(0.85), amp: 9 + rnd(25), depth: 0.2 + rnd(0.8), vx: 0, vy: 0, inf: 0,
         };
         segs.push(s);
         if (Math.random() < 0.22) segs.push({ ...s, len: 14 + rnd(70), vert: !vert }); // corner bracket
@@ -78,9 +78,11 @@ export default function LineField({ tone = 'dark', density = 1 }: { tone?: Tone;
       const scroll = -rect.top; // how far this section has scrolled past the viewport top
       const span = H + 200, R = 190;
       for (const s of segs) {
-        const drift = still ? 0 : Math.sin(t * 0.001 * s.sp + s.ph) * s.amp;
-        const bx = s.x + (s.vert ? 0 : drift);
-        let by = s.y + (s.vert ? drift : 0) - scroll * 0.07 * s.depth;
+        // Each segment has its own continuous two-axis motion, independent of pointer input.
+        const driftX = still ? 0 : Math.sin(t * 0.001 * s.sp + s.ph) * s.amp;
+        const driftY = still ? 0 : Math.cos(t * 0.00072 * s.sp + s.ph * 1.73) * s.amp * 0.72;
+        const bx = s.x + driftX;
+        let by = s.y + driftY - scroll * 0.07 * s.depth;
         by = ((((by + 100) % span) + span) % span) - 100;
 
         let tx = 0, ty = 0, inf = 0;
