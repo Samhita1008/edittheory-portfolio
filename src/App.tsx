@@ -351,7 +351,7 @@ export default function App() {
         bg="#6C151E"
         eyebrow="End-to-end systems"
         heading="Demos"
-        intro="One complete automation per business type. Each entry shows its status: Completed, In progress, or Concept."
+        intro="One complete automation per business type. Click a video to watch the workflow."
         entries={DEMOS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -363,7 +363,7 @@ export default function App() {
         bg="#0F3D3A"
         eyebrow="Larger builds"
         heading="Projects"
-        intro="Bigger systems, built and tested on sample data. None is presented as a client deployment."
+        intro="Larger systems, tested on sample data. Click a video to watch the workflow."
         entries={BUILDS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
