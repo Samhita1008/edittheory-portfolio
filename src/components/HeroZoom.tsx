@@ -340,7 +340,7 @@ export default function HeroZoom({ stageRef }: { stageRef: RefObject<HTMLElement
               </g>
             </mask>
           </defs>
-          <rect width="100%" height="100%" fill={MOCHA} fillOpacity="0.86" mask="url(#logo-mask)" />
+          <rect width="100%" height="100%" fill={MOCHA} mask="url(#logo-mask)" />
         </motion.svg>
       )}
 
