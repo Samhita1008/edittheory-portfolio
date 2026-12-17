@@ -268,6 +268,7 @@ export const ALL_ENTRIES: ShowcaseEntry[] = [...DEMOS, ...BUILDS];
 const videoFiles = import.meta.glob('./videos/*.{mp4,webm}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 const externalVideoFiles: Record<string, string> = {
+  'demo-study-abroad': 'https://edit-theory-video.hatchable.site/videos/study-abroad-webinar.mp4',
   'project-enquiry-assistant': 'https://edit-theory-video.hatchable.site/videos/enquiry-assistant.mp4',
 };
 
