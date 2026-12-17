@@ -267,10 +267,14 @@ export const ALL_ENTRIES: ShowcaseEntry[] = [...DEMOS, ...BUILDS];
  */
 const videoFiles = import.meta.glob('./videos/*.{mp4,webm}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
+const externalVideoFiles: Record<string, string> = {
+  'project-enquiry-assistant': 'https://drive.google.com/uc?export=download&id=1obgurHno7yU1sERYCDTFdCuhQni9a9J2',
+};
+
 export function getVideoUrl(id: string): string | null {
   for (const [path, url] of Object.entries(videoFiles)) {
     const name = path.split('/').pop()!.replace(/\.(mp4|webm)$/, '');
     if (name === id) return url;
   }
-  return null;
+  return externalVideoFiles[id] ?? null;
 }
