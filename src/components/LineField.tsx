@@ -61,7 +61,7 @@ export default function LineField({ tone = 'dark', density = 1 }: { tone?: Tone;
         const vert = Math.random() < 0.5;
         const s: Seg = {
           x: rnd(W), y: rnd(H), len: 16 + rnd(tier === 2 ? 70 : 120), vert, tier,
-          a: tier === 2 ? 0.34 : tier === 1 ? 0.2 : 0.13,
+          a: tier === 2 ? 0.075 : tier === 1 ? 0.05 : 0.03,
           ph: rnd(6.28), sp: 0.25 + rnd(0.55), amp: 4 + rnd(16), depth: 0.2 + rnd(0.8), vx: 0, vy: 0, inf: 0,
         };
         segs.push(s);
@@ -89,16 +89,16 @@ export default function LineField({ tone = 'dark', density = 1 }: { tone?: Tone;
           const my = by + (s.vert ? s.len / 2 : 0) + rect.top;
           const dx = mx - mouse.x, dy = my - mouse.y;
           const d = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (d < R) { inf = 1 - d / R; const f = inf * inf * 46; tx = (dx / d) * f; ty = (dy / d) * f; }
+          if (d < R) { inf = 1 - d / R; const f = inf * inf * 14; tx = (dx / d) * f; ty = (dy / d) * f; }
         }
         s.vx += (tx - s.vx) * 0.12; s.vy += (ty - s.vy) * 0.12; s.inf += (inf - s.inf) * 0.16;
 
-        const x1 = bx + s.vx, y1 = by + s.vy, L = s.len * (1 + s.inf * 0.6);
+        const x1 = bx + s.vx, y1 = by + s.vy, L = s.len * (1 + s.inf * 0.18);
         const x2 = s.vert ? x1 : x1 + L, y2 = s.vert ? y1 + L : y1;
         const col = s.tier === 2 ? pal.accent : pal.base;
-        const a = Math.min(0.9, s.a + s.inf * 0.45);
+        const a = Math.min(0.9, s.a + s.inf * 0.07);
         cx.strokeStyle = `rgba(${mix(col, pal.accent, Math.min(1, s.inf * 1.1))},${a})`;
-        cx.lineWidth = 1 + s.inf * 0.8;
+        cx.lineWidth = 1 + s.inf * 0.2;
         cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke();
       }
     };
@@ -120,37 +120,4 @@ export default function LineField({ tone = 'dark', density = 1 }: { tone?: Tone;
   }, [tone, density]);
 
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full" />;
-}
-
-/** Desktop-only ring that follows the cursor and grows over links and buttons. */
-export function CursorRing() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const el = ref.current;
-    if (!el || !fine || reduce) return;
-    let rx = innerWidth / 2, ry = innerHeight / 2, px = rx, py = ry, raf = 0;
-    const move = (e: MouseEvent) => {
-      px = e.clientX; py = e.clientY; el.style.opacity = '0.8';
-      el.dataset.big = (e.target as HTMLElement)?.closest?.('a,button,input,textarea,label') ? '1' : '0';
-    };
-    const leave = () => { el.style.opacity = '0'; };
-    const follow = () => {
-      rx += (px - rx) * 0.17; ry += (py - ry) * 0.17;
-      el.style.transform = `translate(${rx}px,${ry}px) scale(${el.dataset.big === '1' ? 1.7 : 1})`;
-      raf = requestAnimationFrame(follow);
-    };
-    window.addEventListener('mousemove', move, { passive: true });
-    document.addEventListener('mouseleave', leave);
-    raf = requestAnimationFrame(follow);
-    return () => { window.removeEventListener('mousemove', move); document.removeEventListener('mouseleave', leave); cancelAnimationFrame(raf); };
-  }, []);
-  return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[95] -ml-[17px] -mt-[17px] h-[34px] w-[34px] rounded-full border-[1.5px] border-[#F5DABF] opacity-0 mix-blend-difference transition-opacity duration-200"
-    />
-  );
 }
