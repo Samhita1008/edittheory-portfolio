@@ -234,7 +234,7 @@ export default function HeroZoom({ stageRef }: { stageRef: RefObject<HTMLElement
   }, [attrTransform, layout]);
 
   return (
-    <div className="sticky top-0 overflow-hidden" style={{ height: '100dvh', background: PLATINUM }}>
+    <div className="sticky top-0 overflow-hidden" style={{ height: '100dvh', background: 'rgba(245, 218, 191, 0.9)', backdropFilter: 'blur(16px)' }}>
       {/* The scene the letters open onto */}
       <motion.div className="absolute inset-0 overflow-hidden" style={{ opacity: sceneOpacity, pointerEvents: sceneEvents }}>
         <Pan progress={p} range={[0.58, 0.98]}>
@@ -340,7 +340,7 @@ export default function HeroZoom({ stageRef }: { stageRef: RefObject<HTMLElement
               </g>
             </mask>
           </defs>
-          <rect width="100%" height="100%" fill={MOCHA} mask="url(#logo-mask)" />
+          <rect width="100%" height="100%" fill={MOCHA} fillOpacity="0.86" mask="url(#logo-mask)" />
         </motion.svg>
       )}
 
