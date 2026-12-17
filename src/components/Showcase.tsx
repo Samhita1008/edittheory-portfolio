@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Check, CircleDashed, ExternalLink, Github, Play, X } from 'lucide-react';
 import { BuildStatus, ShowcaseEntry } from '../types';
 import { STATUS_META, getVideoUrl } from '../showcase';
-import { motion } from 'motion/react';
 import LineField from './LineField';
 
 const STATUS_STYLE: Record<BuildStatus, string> = {
@@ -35,54 +34,38 @@ interface CardProps {
   onWatch: (e: ShowcaseEntry) => void;
 }
 
-function Row({ entry, onOpen, onWatch }: CardProps) {
-  const hasVideo = !!getVideoUrl(entry.id);
+function Tile({ entry, onWatch }: CardProps) {
+  const url = getVideoUrl(entry.id);
   return (
-    <motion.article id={entry.id} className="group relative grid items-center gap-3 py-5 md:grid-cols-[48px_minmax(0,1fr)_auto] md:gap-6">
-      <motion.span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px origin-left bg-[#F5DABF]/30"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, margin: '-10% 0px' }}
-        transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
-      />
-      <span className="font-anton text-2xl leading-none text-[#F5DABF]/70" aria-label={`${entry.kind} ${entry.number}`}>
-        {String(entry.number).padStart(2, '0')}
-      </span>
-      <div className="min-w-0 space-y-1.5">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#F5DABF]/60">
-          <span>{entry.category}</span>
-          <StatusTag status={entry.status} />
-        </p>
-        <h3>
-          <button
-            type="button"
-            onClick={() => onOpen(entry)}
-            className="text-left font-display text-xl font-bold leading-tight tracking-tight md:text-2xl"
-          >
-            {entry.title}
-          </button>
-        </h3>
-        <p className="max-w-2xl text-sm leading-relaxed text-[#F5DABF]/70">{entry.oneLiner}</p>
-      </div>
-      <div className="flex items-center gap-5 md:justify-end">
-        {hasVideo ? (
-          <button
-            type="button"
-            onClick={() => onWatch(entry)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-sm bg-[#F5DABF] px-3 py-1.5 text-xs font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" /> Watch
-          </button>
-        ) : (
-          <span className="text-xs text-[#F5DABF]/45">Video soon</span>
-        )}
-        <button type="button" onClick={() => onOpen(entry)} className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold">
-          Details <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
+    <article id={entry.id} className="min-w-0">
+      {url ? (
+        <button
+          type="button"
+          onClick={() => onWatch(entry)}
+          aria-label={`Play ${entry.title}`}
+          className="group relative block aspect-video w-full overflow-hidden rounded-sm bg-black"
+        >
+          <video src={`${url}#t=0.5`} preload="metadata" muted playsInline className="h-full w-full object-cover" aria-hidden="true" tabIndex={-1} />
+          <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/10">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F5DABF] text-[#6C151E]">
+              <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+            </span>
+          </span>
         </button>
+      ) : (
+        <div className="flex aspect-video w-full items-center justify-center rounded-sm border border-dashed border-[#F5DABF]/30 text-sm text-[#F5DABF]/50">
+          Video coming soon
+        </div>
+      )}
+      <div className="mt-3 flex items-baseline gap-3">
+        <span className="font-anton text-lg leading-none text-[#F5DABF]/70">{String(entry.number).padStart(2, '0')}</span>
+        <h3 className="font-display text-lg font-bold leading-tight tracking-tight">{entry.title}</h3>
       </div>
-    </motion.article>
+      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 pl-8 text-xs text-[#F5DABF]/60">
+        <span>{entry.category}</span>
+        <StatusTag status={entry.status} />
+      </p>
+    </article>
   );
 }
 
@@ -106,9 +89,9 @@ export function ShowcaseSection({ id, bg, eyebrow, heading, intro, entries, onOp
         <p className="text-sm text-[#F5DABF]/70">{eyebrow}</p>
         <h2 className="mt-1 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-tight tracking-tight">{heading}</h2>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F5DABF]/70">{intro}</p>
-        <div className="mt-8">
+        <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {entries.map((e) => (
-            <Row key={e.id} entry={e} onOpen={onOpen} onWatch={onWatch} />
+            <Tile key={e.id} entry={e} onOpen={onOpen} onWatch={onWatch} />
           ))}
         </div>
         {children}
