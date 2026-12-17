@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Check, CircleDashed, ExternalLink, Github, Play, X } from 'lucide-react';
 import { BuildStatus, ShowcaseEntry } from '../types';
 import { STATUS_META, getVideoUrl } from '../showcase';
+import LineField from './LineField';
 
 const STATUS_STYLE: Record<BuildStatus, string> = {
   completed: 'bg-[#0F3D3A] text-[#F5DABF] border border-[#0F3D3A]',
@@ -122,8 +123,9 @@ interface SectionProps {
 
 export function ShowcaseSection({ id, bg, eyebrow, heading, intro, entries, onOpen, onWatch, children }: SectionProps) {
   return (
-    <section id={id} className="px-4 py-24 text-[#F5DABF] sm:px-8" style={{ background: bg }}>
-      <div className="mx-auto max-w-6xl">
+    <section id={id} className="relative overflow-hidden px-4 py-24 text-[#F5DABF] sm:px-8" style={{ background: bg }}>
+      <LineField tone="dark" />
+      <div className="relative mx-auto max-w-6xl">
         <p className="text-base">{eyebrow}</p>
         <h2 className="mt-2 font-display text-[clamp(2.2rem,6vw,4.6rem)] font-bold leading-[0.98] tracking-tight">{heading}</h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#F5DABF]/80">{intro}</p>

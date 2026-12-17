@@ -5,6 +5,7 @@ import { CLIENT_TIERS, PROCESS_STEPS, PROJECTS, SERVICES } from './data';
 import { BUILDS, DEMOS, getVideoUrl } from './showcase';
 import { Project, ShowcaseEntry } from './types';
 import { ShowcaseDetail, ShowcaseSection } from './components/Showcase';
+import LineField, { CursorRing } from './components/LineField';
 import { VideoModal } from './components/VideoPlayer';
 import ClientPortal from './components/ClientPortal';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
@@ -97,8 +98,9 @@ const HELP_ITEMS = [
 
 function BuildSection() {
   return (
-    <section id="build-section" className="bg-[#0F3D3A] px-4 py-24 text-[#F5DABF] sm:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section id="build-section" className="relative overflow-hidden bg-[#0F3D3A] px-4 py-24 text-[#F5DABF] sm:px-8">
+      <LineField tone="dark" />
+      <div className="relative mx-auto max-w-6xl">
         <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>Focused on real client conversions.</RevealLine></h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F5DABF]/80">
           I don't build generic AI chatbots. I design highly specialized systems that replace hours of manual work with reliable autonomous pipelines.
@@ -208,7 +210,8 @@ function ProcessStory() {
   return (
     <section id="process-section" ref={ref} className="relative bg-[#F5DABF] text-[#6C151E]" style={{ height: '420vh' }}>
       <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+        <LineField tone="light" density={0.8} />
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
           <div className="hidden justify-center md:flex">
             <Pipeline progress={lit} />
           </div>
@@ -314,6 +317,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#6C151E] font-sans text-[#F5DABF]">
       <ScrollBar />
+      <CursorRing />
       {/* NAV */}
       <nav className="fixed inset-x-0 top-0 z-50 mix-blend-normal">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
@@ -395,13 +399,15 @@ export default function App() {
       <ProcessStory />
 
       {/* PORTAL */}
-      <section id="client-portal-section" className="bg-[#EBCDAE] px-4 py-24 sm:px-8">
-        <div className="mx-auto max-w-6xl"><ClientPortal theme="dark" /></div>
+      <section id="client-portal-section" className="relative overflow-hidden bg-[#EBCDAE] px-4 py-24 sm:px-8">
+        <LineField tone="light" />
+        <div className="relative mx-auto max-w-6xl"><ClientPortal theme="dark" /></div>
       </section>
 
       {/* PRICING */}
-      <section id="pricing-section" className="bg-[#F5DABF] px-4 py-24 text-[#6C151E] sm:px-8">
-        <div className="mx-auto max-w-6xl">
+      <section id="pricing-section" className="relative overflow-hidden bg-[#F5DABF] px-4 py-24 text-[#6C151E] sm:px-8">
+        <LineField tone="light" />
+        <div className="relative mx-auto max-w-6xl">
           <p className="text-base text-[#8c2a35]">The Pricing Framework</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>How I partner for leverage.</RevealLine></h2>
           <p className="mt-4 max-w-2xl text-base text-[#6C151E]/75">
@@ -446,8 +452,9 @@ export default function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq-section" className="bg-[#6C151E] px-4 py-24 sm:px-8">
-        <div className="mx-auto max-w-3xl">
+      <section id="faq-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 sm:px-8">
+        <LineField tone="dark" />
+        <div className="relative mx-auto max-w-3xl">
           <p className="text-base text-[#F5DABF]">Frequently Asked Questions</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Clear Answers on Automation.</RevealLine></h2>
           <p className="mt-4 text-base text-[#F5DABF]/75">
@@ -506,6 +513,7 @@ export default function App() {
 
       {/* CONTACT */}
       <section id="contact-section" className="relative overflow-hidden bg-[#0F3D3A] px-4 py-24 text-[#F5DABF] sm:px-8">
+        <LineField tone="dark" />
         <div className="relative mx-auto max-w-6xl">
           <p className="text-base">Connect Today</p>
           <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>Let's Build Something.</RevealLine></h2>
