@@ -215,3 +215,20 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .video-modal-backdrop, .video-modal-content { animation: none !important; }
 }
+
+
+/* Gentle staggered reveal for the workflow details beside each video */
+@keyframes workflow-text-reveal {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.workflow-text-reveal {
+  animation: workflow-text-reveal 560ms cubic-bezier(.2, .7, .25, 1) both;
+}
+.workflow-text-delay-1 { animation-delay: 180ms; }
+.workflow-text-delay-2 { animation-delay: 280ms; }
+.workflow-text-delay-3 { animation-delay: 390ms; }
+.workflow-text-delay-4 { animation-delay: 510ms; }
+@media (prefers-reduced-motion: reduce) {
+  .workflow-text-reveal { animation: none !important; }
+}
