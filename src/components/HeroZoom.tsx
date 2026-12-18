@@ -247,27 +247,34 @@ export default function HeroZoom({ stageRef }: { stageRef: RefObject<HTMLElement
         </div>
         <Pan progress={p} range={[0.58, 0.98]}>
           {/* Intro */}
-          <div className="mx-auto flex max-w-6xl flex-col justify-center px-6 sm:px-10" style={{ minHeight: '100dvh' }}>
-            <h1 className="max-w-4xl font-display text-[clamp(2rem,4.6vw,4.2rem)] font-bold leading-[1.04] tracking-tight text-[#6C151E]">
-              I build AI systems that follow up with your leads and book your customers.
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#6C151E]/80 sm:text-lg">
-              Slow replies lose customers. I build the system that answers every enquiry fast, follows up automatically and books the customer, with your approval before anything goes out.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#projects-section"
-                className="inline-flex items-center gap-2 rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]"
-              >
-                See My Work <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#contact-section"
-                className="rounded-sm border border-[#6C151E]/60 px-6 py-3 text-sm font-semibold text-[#6C151E] transition hover:bg-[#F5DABF]"
-              >
-                Get In Touch
-              </a>
+          <div className="hero-intro mx-auto grid max-w-7xl items-center gap-8 px-6 pb-16 pt-20 sm:px-10 md:grid-cols-[1.08fr_.92fr] md:gap-12" style={{ minHeight: '100dvh' }}>
+            <div className="relative z-10">
+              <p className="hero-kicker"><span /> INDEPENDENT AUTOMATION STUDIO <span>·</span> 2026</p>
+              <h1 className="hero-headline mt-7 max-w-4xl font-display font-bold tracking-[-.055em] text-[#6C151E]">
+                Make every <em>enquiry</em> count.
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#6C151E]/85 sm:text-lg">
+                I build AI-powered business systems that capture leads, follow up and turn enquiries into booked customers, with a human in control.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#projects-section" className="inline-flex items-center gap-2 rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">
+                  Explore the work <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a href="#contact-section" className="rounded-sm border border-[#6C151E]/60 px-6 py-3 text-sm font-semibold text-[#6C151E] transition hover:bg-white/30">
+                  Start a project
+                </a>
+              </div>
             </div>
+            <div aria-hidden="true" className="hero-art relative mx-auto h-[min(62vh,520px)] w-full max-w-[540px]">
+              <div className="hero-art-disc" />
+              <div className="hero-art-orbit hero-art-orbit-a" />
+              <div className="hero-art-orbit hero-art-orbit-b" />
+              <div className="hero-art-core"><span>ET</span></div>
+              <div className="hero-float-card hero-float-card-top"><small>01 / CAPTURE</small><strong>New enquiry</strong><i>Lead received</i></div>
+              <div className="hero-float-card hero-float-card-bottom"><small>03 / CONVERT</small><strong>Booking confirmed</strong><i>Human-approved handoff</i></div>
+              <div className="hero-art-caption"><b>FROM FIRST MESSAGE</b><span>TO BOOKED CUSTOMER</span></div>
+            </div>
+            <div className="hero-bottom-note"><span>SCROLL TO EXPLORE</span><span>01 — 04</span></div>
           </div>
 
           {/* About */}
