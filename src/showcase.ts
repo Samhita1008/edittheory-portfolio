@@ -271,6 +271,7 @@ const externalVideoFiles: Record<string, string> = {
   'demo-study-abroad': 'https://edit-theory-video.hatchable.site/videos/study-abroad-webinar.mp4',
   'project-enquiry-assistant': 'https://edit-theory-video.hatchable.site/videos/enquiry-assistant.mp4',
   'project-rwa': 'https://edit-theory-video.hatchable.site/videos/rwa-complaint-vendor-coordination.mp4',
+  'project-concierge': 'https://edit-theory-video.hatchable.site/videos/edit-theory-concierge.mp4',
 };
 
 export function getVideoUrl(id: string): string | null {
