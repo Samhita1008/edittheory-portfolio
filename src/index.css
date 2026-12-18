@@ -255,3 +255,79 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
     will-change: auto !important;
   }
 }
+
+
+/* Editorial hero atmosphere: soft dimensional forms, no grids or cursor effects. */
+.hero-atmosphere { z-index: 0; }
+.hero-orb {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+  mix-blend-mode: multiply;
+}
+.hero-orb-one {
+  width: clamp(15rem, 31vw, 31rem);
+  aspect-ratio: 1;
+  top: 9%;
+  right: -7%;
+  background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.9), rgba(214,160,133,.45) 24%, rgba(108,21,30,.12) 58%, transparent 72%);
+  filter: blur(2px);
+  animation: hero-drift-one 19s ease-in-out infinite;
+}
+.hero-orb-two {
+  width: clamp(10rem, 21vw, 21rem);
+  aspect-ratio: 1;
+  left: -5%;
+  bottom: 4%;
+  background: radial-gradient(circle at 65% 35%, rgba(255,245,225,.78), rgba(190,133,111,.3) 42%, transparent 72%);
+  filter: blur(7px);
+  animation: hero-drift-two 24s ease-in-out infinite;
+}
+.hero-orb-three {
+  width: clamp(5rem, 10vw, 10rem);
+  aspect-ratio: 1;
+  right: 22%;
+  bottom: 13%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), rgba(245,218,191,.18) 55%, transparent 75%);
+  filter: blur(1px);
+  animation: hero-drift-three 15s ease-in-out infinite;
+}
+.hero-ghost-word {
+  position: absolute;
+  right: -2vw;
+  top: 16%;
+  color: rgba(108,21,30,.035);
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(5rem, 17vw, 16rem);
+  line-height: .8;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  user-select: none;
+}
+.hero-index {
+  position: absolute;
+  left: clamp(1.5rem, 5vw, 5rem);
+  bottom: 2.5rem;
+  color: rgba(108,21,30,.48);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .19em;
+}
+.hero-index i { padding: 0 .45rem; font-style: normal; color: #8c2a35; }
+@keyframes hero-drift-one {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(-3.5vw, 2vh, 0) scale(1.06); }
+}
+@keyframes hero-drift-two {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(2vw,-3vh,0) scale(1.08); }
+}
+@keyframes hero-drift-three {
+  0%,100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(-1.5vw,-2vh,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-one, .hero-orb-two, .hero-orb-three { animation: none !important; }
+}
