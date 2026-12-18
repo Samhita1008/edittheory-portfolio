@@ -189,11 +189,13 @@ export function VideoPlayer({ src, title, autoPlay = false }: PlayerProps) {
 interface ModalProps {
   src: string | null;
   title: string;
+  description?: string;
+  githubUrl?: string;
   onClose: () => void;
 }
 
 /** Large forward-facing player. Opens and plays at once from the click that opened it. */
-export function VideoModal({ src, title, onClose }: ModalProps) {
+export function VideoModal({ src, title, description, githubUrl, onClose }: ModalProps) {
   useEffect(() => {
     if (!src) return;
     const onKey = (e: KeyboardEvent) => {
@@ -217,7 +219,7 @@ export function VideoModal({ src, title, onClose }: ModalProps) {
       className="fixed inset-0 z-[90] flex items-center justify-center bg-[#1c0508]/95 p-3 sm:p-8"
       onClick={onClose}
     >
-      <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between gap-4">
           <p className="min-w-0 truncate font-display text-lg font-bold text-[#F5DABF] sm:text-2xl">{title}</p>
           <button
@@ -229,7 +231,21 @@ export function VideoModal({ src, title, onClose }: ModalProps) {
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
-        <VideoPlayer src={src} title={title} autoPlay />
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,0.85fr)]">
+          <VideoPlayer src={src} title={title} autoPlay />
+          <aside className="rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Workflow overview</p>
+            <h3 className="mt-3 font-display text-xl font-bold text-[#F5DABF]">{title}</h3>
+            <p className="mt-3 text-sm leading-7 text-[#F5DABF]/80">
+              {description || 'This workflow connects the steps shown in the video into one organised process.'}
+            </p>
+            {githubUrl && (
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[#F5DABF]/50 pb-1 text-sm font-semibold text-[#F5DABF] transition hover:border-[#F5DABF] hover:text-white">
+                View GitHub Repository <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </aside>
+        </div>
       </div>
     </div>
   );
