@@ -220,7 +220,7 @@ export function VideoModal({ src, title, description, githubUrl, onClose }: Moda
       onClick={onClose}
     >
       <div className="video-modal-content w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="video-modal-heading mb-3 flex items-center justify-between gap-4">
           <p className="min-w-0 truncate font-display text-lg font-bold text-[#F5DABF] sm:text-2xl">{title}</p>
           <button
             type="button"
@@ -232,8 +232,8 @@ export function VideoModal({ src, title, description, githubUrl, onClose }: Moda
           </button>
         </div>
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,0.85fr)]">
-          <VideoPlayer src={src} title={title} autoPlay />
-          <aside className="rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
+          <div className="video-modal-player"><VideoPlayer src={src} title={title} autoPlay /></div>
+          <aside className="video-modal-details rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
             <p className="workflow-text-reveal workflow-text-delay-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Workflow overview</p>
             <h3 className="workflow-text-reveal workflow-text-delay-2 mt-3 font-display text-xl font-bold text-[#F5DABF]">{title}</h3>
             <p className="workflow-text-reveal workflow-text-delay-3 mt-3 text-sm leading-7 text-[#F5DABF]/80">
