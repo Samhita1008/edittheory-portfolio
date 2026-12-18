@@ -194,3 +194,24 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 .portal-light h1, .portal-light h2, .portal-light h3, .portal-light h4 { color:#6C151E !important; -webkit-text-fill-color:#6C151E; }
 .portal-light [class*="bg-zinc-9"] h1, .portal-light [class*="bg-zinc-9"] h2, .portal-light [class*="bg-zinc-9"] h3, .portal-light [class*="bg-zinc-9"] h4 { color:#F5DABF !important; -webkit-text-fill-color:#F5DABF; }
 
+
+
+/* Smooth entrance for the project video modal */
+@keyframes video-modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes video-modal-enter {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.video-modal-backdrop {
+  animation: video-modal-fade-in 280ms ease-out both;
+}
+.video-modal-content {
+  transform-origin: center;
+  animation: video-modal-enter 420ms cubic-bezier(.2, .75, .25, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-modal-backdrop, .video-modal-content { animation: none !important; }
+}
