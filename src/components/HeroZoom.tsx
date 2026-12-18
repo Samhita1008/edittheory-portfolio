@@ -237,6 +237,14 @@ export default function HeroZoom({ stageRef }: { stageRef: RefObject<HTMLElement
     <div className="sticky top-0 overflow-hidden" style={{ height: '100dvh', background: PLATINUM }}>
       {/* The scene the letters open onto */}
       <motion.div className="absolute inset-0 overflow-hidden" style={{ opacity: sceneOpacity, pointerEvents: sceneEvents }}>
+        {/* Quiet dimensional forms: ambient, translucent and deliberately line-free. */}
+        <div aria-hidden="true" className="hero-atmosphere pointer-events-none absolute inset-0 overflow-hidden">
+          <span className="hero-orb hero-orb-one" />
+          <span className="hero-orb hero-orb-two" />
+          <span className="hero-orb hero-orb-three" />
+          <span className="hero-ghost-word">SYSTEMS</span>
+          <span className="hero-index">INDEPENDENT AUTOMATION STUDIO <i>·</i> EST. 2026</span>
+        </div>
         <Pan progress={p} range={[0.58, 0.98]}>
           {/* Intro */}
           <div className="mx-auto flex max-w-6xl flex-col justify-center px-6 sm:px-10" style={{ minHeight: '100dvh' }}>
