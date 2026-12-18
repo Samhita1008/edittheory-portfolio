@@ -216,10 +216,10 @@ export function VideoModal({ src, title, description, githubUrl, onClose }: Moda
       role="dialog"
       aria-modal="true"
       aria-label={`${title} workflow video`}
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#1c0508]/95 p-3 sm:p-8"
+      className="video-modal-backdrop fixed inset-0 z-[90] flex items-center justify-center bg-[#1c0508]/95 p-3 sm:p-8"
       onClick={onClose}
     >
-      <div className="w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
+      <div className="video-modal-content w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between gap-4">
           <p className="min-w-0 truncate font-display text-lg font-bold text-[#F5DABF] sm:text-2xl">{title}</p>
           <button
