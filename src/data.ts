@@ -2,40 +2,16 @@ import { Project, Service, ProcessStep, ClientTier } from './types';
 
 export const SERVICES: Service[] = [
   {
-    id: 'service-outreach',
-    title: 'AI Cold Email + DM Systems',
-    description: 'Stop sending cold campaigns that net zero responses. I design custom cold outreach systems that execute micro-targeted campaigns, landing on-brand qualified leads directly into your inbox.',
+    id: 'service-enquiry-booking',
+    title: 'Enquiry → Follow-up → Booking',
+    description: 'A connected assistant that replies to new enquiries, follows up when needed and helps customers book an appointment or call.',
     bullets: [
-      'Personalized template generation',
-      'Deliverability security planning and custom tracking subdomains',
-      'Bespoke automatic follow-up and objection-handling sequences',
-      'Real-time CRM logging and email notification alerts'
+      'Fast replies using business-approved information',
+      'Lead details captured and organised',
+      'Automatic follow-ups for unanswered enquiries',
+      'Appointment or consultation booking with team handover'
     ],
     iconName: 'outreach'
-  },
-  {
-    id: 'service-scraping',
-    title: 'Lead Scraping Systems',
-    description: 'Ditch manual list building. I build custom extraction scripts to dynamically scrape, qualify, format, and filter prospects across search listings, websites, Maps, and social media networks.',
-    bullets: [
-      'Dynamic search querying tailored to your ideal customer profile',
-      'Automated site and metadata scanning to verify lead quality',
-      'Structured csv/sheets data exports complete with key metrics',
-      'Active verification filters to help protect domain health'
-    ],
-    iconName: 'scraping'
-  },
-  {
-    id: 'service-repurposing',
-    title: 'Content Repurposing Systems',
-    description: 'You record one podcast or high-quality video. I build an automated pipeline that produces 10 highly-optimized content assets distributed across media channels so you hold organic attention with zero re-editing overhead.',
-    bullets: [
-      '1 Long-form interview → 10 tailored distribution assets',
-      'Automated format conversion (Reels, LinkedIn carousels, newsletters)',
-      'Optimized copywriting matching your brand’s bespoke tone of voice',
-      'Direct scheduling options into your media publishing tool'
-    ],
-    iconName: 'repurposing'
   }
 ];
 
