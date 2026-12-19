@@ -85,14 +85,14 @@ function GiantName() {
 
 
 const BUILD_ITEMS = [
-  ['Custom AI Agents:', 'Self-running n8n, custom Node.js scripts.'],
-  ['Lead Scraping & Sifting:', 'Active scrapers returning pre-qualified, clean leads on autopilot.'],
-  ['Tone Master Engines:', 'Brand-specific prompt libraries modeled directly on your writing style.'],
+  ['Enquiry handling:', 'Capture each new enquiry and send a fast, helpful first reply.'],
+  ['Automatic follow-up:', 'Keep conversations moving when a lead has not replied yet.'],
+  ['Appointment booking:', 'Offer available times, confirm bookings and log each lead for your team.'],
 ];
 const HELP_ITEMS = [
-  ['D2C Founders & Operators:', 'Looking to generate high-intent pipeline growth with extremely lean teams.'],
-  ['Outreach & Growth Leads:', 'Burdened by endless lead verification and custom outbound templates.'],
-  ['Video Podcasters & Creators:', 'Needing to distribute organic clips instantly across multi-channels.'],
+  ['Clinics:', 'Handle appointment enquiries, reminders and rescheduling requests.'],
+  ['Salons:', 'Turn service and availability questions into confirmed appointments.'],
+  ['Coaching centres:', 'Respond to course enquiries, collect lead details and book counselling calls.'],
 ];
 
 function BuildSection() {
@@ -105,8 +105,8 @@ function BuildSection() {
         </p>
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {[
-            { h: 'What I Build', p: 'Specialized, single-purpose automation sequences connected directly to your existing workspace.', items: BUILD_ITEMS },
-            { h: 'Who I Help', p: 'Simplifying operations for founders, marketers, and operations leaders.', items: HELP_ITEMS },
+            { h: 'What I Build', p: 'One connected system that takes an enquiry from first reply to follow-up and booking.', items: BUILD_ITEMS },
+            { h: 'Who I Help', p: 'For local service businesses in Chennai that rely on enquiries becoming appointments.', items: HELP_ITEMS },
           ].map((col, ci) => (
             <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
             <div>
@@ -124,14 +124,16 @@ function BuildSection() {
           ))}
           <Rise i={2} className="border-t-2 border-[#F5DABF] pt-5">
           <div>
-            <h3 className="font-display text-2xl font-bold">Custom Solutions</h3>
-            <p className="mt-2 text-sm font-medium leading-relaxed">“If you have a workflow bottleneck, I can design a tailored AI solution for it.”</p>
-            <p className="mt-5 text-sm leading-relaxed text-[#F5DABF]/80">
-              The systems and agent architectures shown on this site represent proven, production-tested blueprints. If your team spends hours on copy-pasting, multi-platform scrapers, custom DB loaders, or manual routing, I will engineer a custom script optimized for your exact system requirements on request.
-            </p>
+            <h3 className="font-display text-2xl font-bold">Other Work</h3>
+            <p className="mt-2 text-sm font-medium leading-relaxed">A few additional automation services, kept separate from the main offer.</p>
+            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#F5DABF]/85">
+              <li><strong className="font-semibold">Lead research &amp; scraping:</strong> structured prospect discovery and qualification.</li>
+              <li><strong className="font-semibold">Content repurposing:</strong> turning long-form video or podcasts into channel-ready assets.</li>
+              <li><strong className="font-semibold">D2C workflow support:</strong> custom internal automations for lean teams.</li>
+            </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#contact-section" className="rounded-sm bg-[#F5DABF] px-5 py-2.5 text-sm font-semibold text-[#0F3D3A] transition hover:bg-[#8c2a35]">
-                Message Custom Scope
+                Ask About Other Work
               </a>
             </div>
           </div>
@@ -342,6 +344,21 @@ export default function App() {
         <HeroZoom stageRef={stageRef} />
       </section>
 
+      <section id="featured-demo" className="relative overflow-hidden bg-[#F5DABF] px-4 py-16 text-[#6C151E] sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#8c2a35]">Watch the system</p>
+              <h2 className="mt-2 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.04]">See an enquiry become a booked call.</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6C151E]/75">A short walkthrough of the enquiry assistant, including instant replies, approved answers, lead logging and booking. This current recording uses Telegram; a WhatsApp version is being prepared.</p>
+            </div>
+            <a href="#contact-section" className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-[#6C151E] px-5 py-3 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a pilot <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          </div>
+          <div className="overflow-hidden rounded-sm bg-[#1c1715] shadow-2xl">
+            <video className="aspect-video w-full" controls playsInline preload="metadata" src={getVideoUrl('project-enquiry-assistant') ?? undefined} aria-label="Enquiry Assistant demo video" />
+          </div>
+        </div>
+      </section>
       <ServiceBand />
       <BuildSection />
 
@@ -451,7 +468,7 @@ export default function App() {
           <p className="text-base text-[#F5DABF]">Frequently Asked Questions</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Clear Answers on Automation.</RevealLine></h2>
           <p className="mt-4 text-base text-[#F5DABF]/75">
-            Everything you need to know about partnering for custom AI automation setups and custom workflow development.
+            How the enquiry, follow-up and booking system works for local service businesses.
           </p>
 
           <div className="mt-10 divide-y divide-[#F5DABF]/20 border-y border-[#F5DABF]/20">
@@ -599,7 +616,7 @@ export default function App() {
         <GiantName />
         <div className="mt-6" />
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-[#F5DABF]/65 md:flex-row">
-          <span>© 2025 - 2026. AI Automation for D2C Brands &amp; Local Businesses.</span>
+          <span>© 2025 - 2026. Enquiry, Follow-up &amp; Booking Systems for Local Businesses.</span>
           <div className="flex items-center gap-5">
             <a href="#about-section" className="hover:text-[#F5DABF]">About</a>
             <a href="#demos-section" className="hover:text-[#F5DABF]">Demos</a>
