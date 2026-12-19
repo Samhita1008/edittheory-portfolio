@@ -40,7 +40,7 @@ export const DEMOS: ShowcaseEntry[] = [
     humanApproval: 'A counsellor takes over any student the assistant cannot answer, and can pause the bot per student.',
     dataStore: 'Google Sheets (students, chats, FAQ, reminders)',
     ownerView: 'Weekly report sheet and summary message (planned)',
-    stack: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'Telegram demo channel'],
+    stack: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'WhatsApp'],
     githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
     liveUrl: '/demos/study-abroad/index.html',
   },
@@ -148,7 +148,7 @@ export const BUILDS: ShowcaseEntry[] = [
     status: 'completed',
     oneLiner: 'Replies to customer enquiries instantly, answers from business-approved information, books calls and keeps the team in control.',
     problem: 'Businesses lose potential customers when enquiries arrive after hours or wait too long for a response.',
-    honestyNote: 'Built and tested on sample data through a Telegram demo. Not piloted with a real business. WhatsApp integration requires the business API setup.',
+    honestyNote: 'Built and tested on sample data using a WhatsApp workflow. Not piloted with a real business; production use requires the business's WhatsApp API setup.',
     workflows: [
       { name: 'Instant enquiry replies', trigger: 'Chat message', does: 'Responds to new customer enquiries at any hour in a natural tone.', ai: 'Reply drafting from approved business information', state: 'built' },
       { name: 'Approved knowledge answers', trigger: 'Chat message', does: 'Answers common questions and objections from a Business Knowledge sheet controlled by the business. Uncovered questions go to the team.', ai: 'Question matching against approved answers', state: 'built' },
@@ -159,7 +159,7 @@ export const BUILDS: ShowcaseEntry[] = [
     humanApproval: 'The team can monitor every enquiry and take over at any point. Questions outside the approved knowledge are handed to a person.',
     dataStore: 'Google Sheets (Business Knowledge and Demo Leads)',
     ownerView: 'Manager bot for enquiry visibility and team intervention',
-    stack: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'Telegram'],
+    stack: ['n8n', 'Groq', 'Google Sheets', 'Google Calendar', 'WhatsApp'],
     githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
   },
   {
