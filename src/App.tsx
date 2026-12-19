@@ -56,7 +56,7 @@ function ServiceBand() {
   const x = useTransform(scrollYProgress, [0, 1], ['6%', '-38%']);
   const words = [...SERVICES, ...SERVICES].map((s) => s.title);
   return (
-    <div ref={ref} aria-label={SERVICES.map((s) => s.title).join(', ')} className="overflow-hidden bg-[#6C151E]/85 py-10 md:py-14 backdrop-blur-md">
+    <div ref={ref} aria-label={SERVICES.map((s) => s.title).join(', ')} className="service-band overflow-hidden bg-[#6C151E]/85 py-10 md:py-14 backdrop-blur-md">
       <motion.div style={{ x }} className="flex w-max items-center gap-10 whitespace-nowrap font-anton text-[clamp(44px,8vw,112px)] uppercase leading-none text-[#F5DABF]" aria-hidden="true">
         {words.map((w, i) => (
           <span key={i} className="flex items-center gap-10">
@@ -266,7 +266,13 @@ export default function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const targets = document.querySelectorAll<HTMLElement>(
-      'section:not(#about-section):not(#process-section) h2, section:not(#about-section):not(#process-section) h3, section:not(#about-section):not(#process-section) p',
+      [
+        'section:not(#about-section):not(#process-section) :is(h1, h2, h3, h4, p, li, article, figure, img, video, blockquote, dl, button, input, textarea, select)',
+        'section:not(#about-section):not(#process-section) a',
+        '.service-band',
+        'footer > div',
+        'footer a',
+      ].join(', '),
     );
     if (reduceMotion || !('IntersectionObserver' in window)) {
       targets.forEach((el) => el.classList.add('scroll-text-visible'));
