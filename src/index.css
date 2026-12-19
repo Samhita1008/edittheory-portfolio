@@ -257,7 +257,7 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 }
 
 
-/* Subtle text entrances as each section enters the viewport */
+/* Subtle entrances for all page content as each section enters the viewport */
 .scroll-text-reveal {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
