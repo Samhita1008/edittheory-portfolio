@@ -27,7 +27,7 @@ export const DEMOS: ShowcaseEntry[] = [
     title: 'Study-Abroad Webinar & Enquiry Assistant',
     category: 'Education consultancy',
     status: 'in-progress',
-    oneLiner: 'Registers students for a webinar, reminds them until the day, answers their questions, and hands warm leads to a counsellor.',
+    oneLiner: 'A student can register through the webinar landing page and receive an instant WhatsApp confirmation. Students who register through the Google Form enter the same workflow, with their details and consent recorded in the response sheet. After registration, the system sends scheduled reminders in the days leading up to the webinar, with a maximum of seven per student. Students can message with questions and receive answers from the approved FAQ. If a question needs a person, the assistant alerts a counsellor and pauses for that student so the counsellor can take over.',
     problem: 'Consultancies lose students between registration and the webinar, and after it. Replies are slow and follow-up depends on one person remembering.',
     honestyNote: 'Core workflows are built and were tested on sample data only. The owner report is still planned. Not live with any real consultancy.',
     workflows: [
