@@ -271,7 +271,7 @@ export default function HeroZoom({ stageRef }: { stageRef: RefObject<HTMLElement
                   Automation that follows up, so you don’t lose customers.
                 </h2>
                 <p className="mt-5 text-lg leading-relaxed text-[#6C151E]/90">
-                  I’m Samhita, a freelance AI automation engineer. I build n8n and LLM systems that capture enquiries, follow up automatically and book customers for D2C brands and local businesses. Nine systems built, six published on GitHub.
+                  I’m Samhita, a freelance AI automation engineer in Chennai. I build enquiry, follow-up and booking systems for clinics, salons and coaching centres. The system responds using business-approved information and keeps your team in control.
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-[#6C151E]/70">
                   Every system keeps a person in control: nothing goes out under your name until you approve it.

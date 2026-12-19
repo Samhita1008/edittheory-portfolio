@@ -85,14 +85,14 @@ function GiantName() {
 
 
 const BUILD_ITEMS = [
-  ['Custom AI Agents:', 'Self-running n8n, custom Node.js scripts.'],
-  ['Lead Scraping & Sifting:', 'Active scrapers returning pre-qualified, clean leads on autopilot.'],
-  ['Tone Master Engines:', 'Brand-specific prompt libraries modeled directly on your writing style.'],
+  ['Enquiry handling:', 'Capture each new enquiry and send a fast, helpful first reply.'],
+  ['Automatic follow-up:', 'Keep conversations moving when a lead has not replied yet.'],
+  ['Appointment booking:', 'Offer available times, confirm bookings and log each lead for your team.'],
 ];
 const HELP_ITEMS = [
-  ['D2C Founders & Operators:', 'Looking to generate high-intent pipeline growth with extremely lean teams.'],
-  ['Outreach & Growth Leads:', 'Burdened by endless lead verification and custom outbound templates.'],
-  ['Video Podcasters & Creators:', 'Needing to distribute organic clips instantly across multi-channels.'],
+  ['Clinics:', 'Handle appointment enquiries, reminders and rescheduling requests.'],
+  ['Salons:', 'Turn service and availability questions into confirmed appointments.'],
+  ['Coaching centres:', 'Respond to course enquiries, collect lead details and book counselling calls.'],
 ];
 
 function BuildSection() {
@@ -101,12 +101,12 @@ function BuildSection() {
       <div className="relative mx-auto max-w-6xl">
         <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>Focused on real client conversions.</RevealLine></h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F5DABF]/80">
-          I don't build generic AI chatbots. I design highly specialized systems that replace hours of manual work with reliable autonomous pipelines.
+          I build one focused system: it responds to enquiries, follows up and helps customers book, while your team stays in control.
         </p>
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {[
-            { h: 'What I Build', p: 'Specialized, single-purpose automation sequences connected directly to your existing workspace.', items: BUILD_ITEMS },
-            { h: 'Who I Help', p: 'Simplifying operations for founders, marketers, and operations leaders.', items: HELP_ITEMS },
+            { h: 'What I Build', p: 'One connected system that takes an enquiry from first reply to follow-up and booking.', items: BUILD_ITEMS },
+            { h: 'Who I Help', p: 'For local service businesses in Chennai that rely on enquiries becoming appointments.', items: HELP_ITEMS },
           ].map((col, ci) => (
             <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
             <div>
@@ -124,14 +124,16 @@ function BuildSection() {
           ))}
           <Rise i={2} className="border-t-2 border-[#F5DABF] pt-5">
           <div>
-            <h3 className="font-display text-2xl font-bold">Custom Solutions</h3>
-            <p className="mt-2 text-sm font-medium leading-relaxed">“If you have a workflow bottleneck, I can design a tailored AI solution for it.”</p>
-            <p className="mt-5 text-sm leading-relaxed text-[#F5DABF]/80">
-              The systems and agent architectures shown on this site represent proven, production-tested blueprints. If your team spends hours on copy-pasting, multi-platform scrapers, custom DB loaders, or manual routing, I will engineer a custom script optimized for your exact system requirements on request.
-            </p>
+            <h3 className="font-display text-2xl font-bold">Other Work</h3>
+            <p className="mt-2 text-sm font-medium leading-relaxed">A few additional automation services, kept separate from the main offer.</p>
+            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#F5DABF]/85">
+              <li><strong className="font-semibold">Lead research &amp; scraping:</strong> structured prospect discovery and qualification.</li>
+              <li><strong className="font-semibold">Content repurposing:</strong> turning long-form video or podcasts into channel-ready assets.</li>
+              <li><strong className="font-semibold">D2C workflow support:</strong> custom internal automations for lean teams.</li>
+            </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#contact-section" className="rounded-sm bg-[#F5DABF] px-5 py-2.5 text-sm font-semibold text-[#0F3D3A] transition hover:bg-[#8c2a35]">
-                Message Custom Scope
+                Ask About Other Work
               </a>
             </div>
           </div>
@@ -145,24 +147,20 @@ function BuildSection() {
 
 const FAQS = [
   {
-    question: 'What kind of problems do you solve?',
-    answer:
-      'I eliminate routine, manual business bottlenecks. This includes scraping and qualifying leads from niche databases, auto-writing personalized outreach campaigns, and recycling a single audio/video piece into complete newsletter campaigns, short video scripts, and high-engagement social carousels matching your exact team or founder persona.',
+    question: 'What does the enquiry assistant handle?',
+    answer: 'It captures new enquiries, replies using information your business has approved, collects lead details, follows up when a customer goes quiet and can book a call or appointment. Your team can step in whenever needed.',
   },
   {
-    question: 'Do you only build the 3 listed agents?',
-    answer:
-      'No. The 3 systems (Content Repurposing, AI Cold Outreach, and Lead Discovery) are ready-to-run blueprints that address the major pain points most D2C founders face. However, I specialize in custom AI automation and routinely design custom systems modeled after your unique operations.',
+    question: 'Who is this system for?',
+    answer: 'It is designed for local service businesses such as clinics, salons and coaching centres in Chennai that receive enquiries through messaging and want to turn more of them into confirmed appointments or calls.',
   },
   {
-    question: 'Can you build custom workflows?',
-    answer:
-      'Yes, absolutely. If you have a specific manual process or bottleneck (e.g. copying data between tools, tracking customer reviews, automating inventory logging, or syncing messaging tools), I can design a tailored AI solution for it.',
+    question: 'Does it work with WhatsApp?',
+    answer: 'The current walkthrough uses Telegram. A WhatsApp version needs the business WhatsApp API setup and will be configured around your business account. The website does not claim that the current demo is already connected to WhatsApp.',
   },
   {
-    question: 'How do clients work with you?',
-    answer:
-      'We usually start with a quick, high-impact diagnostic review. This lets us map out your custom pipeline and evaluate potential time and cost savings. From there, we either kick off with a small Pilot Project or design a full custom system. Every deployment is complete with continuous coaching and walkthrough clips so you maintain full workspace independence.',
+    question: 'How does a pilot work?',
+    answer: 'We map your enquiry flow, agree on the information the assistant can use, connect the required tools and test the replies, follow-ups and booking handover before launch. Your team stays in control of exceptions and sensitive replies.',
   },
 ];
 
@@ -342,6 +340,21 @@ export default function App() {
         <HeroZoom stageRef={stageRef} />
       </section>
 
+      <section id="featured-demo" className="relative overflow-hidden bg-[#F5DABF] px-4 py-16 text-[#6C151E] sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#8c2a35]">Watch the system</p>
+              <h2 className="mt-2 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.04]">See an enquiry become a booked call.</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6C151E]/75">A short walkthrough of the enquiry assistant, including instant replies, approved answers, lead logging and booking. This current recording uses Telegram; a WhatsApp version is being prepared.</p>
+            </div>
+            <a href="#contact-section" className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-[#6C151E] px-5 py-3 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a pilot <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          </div>
+          <div className="overflow-hidden rounded-sm bg-[#1c1715] shadow-2xl">
+            <video className="aspect-video w-full" controls playsInline preload="metadata" src={getVideoUrl('project-enquiry-assistant') ?? undefined} aria-label="Enquiry Assistant demo video" />
+          </div>
+        </div>
+      </section>
       <ServiceBand />
       <BuildSection />
 
@@ -402,46 +415,22 @@ export default function App() {
       {/* PRICING */}
       <section id="pricing-section" className="relative overflow-hidden bg-[#F5DABF]/90 px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
-          <p className="text-base text-[#8c2a35]">The Pricing Framework</p>
-          <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>How I partner for leverage.</RevealLine></h2>
+          <p className="text-base text-[#8c2a35]">Start with a focused pilot</p>
+          <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>One system. One clear outcome.</RevealLine></h2>
           <p className="mt-4 max-w-2xl text-base text-[#6C151E]/75">
-            I usually begin with a small, focused pilot build so you can see the workflow in action with zero risk.
+            We start with your enquiry flow, then configure and test the replies, follow-ups and booking handover around your business. Pilot scope and pricing are confirmed before work begins.
           </p>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {CLIENT_TIERS.map((tier, i) => (
-              <Rise key={tier.tier} i={i} className="flex">
-              <div
-                key={tier.tier}
-                className={`flex w-full flex-col rounded-sm p-7 ${i === 1 ? 'bg-[#6C151E] text-[#F5DABF]' : 'border border-[#6C151E]/20'}`}
-              >
-                <p className={`text-sm ${i === 1 ? 'text-[#F5DABF]' : 'text-[#8c2a35]'}`}>Pricing Plan</p>
-                <h3 className="mt-1 font-display text-2xl font-bold">{tier.tier}</h3>
-                <p className={`mt-3 text-sm leading-relaxed ${i === 1 ? 'text-[#F5DABF]/80' : 'text-[#6C151E]/75'}`}>{tier.description}</p>
-                <ul className={`mt-5 flex-1 space-y-2.5 border-t pt-5 text-sm leading-relaxed ${i === 1 ? 'border-[#F5DABF]/20' : 'border-[#6C151E]/15'}`}>
-                  {tier.deliverables.map((d) => (
-                    <li key={d} className="flex gap-2.5">
-                      <span aria-hidden="true" className="text-[#8c2a35]">✓</span>
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#contact-section"
-                  className={`mt-7 rounded-sm px-5 py-3 text-center text-sm font-bold transition ${
-                    i === 1 ? 'bg-[#F5DABF] text-[#6C151E] hover:bg-[#fbe9d6]' : 'border border-[#6C151E]/40 hover:bg-[#6C151E] hover:text-[#F5DABF]'
-                  }`}
-                >
-                  Select Pilot Setup
-                </a>
-              </div>
-              </Rise>
-            ))}
+          <div className="mt-10 max-w-xl rounded-sm border border-[#6C151E]/20 p-7">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#8c2a35]">Enquiry-to-booking pilot</p>
+            <h3 className="mt-2 font-display text-2xl font-bold">A working first version for your business</h3>
+            <ul className="mt-5 space-y-3 border-t border-[#6C151E]/15 pt-5 text-sm leading-relaxed">
+              <li>✓ Enquiry capture and instant first replies</li>
+              <li>✓ Follow-up sequence for unanswered enquiries</li>
+              <li>✓ Appointment or consultation booking flow</li>
+              <li>✓ Team handover and testing before launch</li>
+            </ul>
+            <a href="#contact-section" className="mt-7 inline-flex rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-bold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a pilot</a>
           </div>
-
-          <p className="mx-auto mt-10 max-w-2xl rounded-sm bg-[#F5DABF]/25 px-5 py-4 text-center text-sm">
-            <strong>System Hand-off Memo:</strong> Every system I build ships with solid setup checklists and video walkthroughs so you gain complete, unmanaged autonomy.
-          </p>
         </div>
       </section>
 
@@ -451,7 +440,7 @@ export default function App() {
           <p className="text-base text-[#F5DABF]">Frequently Asked Questions</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Clear Answers on Automation.</RevealLine></h2>
           <p className="mt-4 text-base text-[#F5DABF]/75">
-            Everything you need to know about partnering for custom AI automation setups and custom workflow development.
+            How the enquiry, follow-up and booking system works for local service businesses.
           </p>
 
           <div className="mt-10 divide-y divide-[#F5DABF]/20 border-y border-[#F5DABF]/20">
@@ -492,9 +481,9 @@ export default function App() {
 
           <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-sm bg-[#8c2a35] p-6 sm:flex-row sm:items-center">
             <div>
-              <h3 className="font-display text-lg font-bold">Got a specific workflow bottleneck?</h3>
+              <h3 className="font-display text-lg font-bold">Want to improve how enquiries become bookings?</h3>
               <p className="mt-1 text-sm text-[#F5DABF]/80">
-                Let's design a custom-tailored automation system optimized for your exact conversion rate requirements.
+                Let's map your current enquiry and booking process.
               </p>
             </div>
             <a href="#contact-section" className="shrink-0 rounded-sm bg-[#F5DABF] px-6 py-3 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
@@ -571,13 +560,13 @@ export default function App() {
                     </label>
                   </div>
                   <label className="block text-sm font-medium">
-                    Explain your manual bottleneck
+                    Where do enquiries currently get stuck?
                     <textarea
                       required
                       rows={4}
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
-                      placeholder="e.g. Recreating newsletter articles from podcasts takes too many hours, or we need lead sifting lists..."
+                      placeholder="e.g. We miss enquiries after business hours, or follow-ups and appointment bookings are manual..."
                       className="mt-1 w-full resize-none rounded-sm border border-[#F5DABF]/25 bg-white px-3 py-2.5 text-sm"
                     />
                   </label>
@@ -599,7 +588,7 @@ export default function App() {
         <GiantName />
         <div className="mt-6" />
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-[#F5DABF]/65 md:flex-row">
-          <span>© 2025 - 2026. AI Automation for D2C Brands &amp; Local Businesses.</span>
+          <span>© 2025 - 2026. Enquiry, Follow-up &amp; Booking Systems for Local Businesses.</span>
           <div className="flex items-center gap-5">
             <a href="#about-section" className="hover:text-[#F5DABF]">About</a>
             <a href="#demos-section" className="hover:text-[#F5DABF]">Demos</a>
