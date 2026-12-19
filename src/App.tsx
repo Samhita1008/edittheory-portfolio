@@ -264,6 +264,33 @@ export default function App() {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll<HTMLElement>(
+      'section:not(#about-section):not(#process-section) h2, section:not(#about-section):not(#process-section) h3, section:not(#about-section):not(#process-section) p',
+    );
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('scroll-text-visible'));
+      return;
+    }
+
+    const observers: IntersectionObserver[] = [];
+    targets.forEach((el, index) => {
+      el.classList.add('scroll-text-reveal');
+      el.style.setProperty('--scroll-reveal-delay', `${Math.min(index % 4, 3) * 65}ms`);
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add('scroll-text-visible');
+          observer.unobserve(el);
+        }
+      }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((observer) => observer.disconnect());
+  }, []);
+
+  useEffect(() => {
     const route = () => {
       const params = new URLSearchParams(window.location.search);
       const q = params.get('project') || params.get('id') || (window.location.hash ? window.location.hash.replace('#', '') : null);
