@@ -110,28 +110,7 @@ export const DEMOS: ShowcaseEntry[] = [
     ownerView: 'Report of quotes sent, win rate and average response time',
     stack: ['n8n', 'Groq', 'Gmail', 'Google Sheets', 'Google Docs'],
   },
-  {
-    id: 'demo-invoice-to-cash',
-    kind: 'demo',
-    number: 5,
-    title: 'Invoice-to-Cash Collection',
-    category: 'Finance operations',
-    status: 'concept',
-    oneLiner: 'Reminds customers about unpaid invoices, reads their replies, and escalates disputes to a person.',
-    problem: 'Chasing payments is awkward and easy to forget, so cash arrives late even when customers intend to pay.',
-    honestyNote: 'Concept blueprint. Nothing is built. A demo would use sample invoices and never move real money.',
-    workflows: [
-      { name: 'Invoice intake', trigger: 'Sheet change', does: 'Picks up new invoices from the ledger sheet and sets due dates.', state: 'planned' },
-      { name: 'Reminder ladder', trigger: 'Schedule', does: 'Sends friendly, firm and final reminders on a fixed schedule.', ai: 'Tone-matched reminder drafting', state: 'planned' },
-      { name: 'Reply handling', trigger: 'Email', does: 'Reads replies and tags them as paid, promised date or dispute.', ai: 'Reply classification', state: 'planned' },
-      { name: 'Escalation approval', trigger: 'Webhook', does: 'Sends disputes and late accounts to the owner for a decision.', state: 'planned' },
-      { name: 'Aging report', trigger: 'Schedule', does: 'Reports what is owed, what is overdue and what was collected.', state: 'planned' },
-    ],
-    humanApproval: 'The owner approves every escalation and any message to a disputed account.',
-    dataStore: 'Google Sheets (invoice ledger, reminder log)',
-    ownerView: 'Weekly aging and collection report',
-    stack: ['n8n', 'Groq', 'Gmail', 'Google Sheets'],
-  },
+
 ];
 
 /* ------------------------------------------------------------------ */
