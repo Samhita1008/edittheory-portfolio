@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Maximize, Pause, Play, Square, Volume2, VolumeX, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Maximize, Pause, Play, Square, X, Inbox, ScanText, Calculator, FileText, ShieldCheck, Send, Clock3, PackageCheck, ChartNoAxesCombined } from 'lucide-react';
 
 const fmt = (s: number) => {
   if (!isFinite(s) || s < 0) s = 0;
@@ -188,11 +189,12 @@ interface ModalProps {
   title: string;
   description?: string;
   githubUrl?: string;
+  entryId?: string;
   onClose: () => void;
 }
 
 /** Large forward-facing player. Opens and plays at once from the click that opened it. */
-export function VideoModal({ src, title, description, githubUrl, onClose }: ModalProps) {
+export function VideoModal({ src, title, description, githubUrl, entryId, onClose }: ModalProps) {
   useEffect(() => {
     if (!src) return;
     const onKey = (e: KeyboardEvent) => {
@@ -230,20 +232,43 @@ export function VideoModal({ src, title, description, githubUrl, onClose }: Moda
         </div>
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,0.85fr)]">
           <div className="video-modal-player"><VideoPlayer src={src} title={title} autoPlay /></div>
-          <aside className="video-modal-details rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
-            <p className="workflow-text-reveal workflow-text-delay-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Workflow overview</p>
-            <h3 className="workflow-text-reveal workflow-text-delay-2 mt-3 font-display text-xl font-bold text-[#F5DABF]">{title}</h3>
-            <p className="workflow-text-reveal workflow-text-delay-3 mt-3 text-sm leading-7 text-[#F5DABF]/80">
-              {description || 'This workflow connects the steps shown in the video into one organised process.'}
-            </p>
-            {githubUrl && (
-              <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="workflow-text-reveal workflow-text-delay-4 mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[#F5DABF]/50 pb-1 text-sm font-semibold text-[#F5DABF] transition hover:border-[#F5DABF] hover:text-white">
-                View GitHub Repository <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </aside>
-        </div>
+          {entryId === "demo-b2b-quotation" ? <B2BQuotationWalkthrough /> : (
+            <aside className="video-modal-details rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
+              <p className="workflow-text-reveal workflow-text-delay-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Workflow overview</p>
+              <h3 className="workflow-text-reveal workflow-text-delay-2 mt-3 font-display text-xl font-bold text-[#F5DABF]">{title}</h3>
+              <p className="workflow-text-reveal workflow-text-delay-3 mt-3 text-sm leading-7 text-[#F5DABF]/80">{description || "This workflow connects the steps shown in the video into one organised process."}</p>
+              {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="workflow-text-reveal workflow-text-delay-4 mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[#F5DABF]/50 pb-1 text-sm font-semibold text-[#F5DABF] transition hover:border-[#F5DABF] hover:text-white">View GitHub Repository <span aria-hidden="true">↗</span></a>}
+            </aside>
+          )}       </div>
       </div>
     </div>
+  );
+}
+
+const B2B_STEPS = [
+  { icon: Inbox, title: "Capture the enquiry", tag: "01 · INTAKE", body: "New requests from IndiaMART, email, WhatsApp or a website form enter one shared queue. The buyer receives an instant acknowledgement." },
+  { icon: ScanText, title: "Read the specifications", tag: "02 · AI EXTRACTION", body: "AI structures the product, size, material, quantity, delivery location and required date. If a key detail is missing, it drafts one concise clarification question." },
+  { icon: Calculator, title: "Match and calculate", tag: "03 · PRICING RULES", body: "The request is matched against the product catalogue. Deterministic rules apply rate cards, quantity slabs, GST and freight. AI extracts details; it does not calculate prices." },
+  { icon: FileText, title: "Prepare the quotation", tag: "04 · QUOTE DRAFT", body: "A branded PDF is generated with line items, taxes, delivery terms, a unique quote number and validity period." },
+  { icon: ShieldCheck, title: "Get owner approval", tag: "05 · HUMAN CHECKPOINT", body: "The owner receives the draft with Approve, Edit or Reject actions. Unusual specifications, custom products or uncertain pricing are routed for manual costing." },
+  { icon: Send, title: "Send the approved quote", tag: "06 · DELIVERY", body: "Only after approval, the final quotation is sent to the buyer through the agreed channel, such as WhatsApp or email. The send status is logged." },
+  { icon: Clock3, title: "Follow up intelligently", tag: "07 · FOLLOW-UP", body: "If there is no reply, reminders can be scheduled for day 1, 3 and 7. A revision request reopens the quote and returns it to approval." },
+  { icon: PackageCheck, title: "Hand over the order", tag: "08 · ORDER", body: "When the buyer accepts, the quote is converted into an order record. The owner and dispatch team receive the details needed for fulfilment." },
+  { icon: ChartNoAxesCombined, title: "Track the pipeline", tag: "09 · VISIBILITY", body: "A dashboard brings together incoming enquiries, quote turnaround time, quotes sent, acceptance rate and pipeline value." },
+];
+
+function B2BQuotationWalkthrough() {
+  return (
+    <aside className="b2b-walkthrough relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/20 bg-[#25080d] text-[#F5DABF]">
+      <div className="sticky top-0 z-10 border-b border-[#F5DABF]/15 bg-[#25080d]/95 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6">
+        <div className="flex items-center justify-between gap-3"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/55">B2B sales automation · concept flow</p><span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-amber-200">Human-approved</span></div>
+        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">How it works</h3>
+        <p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/65">From a buyer’s first message to an approved quote and an order handover.</p>
+        <div className="mt-4 rounded-sm border border-[#F5DABF]/15 bg-white/[0.035] p-3"><div className="flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF]/50"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Example buyer enquiry</div><p className="mt-2 text-sm font-medium leading-relaxed">“Need 500 pcs 1-inch SS ball valve, delivery Ahmedabad, by 15th.”</p><div className="mt-3 flex flex-wrap gap-1.5">{["500 pcs","1-inch","SS","Ahmedabad","By 15th"].map((v) => <span key={v} className="rounded-sm bg-[#F5DABF]/10 px-2 py-1 text-[10px] text-[#F5DABF]/80">{v}</span>)}</div></div>
+      </div>
+      <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{B2B_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
+        <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> The owner stays in control</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">AI reads and organises the request. Pricing follows fixed business rules. A person approves every quotation before it reaches the buyer.</p></div></div>
+      <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for manufacturers, distributors and B2B traders. Channel integrations, pricing rules and approval actions are configured to each business.</p></div>
+    </aside>
   );
 }
