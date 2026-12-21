@@ -6,7 +6,6 @@ import { BUILDS, DEMOS, getVideoUrl } from './showcase';
 import { Project, ShowcaseEntry } from './types';
 import { ShowcaseDetail, ShowcaseSection } from './components/Showcase';
 import { VideoModal } from './components/VideoPlayer';
-import ClientPortal from './components/ClientPortal';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import HeroZoom, { STAGE_STOPS, scrollToStage } from './components/HeroZoom';
@@ -360,7 +359,6 @@ export default function App() {
             <a href="#demos-section" className={navLink}>Demos</a>
             <a href="#projects-section" className={navLink}>Projects</a>
             <a href="#process-section" className={`${navLink} hidden sm:block`}>Work Process</a>
-            <a href="#client-portal-section" className={`${navLink} hidden md:block`}>Portal Space</a>
             <a href="#contact-section" className="whitespace-nowrap rounded-sm bg-[#F5DABF] px-4 py-1.5 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
               Get In Touch
             </a>
@@ -384,7 +382,7 @@ export default function App() {
             <a href="#contact-section" className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-[#6C151E] px-5 py-3 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a pilot <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
           </div>
           <div className="overflow-hidden rounded-sm bg-[#1c1715] shadow-2xl">
-            <video className="aspect-video w-full" controls playsInline preload="metadata" src={getVideoUrl('project-enquiry-assistant') ?? undefined} aria-label="Enquiry Assistant demo video" />
+            <video className="aspect-video w-full" controls playsInline preload="metadata" muted src={getVideoUrl('project-enquiry-assistant') ?? undefined} aria-label="Enquiry Assistant demo video" />
           </div>
         </div>
       </section>
@@ -439,11 +437,6 @@ export default function App() {
 
       {/* PROCESS (pinned, silhouette lights up) */}
       <ProcessStory />
-
-      {/* PORTAL */}
-      <section id="client-portal-section" className="relative overflow-hidden bg-[#EBCDAE] px-4 py-24 sm:px-8">
-        <div className="relative mx-auto max-w-6xl"><ClientPortal theme="dark" /></div>
-      </section>
 
       {/* PRICING */}
       <section id="pricing-section" className="relative overflow-hidden bg-[#F5DABF]/90 px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
