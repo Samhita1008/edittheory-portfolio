@@ -105,7 +105,7 @@ function BuildSection() {
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {[
             { h: 'What I Build', p: 'One connected system that takes an enquiry from first reply to follow-up and booking.', items: BUILD_ITEMS },
-            { h: 'Who I Help', p: 'For local service businesses in Chennai that rely on enquiries becoming appointments.', items: HELP_ITEMS },
+            { h: 'Who I Help', p: 'For service businesses that rely on enquiries becoming appointments.', items: HELP_ITEMS },
           ].map((col, ci) => (
             <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
             <div>
@@ -151,11 +151,11 @@ const FAQS = [
   },
   {
     question: 'Who is this system for?',
-    answer: 'It is designed for local service businesses such as clinics, salons and coaching centres in Chennai that receive enquiries through messaging and want to turn more of them into confirmed appointments or calls.',
+    answer: 'It is designed for service businesses such as clinics, salons and coaching centres that receive enquiries through messaging and want to turn more of them into confirmed appointments or calls.',
   },
   {
     question: 'Does it work with WhatsApp?',
-    answer: 'The current walkthrough uses Telegram. A WhatsApp version needs the business WhatsApp API setup and will be configured around your business account. The website does not claim that the current demo is already connected to WhatsApp.',
+    answer: 'Yes. The assistant can handle customer conversations on WhatsApp and can be configured around your business account and enquiry flow.',
   },
   {
     question: 'How does a pilot work?',
@@ -377,7 +377,7 @@ export default function App() {
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#8c2a35]">Watch the system</p>
               <h2 className="mt-2 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.04]">See an enquiry become a booked call.</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6C151E]/75">A short walkthrough of the enquiry assistant, including instant replies, approved answers, lead logging and booking. This current recording uses Telegram; a WhatsApp version is being prepared.</p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6C151E]/75">A short walkthrough of the WhatsApp enquiry assistant, including instant replies, approved answers, lead logging and booking.</p>
             </div>
             <a href="#contact-section" className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-[#6C151E] px-5 py-3 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a pilot <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
           </div>

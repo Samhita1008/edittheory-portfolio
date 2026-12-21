@@ -121,9 +121,9 @@ export const PROJECTS: Project[] = [
     agentNumber: 9,
     title: 'Enquiry Assistant (demo)',
     category: 'Enquiry Response',
-    badge: 'Demo on Telegram',
+    badge: 'WhatsApp Demo',
     codeAvailabilityNote: 'Workflow file private (on request)',
-    demoModeNote: 'Built and tested on sample data. The demo runs on Telegram. A WhatsApp version is the next step and needs the WhatsApp Business API set up first. Not piloted with a real business yet.',
+    demoModeNote: 'Built and tested on sample data using a WhatsApp workflow. Not piloted with a real business yet; production use requires the business WhatsApp Business API setup.',
     oneLiner: 'Replies to a new enquiry straight away, answers common doubts from approved business information, books a call, and keeps a manager in control from a second bot.',
     description: 'An n8n workflow that answers customer enquiries instantly, including after office hours, books a call on the calendar, and gives the team a manager bot to stay in control.',
     overview: 'An enquiry sent after office hours often waits until the next morning, and by then the customer has asked someone else. This assistant replies at once in a natural tone, answers common doubts and objections from a Business Knowledge sheet the business approves, and books a call. Every enquiry is logged to a leads sheet, and a separate manager bot lets the team see what came in and step in. Anything outside the approved information goes to a person.',
@@ -149,7 +149,7 @@ export const PROJECTS: Project[] = [
         description: 'Each enquiry is saved to a leads sheet. The manager bot shows the team what came in so a person can step in at any point.'
       }
     ],
-    technologyLine: 'n8n · Groq · Google Sheets · Google Calendar · Telegram',
+    technologyLine: 'n8n · Groq · Google Sheets · Google Calendar · WhatsApp',
     githubUrl: 'https://github.com/Samhita1008/edit-theory-agents/tree/main/9-enquiry-assistant',
     liveUrl: '/projects.html',
     images: ['/images/agent9-client-bot.png'],
