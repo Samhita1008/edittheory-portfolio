@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Maximize, Pause, Play, Square, X, Inbox, ScanText, Calculator, FileText, ShieldCheck, Send, Clock3, PackageCheck, ChartNoAxesCombined } from 'lucide-react';
+import { Maximize, Pause, Play, Square, X, Inbox, ScanText, Calculator, FileText, ShieldCheck, Send, Clock3, PackageCheck, ChartNoAxesCombined, GraduationCap, CalendarDays, MessageCircle, ClipboardList, Flame, UserRound, RefreshCw, LayoutDashboard, Globe2 } from 'lucide-react';
 
 const fmt = (s: number) => {
   if (!isFinite(s) || s < 0) s = 0;
@@ -232,7 +232,7 @@ export function VideoModal({ src, title, description, githubUrl, entryId, onClos
         </div>
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,0.85fr)]">
           <div className="video-modal-player"><VideoPlayer src={src} title={title} autoPlay /></div>
-          {entryId === "demo-b2b-quotation" ? <B2BQuotationWalkthrough /> : (
+          {entryId === "demo-b2b-quotation" ? <B2BQuotationWalkthrough /> : entryId === "demo-study-abroad" ? <StudyAbroadWalkthrough /> : (
             <aside className="video-modal-details rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
               <p className="workflow-text-reveal workflow-text-delay-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Workflow overview</p>
               <h3 className="workflow-text-reveal workflow-text-delay-2 mt-3 font-display text-xl font-bold text-[#F5DABF]">{title}</h3>
@@ -269,6 +269,37 @@ function B2BQuotationWalkthrough() {
       <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{B2B_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
         <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> The owner stays in control</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">AI reads and organises the request. Pricing follows fixed business rules. A person approves every quotation before it reaches the buyer.</p></div></div>
       <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for manufacturers, distributors and B2B traders. Channel integrations, pricing rules and approval actions are configured to each business.</p></div>
+    </aside>
+  );
+}
+
+const STUDY_ABROAD_STEPS = [
+  { icon: ClipboardList, title: "Capture the registration", tag: "01 · SIGN-UP", body: "A landing-page form saves the student’s name, phone number, target country and intake in one student record. Other approved registration sources can feed the same record." },
+  { icon: MessageCircle, title: "Confirm on WhatsApp", tag: "02 · INSTANT CONFIRMATION", body: "Within seconds, the student receives the webinar date, time and joining link, so they know their registration went through." },
+  { icon: CalendarDays, title: "Build up to the webinar", tag: "03 · REMINDER SEQUENCE", body: "Scheduled countdown messages keep the webinar on the student’s radar, followed by a final reminder one hour before it starts. Frequency and consent rules are configured for the consultancy." },
+  { icon: Globe2, title: "Answer common questions", tag: "04 · AI ASSISTANT", body: "Students can ask about fees, IELTS, visas and the application process on WhatsApp. The assistant answers only from the consultancy’s approved fact sheet and flags anything it cannot verify." },
+  { icon: ScanText, title: "Understand the student’s plans", tag: "05 · REQUIREMENT CAPTURE", body: "During the conversation, it collects intended course, budget, test scores and preferred timeline, then adds those details to the student record." },
+  { icon: Flame, title: "Prioritise enquiries", tag: "06 · LEAD QUALIFICATION", body: "The system uses agreed criteria to classify each student as hot, warm or cold, helping the team focus on students who are ready for a conversation." },
+  { icon: UserRound, title: "Hand hot leads to a counsellor", tag: "07 · HUMAN HANDOVER", body: "A hot lead is sent to a counsellor with a concise summary of the student’s goals and requirements. The assistant pauses for that student so the counsellor can take over." },
+  { icon: RefreshCw, title: "Follow up after the event", tag: "08 · POST-WEBINAR", body: "Attendees receive the replay and an option to book a call. Students who missed the session receive a rebooking link, keeping the next step clear." },
+  { icon: LayoutDashboard, title: "See the full funnel", tag: "09 · DASHBOARD", body: "A dashboard brings together registrations, attendance, hot/warm/cold leads and counsellor bookings, so the consultancy can see where students drop off." },
+];
+
+function StudyAbroadWalkthrough() {
+  return (
+    <aside className="b2b-walkthrough relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/20 bg-[#25080d] text-[#F5DABF]">
+      <div className="sticky top-0 z-10 border-b border-[#F5DABF]/15 bg-[#25080d]/95 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6">
+        <div className="flex items-center justify-between gap-3"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/55">Student journey · webinar to counselling</p><span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Human handover</span></div>
+        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">How it works</h3>
+        <p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/65">One connected journey from a student’s first sign-up to a conversation with the right counsellor.</p>
+        <div className="mt-4 overflow-hidden rounded-sm border border-[#F5DABF]/15 bg-white/[0.035]">
+          <div className="flex items-center gap-2 border-b border-[#F5DABF]/10 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF]/50"><GraduationCap size={13} /> Example student journey</div>
+          <div className="p-3"><p className="text-sm font-semibold">“Study in Germany” webinar</p><div className="mt-3 grid grid-cols-3 gap-2">{[["01","Register"],["02","Attend"],["03","Counsellor"]].map(([n,label]) => <div key={n} className="rounded-sm bg-[#F5DABF]/[0.07] p-2"><p className="text-[9px] text-amber-200/65">{n}</p><p className="mt-1 text-[10px] font-medium">{label}</p></div>)}</div></div>
+        </div>
+      </div>
+      <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{STUDY_ABROAD_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
+        <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> Counsellors stay in control</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">Answers come from approved consultancy information. Unverified questions are escalated, and the assistant pauses when a counsellor takes over.</p></div></div>
+      <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for study-abroad consultancies. Webinar schedules, consent rules, approved answers, qualification criteria and counsellor routing are configured to each organisation.</p></div>
     </aside>
   );
 }
