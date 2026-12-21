@@ -20,7 +20,7 @@ export function VideoPlayer({ src, title, autoPlay = false }: PlayerProps) {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [stopped, setStopped] = useState(true);
   const [error, setError] = useState(false);
 
@@ -113,7 +113,7 @@ export function VideoPlayer({ src, title, autoPlay = false }: PlayerProps) {
         className="aspect-video w-full bg-black object-contain"
         playsInline
         preload="metadata"
-        muted={muted}
+        muted={true}
         onClick={toggle}
         onPlay={() => {
           setPlaying(true);
@@ -174,9 +174,6 @@ export function VideoPlayer({ src, title, autoPlay = false }: PlayerProps) {
             {fmt(time)} / {fmt(dur)}
           </span>
           <span className="flex-1" />
-          <button type="button" onClick={() => setMuted((m) => !m)} className={btn} aria-label={muted ? 'Unmute' : 'Mute'}>
-            {muted ? <VolumeX className="h-5 w-5" aria-hidden="true" /> : <Volume2 className="h-5 w-5" aria-hidden="true" />}
-          </button>
           <button type="button" onClick={fullscreen} className={btn} aria-label="Fullscreen">
             <Maximize className="h-5 w-5" aria-hidden="true" />
           </button>
