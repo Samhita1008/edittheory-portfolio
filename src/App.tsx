@@ -640,7 +640,7 @@ export default function App() {
           if (found) setSelectedProject(found);
         }}
       />
-      <VideoModal src={videoEntry ? getVideoUrl(videoEntry.id) : null} title={videoEntry?.title ?? '' } description={videoEntry?.oneLiner} githubUrl={videoEntry?.githubUrl} onClose={() => setVideoEntry(null)} />
+      <VideoModal src={videoEntry ? getVideoUrl(videoEntry.id) : null} title={videoEntry?.title ?? '' } description={videoEntry?.oneLiner} githubUrl={videoEntry?.githubUrl} entryId={videoEntry?.id} onClose={() => setVideoEntry(null)} />
       <ProjectDetailModal
         project={selectedProject}
         allProjects={PROJECTS}
