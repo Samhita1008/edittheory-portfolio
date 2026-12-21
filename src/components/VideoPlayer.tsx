@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Maximize, Pause, Play, Square, X, Inbox, ScanText, Calculator, FileText, ShieldCheck, Send, Clock3, PackageCheck, ChartNoAxesCombined, GraduationCap, CalendarDays, MessageCircle, ClipboardList, Flame, UserRound, RefreshCw, LayoutDashboard, Globe2 } from 'lucide-react';
+import { Maximize, Pause, Play, Square, X, Inbox, ScanText, Calculator, FileText, ShieldCheck, Send, Clock3, PackageCheck, ChartNoAxesCombined, GraduationCap, CalendarDays, MessageCircle, ClipboardList, Flame, UserRound, RefreshCw, LayoutDashboard, Globe2, Home, Languages, FileImage, CalendarCheck, BellRing, MapPin, Headset, Stethoscope, CheckCircle2, Clock, Users, Repeat2, HeartPulse } from 'lucide-react';
 
 const fmt = (s: number) => {
   if (!isFinite(s) || s < 0) s = 0;
@@ -232,7 +232,7 @@ export function VideoModal({ src, title, description, githubUrl, entryId, onClos
         </div>
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,0.85fr)]">
           <div className="video-modal-player"><VideoPlayer src={src} title={title} autoPlay /></div>
-          {entryId === "demo-b2b-quotation" ? <B2BQuotationWalkthrough /> : entryId === "demo-study-abroad" ? <StudyAbroadWalkthrough /> : (
+          {entryId === "demo-b2b-quotation" ? <B2BQuotationWalkthrough /> : entryId === "demo-study-abroad" ? <StudyAbroadWalkthrough /> : entryId === "demo-real-estate" ? <RealEstateWalkthrough /> : entryId === "demo-clinic" ? <ClinicWalkthrough /> : (
             <aside className="video-modal-details rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
               <p className="workflow-text-reveal workflow-text-delay-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Workflow overview</p>
               <h3 className="workflow-text-reveal workflow-text-delay-2 mt-3 font-display text-xl font-bold text-[#F5DABF]">{title}</h3>
@@ -300,6 +300,70 @@ function StudyAbroadWalkthrough() {
       <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{STUDY_ABROAD_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
         <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> Counsellors stay in control</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">Answers come from approved consultancy information. Unverified questions are escalated, and the assistant pauses when a counsellor takes over.</p></div></div>
       <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for study-abroad consultancies. Webinar schedules, consent rules, approved answers, qualification criteria and counsellor routing are configured to each organisation.</p></div>
+    </aside>
+  );
+}
+
+
+const REAL_ESTATE_STEPS = [
+  { icon: Inbox, title: "Capture and de-duplicate leads", tag: "01 · LEAD INTAKE", body: "New enquiries from Meta lead forms, property portals, calls and the website enter one shared record. Duplicate phone numbers are matched so the same buyer is not treated as multiple leads, and the original source is retained." },
+  { icon: MessageCircle, title: "Reply in seconds", tag: "02 · INSTANT RESPONSE", body: "The buyer receives a WhatsApp greeting acknowledging the property enquiry and inviting them to share what they are looking for." },
+  { icon: Languages, title: "Qualify in their language", tag: "03 · AI CONVERSATION", body: "The assistant can converse in Hindi, English or Hinglish, including supported voice-note transcription. It asks about budget, preferred BHK, buying purpose and expected timeline, then saves the answers." },
+  { icon: FileImage, title: "Share relevant property details", tag: "04 · PROPERTY MATCH", body: "Based on the buyer’s answers, the system sends the relevant brochure, floor plan or location pin rather than sending every document to every lead." },
+  { icon: Flame, title: "Score with clear reasons", tag: "05 · LEAD PRIORITY", body: "Agreed qualification rules classify the enquiry as hot, warm or cold. The score and reasons, such as budget fit and purchase timeline, are stored for the sales team." },
+  { icon: CalendarCheck, title: "Book a site visit", tag: "06 · VISIT SCHEDULING", body: "The buyer chooses an available slot using WhatsApp buttons. The selected visit is added to the connected calendar and linked to the lead record." },
+  { icon: BellRing, title: "Reduce missed visits", tag: "07 · REMINDERS", body: "Automatic reminders go out 24 hours and 2 hours before the visit. The buyer can reschedule instead of silently missing the appointment." },
+  { icon: UserRound, title: "Alert the sales agent", tag: "08 · AGENT HANDOVER", body: "A hot lead is sent to the assigned agent with a concise summary: property interest, budget, BHK, purpose, timeline and booked visit. The agent takes over the human conversation." },
+  { icon: RefreshCw, title: "Nurture warm leads and no-shows", tag: "09 · FOLLOW-UP", body: "Warm leads and missed visits enter a day 1, 3 and 7 follow-up sequence, with replies and new visit requests updating the same record." },
+  { icon: LayoutDashboard, title: "Track lead-to-visit performance", tag: "10 · DASHBOARD", body: "The dashboard shows leads by source, first-response time, hot/warm/cold distribution, visits booked and visit show rate." },
+];
+
+function RealEstateWalkthrough() {
+  return (
+    <aside className="b2b-walkthrough relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/20 bg-[#25080d] text-[#F5DABF]">
+      <div className="sticky top-0 z-10 border-b border-[#F5DABF]/15 bg-[#25080d]/95 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6">
+        <div className="flex items-center justify-between gap-3"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/55">Real estate · lead to site visit</p><span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-amber-200">Agent handover</span></div>
+        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">How it works</h3>
+        <p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/65">From an ad enquiry to a qualified buyer and a confirmed property visit.</p>
+        <div className="mt-4 overflow-hidden rounded-sm border border-[#F5DABF]/15 bg-white/[0.035]">
+          <div className="flex items-center gap-2 border-b border-[#F5DABF]/10 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF]/50"><Home size={13} /> Example buyer enquiry</div>
+          <div className="p-3"><p className="text-sm font-semibold">“I saw your Meta ad. Is the 2 BHK in Pune available?”</p><div className="mt-3 flex flex-wrap gap-1.5">{["2 BHK","Pune","Meta lead","Site visit"].map(v => <span key={v} className="rounded-sm bg-[#F5DABF]/10 px-2 py-1 text-[10px] text-[#F5DABF]/80">{v}</span>)}</div></div>
+        </div>
+      </div>
+      <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{REAL_ESTATE_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.07 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
+        <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> Sales team stays in control</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">The system organises and prioritises enquiries. Agents handle serious buyer conversations, exceptions and final sales decisions.</p></div></div>
+      <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for property developers and real-estate teams. Lead sources, property inventory, language support, calendars and qualification rules are configured to each business.</p></div>
+    </aside>
+  );
+}
+
+const CLINIC_STEPS = [
+  { icon: CalendarCheck, title: "Book through the preferred channel", tag: "01 · BOOKING", body: "A patient can request an appointment through the clinic website, WhatsApp or a missed-call text-back. The system checks availability and captures the preferred doctor, branch and slot." },
+  { icon: CheckCircle2, title: "Record consent and confirm", tag: "02 · CONSENT & CONFIRMATION", body: "The patient’s agreement to receive WhatsApp messages is recorded before messaging. A confirmation shares the appointment details and a map link to the selected branch." },
+  { icon: BellRing, title: "Send appointment reminders", tag: "03 · REMINDERS", body: "Reminders go out 24 hours and 2 hours before the appointment with Confirm, Reschedule and Cancel actions. Patients with a previous no-show can receive an additional confirmation step." },
+  { icon: Users, title: "Offer cancelled slots to the waitlist", tag: "04 · SLOT RECOVERY", body: "When an appointment is cancelled, the open slot is offered to eligible waitlisted patients. The first valid confirmation secures it, while the system prevents double booking." },
+  { icon: RefreshCw, title: "Recover missed appointments", tag: "05 · NO-SHOW RECOVERY", body: "If a patient does not arrive, a rebooking message is sent around 30 minutes after the missed appointment, inviting them to choose another available slot." },
+  { icon: Headset, title: "Answer front-desk questions", tag: "06 · CLINIC ASSISTANT", body: "The assistant answers administrative questions about opening hours, fees and preparation instructions using clinic-approved information. Questions about symptoms, diagnosis or treatment are routed directly to staff." },
+  { icon: ClipboardList, title: "Prepare the doctor's daily list", tag: "07 · DOCTOR SUMMARY", body: "Each doctor receives a morning summary of that day’s appointments, including relevant scheduling details needed by the clinic team." },
+  { icon: HeartPulse, title: "Follow up after the visit", tag: "08 · AFTERCARE", body: "After the appointment, the patient can receive a feedback request. A recall reminder is scheduled when their next routine check-up is due, according to clinic policy." },
+  { icon: LayoutDashboard, title: "Monitor clinic performance", tag: "09 · DASHBOARD", body: "A branch-level dashboard tracks appointment show rate, cancelled slots successfully recovered and recall-to-booking conversions across locations." },
+];
+
+function ClinicWalkthrough() {
+  return (
+    <aside className="b2b-walkthrough relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/20 bg-[#25080d] text-[#F5DABF]">
+      <div className="sticky top-0 z-10 border-b border-[#F5DABF]/15 bg-[#25080d]/95 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6">
+        <div className="flex items-center justify-between gap-3"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/55">Clinic operations · appointment lifecycle</p><span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Staff escalation</span></div>
+        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">How it works</h3>
+        <p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/65">One appointment journey from the first booking request through reminders, the visit and recall.</p>
+        <div className="mt-4 overflow-hidden rounded-sm border border-[#F5DABF]/15 bg-white/[0.035]">
+          <div className="flex items-center gap-2 border-b border-[#F5DABF]/10 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF]/50"><Stethoscope size={13} /> Example appointment</div>
+          <div className="p-3"><p className="text-sm font-semibold">Dental cleaning · Baner branch</p><div className="mt-3 grid grid-cols-3 gap-2">{[["01","Book"],["02","Visit"],["03","Recall"]].map(([n,label]) => <div key={n} className="rounded-sm bg-[#F5DABF]/[0.07] p-2"><p className="text-[9px] text-amber-200/65">{n}</p><p className="mt-1 text-[10px] font-medium">{label}</p></div>)}</div></div>
+        </div>
+      </div>
+      <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{CLINIC_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
+        <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> Patient safety and privacy</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">The assistant handles scheduling and clinic-approved administrative information only. Clinical questions go to staff, and WhatsApp messages are sent only with recorded consent.</p></div></div>
+      <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for clinics. Branch calendars, doctor availability, consent capture, waitlist rules and recall schedules are configured to the clinic. No diagnosis or treatment advice is automated.</p></div>
     </aside>
   );
 }
