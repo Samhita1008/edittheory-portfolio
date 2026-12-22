@@ -257,20 +257,43 @@ const B2B_STEPS = [
   { icon: ChartNoAxesCombined, title: "Track the pipeline", tag: "09 · VISIBILITY", body: "A dashboard brings together incoming enquiries, quote turnaround time, quotes sent, acceptance rate and pipeline value." },
 ];
 
-function B2BQuotationWalkthrough() {
+function EditorialWalkthrough({ eyebrow, headline, intro, exampleLabel, example, stages, handoverTitle, handover, footer }: {
+  eyebrow: string; headline: string; intro: string; exampleLabel: string; example: string;
+  stages: { title: string; body: string }[]; handoverTitle: string; handover: string; footer: string;
+}) {
   return (
-    <aside className="b2b-walkthrough relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/20 bg-[#25080d] text-[#F5DABF]">
-      <div className="sticky top-0 z-10 border-b border-[#F5DABF]/15 bg-[#25080d]/95 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6">
-        <div className="flex items-center justify-between gap-3"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/55">B2B sales automation · concept flow</p><span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-amber-200">Human-approved</span></div>
-        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">How it works</h3>
-        <p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/65">From a buyer’s first message to an approved quote and an order handover.</p>
-        <div className="mt-4 rounded-sm border border-[#F5DABF]/15 bg-white/[0.035] p-3"><div className="flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF]/50"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Example buyer enquiry</div><p className="mt-2 text-sm font-medium leading-relaxed">“Need 500 pcs 1-inch SS ball valve, delivery Ahmedabad, by 15th.”</p><div className="mt-3 flex flex-wrap gap-1.5">{["500 pcs","1-inch","SS","Ahmedabad","By 15th"].map((v) => <span key={v} className="rounded-sm bg-[#F5DABF]/10 px-2 py-1 text-[10px] text-[#F5DABF]/80">{v}</span>)}</div></div>
+    <aside className="relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/15 bg-[#f3eee7] text-[#302321]">
+      <div className="border-b border-[#302321]/10 px-5 pb-5 pt-5 sm:px-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#806b61]">{eyebrow}</p>
+        <h3 className="mt-3 max-w-sm font-display text-[26px] font-semibold leading-[1.12] tracking-tight text-[#3d2523]">{headline}</h3>
+        <p className="mt-3 text-[12px] leading-[1.7] text-[#665651]">{intro}</p>
+        <div className="mt-4 border-l-2 border-[#a17b55] pl-3">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8b7569]">{exampleLabel}</p>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-[#4c3933]">{example}</p>
+        </div>
       </div>
-      <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{B2B_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
-        <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> The owner stays in control</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">AI reads and organises the request. Pricing follows fixed business rules. A person approves every quotation before it reaches the buyer.</p></div></div>
-      <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for manufacturers, distributors and B2B traders. Channel integrations, pricing rules and approval actions are configured to each business.</p></div>
+      <div className="px-5 py-5 sm:px-6">
+        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b7569]">How the process works</p>
+        <div className="divide-y divide-[#302321]/10">
+          {stages.map((stage, i) => (
+            <div key={stage.title} className="grid grid-cols-[30px_minmax(0,1fr)] gap-3 py-3.5 first:pt-0 last:pb-1">
+              <span className="pt-0.5 font-mono text-[11px] text-[#a17b55]">{String(i + 1).padStart(2, "0")}</span>
+              <div><h4 className="text-[13px] font-semibold text-[#3d2523]">{stage.title}</h4><p className="mt-1.5 text-[11px] leading-[1.7] text-[#76645d]">{stage.body}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mx-5 mb-5 border-t border-[#302321]/10 pt-4 sm:mx-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b7569]">{handoverTitle}</p>
+        <p className="mt-2 text-[11px] leading-[1.7] text-[#665651]">{handover}</p>
+      </div>
+      <div className="border-t border-[#302321]/10 bg-[#e9e1d7] px-5 py-3 sm:px-6"><p className="text-[9px] leading-relaxed text-[#806f66]">{footer}</p></div>
     </aside>
   );
+}
+
+function B2BQuotationWalkthrough() {
+  return <EditorialWalkthrough eyebrow="B2B · Quotation workflow" headline="From buyer enquiry to an approved quote." intro="Incoming product requests are organised, priced using business rules and sent only after the owner reviews the quotation." exampleLabel="Example enquiry" example="“Need 500 pcs 1-inch SS ball valve, delivery Ahmedabad, by 15th.”" stages={B2B_STEPS.map(({ title, body }) => ({ title, body }))} handoverTitle="Owner approval" handover="AI extracts and organises the request. Pricing follows configured rules, and a person approves the quotation before it reaches the buyer." footer="Illustrative workflow. Catalogue data, pricing rules, channels and approval steps are configured for each business." />;
 }
 
 const STUDY_ABROAD_STEPS = [
@@ -286,24 +309,8 @@ const STUDY_ABROAD_STEPS = [
 ];
 
 function StudyAbroadWalkthrough() {
-  return (
-    <aside className="b2b-walkthrough relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/20 bg-[#25080d] text-[#F5DABF]">
-      <div className="sticky top-0 z-10 border-b border-[#F5DABF]/15 bg-[#25080d]/95 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6">
-        <div className="flex items-center justify-between gap-3"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/55">Student journey · webinar to counselling</p><span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Human handover</span></div>
-        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">How it works</h3>
-        <p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/65">One connected journey from a student’s first sign-up to a conversation with the right counsellor.</p>
-        <div className="mt-4 overflow-hidden rounded-sm border border-[#F5DABF]/15 bg-white/[0.035]">
-          <div className="flex items-center gap-2 border-b border-[#F5DABF]/10 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF]/50"><GraduationCap size={13} /> Example student journey</div>
-          <div className="p-3"><p className="text-sm font-semibold">“Study in Germany” webinar</p><div className="mt-3 grid grid-cols-3 gap-2">{[["01","Register"],["02","Attend"],["03","Counsellor"]].map(([n,label]) => <div key={n} className="rounded-sm bg-[#F5DABF]/[0.07] p-2"><p className="text-[9px] text-amber-200/65">{n}</p><p className="mt-1 text-[10px] font-medium">{label}</p></div>)}</div></div>
-        </div>
-      </div>
-      <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{STUDY_ABROAD_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
-        <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> Counsellors stay in control</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">Answers come from approved consultancy information. Unverified questions are escalated, and the assistant pauses when a counsellor takes over.</p></div></div>
-      <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for study-abroad consultancies. Webinar schedules, consent rules, approved answers, qualification criteria and counsellor routing are configured to each organisation.</p></div>
-    </aside>
-  );
+  return <EditorialWalkthrough eyebrow="Study abroad · Webinar enquiries" headline="From webinar registration to counselling." intro="A connected student journey that handles registration messages and common questions, then brings a counsellor in when a student is ready." exampleLabel="Example event" example="Study in Germany · Online webinar" stages={STUDY_ABROAD_STEPS.map(({ title, body }) => ({ title, body }))} handoverTitle="Counsellor handover" handover="The assistant uses approved consultancy information and pauses when a counsellor takes over. Unverified questions are escalated to the team." footer="Illustrative workflow. Webinar schedules, consent rules, approved answers and counsellor routing are configured for each consultancy." />;
 }
-
 
 function RealEstateWalkthrough() {
   const stages = [
@@ -376,20 +383,5 @@ const CLINIC_STEPS = [
 ];
 
 function ClinicWalkthrough() {
-  return (
-    <aside className="b2b-walkthrough relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/20 bg-[#25080d] text-[#F5DABF]">
-      <div className="sticky top-0 z-10 border-b border-[#F5DABF]/15 bg-[#25080d]/95 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6">
-        <div className="flex items-center justify-between gap-3"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/55">Clinic operations · appointment lifecycle</p><span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Staff escalation</span></div>
-        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">How it works</h3>
-        <p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/65">One appointment journey from the first booking request through reminders, the visit and recall.</p>
-        <div className="mt-4 overflow-hidden rounded-sm border border-[#F5DABF]/15 bg-white/[0.035]">
-          <div className="flex items-center gap-2 border-b border-[#F5DABF]/10 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF]/50"><Stethoscope size={13} /> Example appointment</div>
-          <div className="p-3"><p className="text-sm font-semibold">Dental cleaning · Baner branch</p><div className="mt-3 grid grid-cols-3 gap-2">{[["01","Book"],["02","Visit"],["03","Recall"]].map(([n,label]) => <div key={n} className="rounded-sm bg-[#F5DABF]/[0.07] p-2"><p className="text-[9px] text-amber-200/65">{n}</p><p className="mt-1 text-[10px] font-medium">{label}</p></div>)}</div></div>
-        </div>
-      </div>
-      <div className="relative px-5 py-5 sm:px-6"><div className="absolute bottom-8 left-[2.05rem] top-8 w-px bg-gradient-to-b from-amber-200/70 via-[#F5DABF]/25 to-transparent sm:left-[2.3rem]" /><div className="space-y-1">{CLINIC_STEPS.map((step, i) => { const Icon = step.icon; return <motion.div key={step.tag} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.08 * i }} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 rounded-sm px-1 py-3 transition-colors hover:bg-white/[0.035] sm:grid-cols-[2.8rem_minmax(0,1fr)]"><div className="relative z-[1] flex h-8 w-8 items-center justify-center rounded-full border border-[#F5DABF]/30 bg-[#25080d] text-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:border-amber-200/80 group-hover:bg-amber-200 group-hover:text-[#25080d]"><Icon size={14} strokeWidth={1.8} /></div><div className="min-w-0 pb-2"><p className="text-[9px] font-semibold tracking-[0.16em] text-amber-200/65">{step.tag}</p><h4 className="mt-1 text-sm font-semibold text-[#F5DABF]">{step.title}</h4><p className="mt-1.5 text-xs leading-[1.7] text-[#F5DABF]/65">{step.body}</p></div></motion.div>; })}</div>
-        <div className="mt-4 rounded-sm border border-amber-200/25 bg-amber-200/[0.07] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-amber-100"><ShieldCheck size={15} /> Patient safety and privacy</div><p className="mt-2 text-xs leading-relaxed text-[#F5DABF]/70">The assistant handles scheduling and clinic-approved administrative information only. Clinical questions go to staff, and WhatsApp messages are sent only with recorded consent.</p></div></div>
-      <div className="border-t border-[#F5DABF]/15 px-5 py-4 sm:px-6"><p className="text-[10px] leading-relaxed text-[#F5DABF]/45">Illustrative workflow for clinics. Branch calendars, doctor availability, consent capture, waitlist rules and recall schedules are configured to the clinic. No diagnosis or treatment advice is automated.</p></div>
-    </aside>
-  );
+  return <EditorialWalkthrough eyebrow="Clinic · Appointment workflow" headline="From booking request to patient follow-up." intro="Routine appointment communication is organised across booking, reminders and follow-up, while clinical questions remain with clinic staff." exampleLabel="Example appointment" example="Dental cleaning · Baner branch" stages={CLINIC_STEPS.map(({ title, body }) => ({ title, body }))} handoverTitle="Staff remain responsible" handover="The assistant handles scheduling and approved administrative information only. Clinical questions are routed to clinic staff, and messages are sent only with recorded consent." footer="Illustrative workflow. Branch calendars, doctor availability, consent capture and recall schedules are configured for each clinic." />;
 }
