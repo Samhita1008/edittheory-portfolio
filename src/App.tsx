@@ -376,13 +376,13 @@ export default function App() {
           <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#8c2a35]">Watch the system</p>
-              <h2 className="mt-2 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.04]">See an enquiry become a booked call.</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6C151E]/75">A short walkthrough of the WhatsApp enquiry assistant, including instant replies, approved answers, lead logging and booking.</p>
+              <h2 className="mt-2 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.04]">Study-Abroad Webinar & Enquiry Assistant</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6C151E]/75">Follow a student from webinar registration through WhatsApp confirmation, scheduled reminders, FAQ support and counsellor handover.</p>
             </div>
             <a href="#contact-section" className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-[#6C151E] px-5 py-3 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a pilot <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
           </div>
           <div className="overflow-hidden rounded-sm bg-[#1c1715] shadow-2xl">
-            <video className="aspect-video w-full" controls playsInline preload="metadata" muted src={getVideoUrl('project-enquiry-assistant') ?? undefined} aria-label="Enquiry Assistant demo video" />
+            <video className="aspect-video w-full" controls playsInline preload="metadata" muted src={getVideoUrl('demo-study-abroad') ?? undefined} aria-label="Study-Abroad Webinar and Enquiry Assistant demo video" />
           </div>
         </div>
       </section>
