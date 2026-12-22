@@ -306,56 +306,59 @@ function StudyAbroadWalkthrough() {
 
 
 function RealEstateWalkthrough() {
-  const events = [
-    { time: "00:04", icon: Inbox, title: "Lead captured", detail: "Meta lead form → Skyline Greens", state: "LOGGED" },
-    { time: "00:08", icon: MessageCircle, title: "WhatsApp conversation", detail: "Greeting sent in English / Hindi. Voice note received.", state: "REPLIED" },
-    { time: "00:19", icon: Languages, title: "Buyer profile understood", detail: "3 BHK · ₹90L budget · self-use · 3 months", state: "QUALIFIED" },
-    { time: "00:29", icon: FileImage, title: "Property details shared", detail: "Brochure, floor plan and price sheet sent.", state: "MATCHED" },
-    { time: "00:39", icon: CalendarCheck, title: "Site visit booked", detail: "Sat, 21 Nov · 11:00 AM · Pune", state: "CONFIRMED" },
-    { time: "00:51", icon: BellRing, title: "Reminder & reschedule", detail: "24-hour reminder sent. Buyer moved the visit.", state: "UPDATED" },
+  const stages = [
+    {
+      number: "01",
+      title: "A new enquiry comes in",
+      detail: "A lead from the Meta form is added to the property team's lead sheet.",
+    },
+    {
+      number: "02",
+      title: "The conversation starts on WhatsApp",
+      detail: "The buyer gets a reply in their language. The assistant can also work with a voice note.",
+    },
+    {
+      number: "03",
+      title: "Requirements are collected",
+      detail: "The conversation captures the buyer's 3 BHK preference, ₹90 lakh budget, self-use requirement and three-month timeline.",
+    },
+    {
+      number: "04",
+      title: "Property details and a visit are arranged",
+      detail: "The brochure, floor plan and price sheet are shared. Available visit slots are offered and the booking is confirmed.",
+    },
   ];
 
   return (
-    <aside className="relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/15 bg-[#17090c] text-[#F5DABF] shadow-[0_24px_70px_rgba(0,0,0,0.28)]">
-      <div className="border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(197,151,94,0.13),transparent_58%)] px-4 pb-4 pt-4 sm:px-5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.8)]" /><p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Edit Theory / Property desk</p></div>
-          <span className="rounded-full border border-white/15 px-2 py-1 text-[8px] font-semibold tracking-[0.14em] text-[#F5DABF]/55">DEMO DATA</span>
-        </div>
-        <div className="mt-4 flex items-start justify-between gap-3">
-          <div><p className="text-[10px] uppercase tracking-[0.16em] text-[#F5DABF]/45">Lead journey</p><h3 className="mt-1 font-display text-[25px] font-semibold leading-tight tracking-tight">Enquiry to<br/>site visit.</h3></div>
-          <div className="rounded-sm border border-emerald-300/20 bg-emerald-300/[0.08] px-3 py-2 text-right"><p className="text-[8px] uppercase tracking-[0.15em] text-emerald-200/60">Lead score</p><p className="mt-0.5 font-display text-2xl font-semibold text-emerald-200">82<span className="ml-1 text-[10px] font-medium">/100</span></p><p className="text-[8px] font-semibold tracking-[0.16em] text-emerald-200">HOT LEAD</p></div>
-        </div>
-        <div className="mt-4 rounded-sm border border-white/10 bg-white/[0.035] p-3">
-          <div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5DABF]/10 text-[11px] font-semibold">RM</div><div><p className="text-xs font-semibold text-[#FFF0DF]">Rahul M.</p><p className="mt-0.5 text-[9px] text-[#F5DABF]/45">New enquiry · Meta Ads</p></div></div><span className="rounded-full bg-white/[0.06] px-2 py-1 text-[9px] text-[#F5DABF]/65">Pune</span></div>
-          <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
-            <div><p className="text-[8px] uppercase tracking-wider text-[#F5DABF]/40">Looking for</p><p className="mt-1 text-[11px] font-semibold">3 BHK</p></div>
-            <div><p className="text-[8px] uppercase tracking-wider text-[#F5DABF]/40">Budget</p><p className="mt-1 text-[11px] font-semibold">₹90 lakh</p></div>
-            <div><p className="text-[8px] uppercase tracking-wider text-[#F5DABF]/40">Purpose</p><p className="mt-1 text-[11px] font-semibold">Self-use</p></div>
-          </div>
-        </div>
+    <aside className="relative max-h-[72vh] overflow-y-auto rounded-sm border border-[#F5DABF]/15 bg-[#f3eee7] text-[#302321]">
+      <div className="border-b border-[#302321]/10 px-5 pb-5 pt-5 sm:px-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#806b61]">Real estate · Lead handling</p>
+        <h3 className="mt-3 max-w-sm font-display text-[26px] font-semibold leading-[1.12] tracking-tight text-[#3d2523]">From first enquiry to a site visit.</h3>
+        <p className="mt-3 text-[12px] leading-[1.7] text-[#665651]">A property enquiry is picked up, understood and moved towards a visit without the team having to manage every step manually.</p>
       </div>
-      <div className="px-4 py-4 sm:px-5">
-        <div className="mb-3 flex items-center justify-between"><p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#F5DABF]/45">What happened</p><p className="text-[9px] text-[#F5DABF]/35">WORKFLOW ACTIVITY</p></div>
-        <div className="relative space-y-0">
-          <div className="absolute bottom-5 left-[13px] top-4 w-px bg-gradient-to-b from-amber-200/55 via-[#F5DABF]/15 to-transparent" />
-          {events.map((event, i) => { const Icon = event.icon; return (
-            <motion.div key={event.title} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, delay: i * 0.07 }} className="relative grid grid-cols-[27px_minmax(0,1fr)] gap-3 py-2.5">
-              <div className="relative z-[1] mt-0.5 flex h-[27px] w-[27px] items-center justify-center rounded-full border border-[#F5DABF]/20 bg-[#241015] text-amber-200"><Icon size={12} strokeWidth={1.8}/></div>
-              <div className="min-w-0 border-b border-white/[0.07] pb-2.5">
-                <div className="flex items-center justify-between gap-2"><p className="text-[11px] font-semibold text-[#FFF0DF]">{event.title}</p><span className="shrink-0 text-[8px] tabular-nums text-[#F5DABF]/35">{event.time}</span></div>
-                <p className="mt-1 text-[10px] leading-relaxed text-[#F5DABF]/55">{event.detail}</p>
-                <span className="mt-1.5 inline-flex rounded-[2px] border border-emerald-200/15 bg-emerald-200/[0.06] px-1.5 py-0.5 text-[7px] font-semibold tracking-[0.13em] text-emerald-200/75">{event.state}</span>
+
+      <div className="px-5 py-5 sm:px-6">
+        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b7569]">In this walkthrough</p>
+        <div className="divide-y divide-[#302321]/10">
+          {stages.map((stage) => (
+            <div key={stage.number} className="grid grid-cols-[30px_minmax(0,1fr)] gap-3 py-4 first:pt-0 last:pb-1">
+              <span className="pt-0.5 font-mono text-[11px] text-[#a17b55]">{stage.number}</span>
+              <div>
+                <h4 className="text-[13px] font-semibold text-[#3d2523]">{stage.title}</h4>
+                <p className="mt-1.5 text-[11px] leading-[1.7] text-[#76645d]">{stage.detail}</p>
               </div>
-            </motion.div>
-          ); })}
-        </div>
-        <div className="mt-3 rounded-sm border border-amber-200/20 bg-amber-200/[0.055] p-3">
-          <div className="flex items-center gap-2"><ShieldCheck size={13} className="text-amber-200"/><p className="text-[10px] font-semibold text-amber-100">A person takes it from here</p></div>
-          <p className="mt-1.5 text-[9px] leading-relaxed text-[#F5DABF]/55">Hot leads are handed to the assigned agent with the buyer’s requirements and visit details. The team handles the conversation and sale.</p>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="border-t border-white/[0.07] px-4 py-3 sm:px-5"><p className="text-[8px] leading-relaxed text-[#F5DABF]/35">Illustrative scenario with dummy contact details. Property inventory, lead sources, scoring rules and calendar availability are configured for each business.</p></div>
+
+      <div className="mx-5 mb-5 border-t border-[#302321]/10 pt-4 sm:mx-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b7569]">Team handover</p>
+        <p className="mt-2 text-[11px] leading-[1.7] text-[#665651]">Once the lead is qualified, the assigned agent receives the buyer's requirements and visit details to take the conversation forward.</p>
+      </div>
+      <div className="border-t border-[#302321]/10 bg-[#e9e1d7] px-5 py-3 sm:px-6">
+        <p className="text-[9px] leading-relaxed text-[#806f66]">Illustrative demo using sample lead details. The workflow is configured around each property's process and tools.</p>
+      </div>
     </aside>
   );
 }
