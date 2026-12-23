@@ -98,7 +98,7 @@ export default function HeroZoom() {
           <div className="about-copy max-w-3xl">
             <p className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/60"><span className="h-px w-8 bg-[#F5DABF]/60" /> The person behind the systems</p>
             <h2 className="about-heading font-display text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[.95] tracking-[-.045em]">
-              Thoughtful automation. <span className="italic text-[#d9b99a]">Real human control.</span>
+              Thoughtful automation. <span className="text-[#d9b99a]">Real human control.</span>
             </h2>
             <p className="mt-7 max-w-2xl text-base leading-[1.85] text-[#F5DABF]/80 sm:text-lg">
               I’m Samhita, an independent AI automation engineer based in Chennai. I design systems that take repetitive enquiry work off a team’s plate, without taking important decisions away from people.
