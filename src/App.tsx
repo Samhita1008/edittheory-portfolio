@@ -367,7 +367,7 @@ export default function App() {
       </nav>
 
       {/* HERO + ABOUT + WHAT I BUILD: one zoom through three letters */}
-      <section id="about-section" ref={stageRef} className="relative" style={{ height: '480vh' }}>
+      <section id="about-section" ref={stageRef} className="relative" style={{ height: '200vh' }}>
         <HeroZoom stageRef={stageRef} />
       </section>
 
