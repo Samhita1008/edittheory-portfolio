@@ -31,21 +31,21 @@ function FlowCard({ number, title, detail, icon: Icon }: {
 export default function HeroZoom() {
   return (
     <>
-      <section className="relative flex min-h-[min(900px,100svh)] items-center overflow-hidden bg-[#F5DABF] px-5 pb-16 pt-28 sm:px-10 lg:px-14">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-36 h-[34rem] w-[34rem] rounded-full border border-[#6C151E]/[0.07]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-20 h-[25rem] w-[25rem] rounded-full border border-[#6C151E]/[0.07]" />
+      <section className="hero-intro relative flex min-h-[min(900px,100svh)] items-center overflow-hidden bg-[#F5DABF] px-5 pb-16 pt-28 sm:px-10 lg:px-14">
+        <div aria-hidden="true" className="hero-orbit hero-orbit-one pointer-events-none absolute -right-28 -top-36 h-[34rem] w-[34rem] rounded-full border border-[#6C151E]/[0.07]" />
+        <div aria-hidden="true" className="hero-orbit hero-orbit-two pointer-events-none absolute -right-12 -top-20 h-[25rem] w-[25rem] rounded-full border border-[#6C151E]/[0.07]" />
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
-          <div className="max-w-2xl">
+          <div className="hero-copy max-w-2xl">
             <p className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6C151E]/65">
               <span className="h-px w-8 bg-[#8c2a35]" /> Edit Theory <span className="text-[#6C151E]/35">/</span> AI Automation Studio
             </p>
-            <h1 className="font-display text-[clamp(3.2rem,7.2vw,6.8rem)] font-semibold leading-[.91] tracking-[-.055em] text-[#6C151E]">
+            <h1 className="hero-heading font-display text-[clamp(3.2rem,7.2vw,6.8rem)] font-semibold leading-[.91] tracking-[-.055em] text-[#6C151E]">
               Turn more enquiries into <span className="italic text-[#0F3D3A]">booked customers.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-[1.8] text-[#6C151E]/75 sm:text-lg">
+            <p className="hero-description mt-7 max-w-xl text-base leading-[1.8] text-[#6C151E]/75 sm:text-lg">
               Practical AI automations for service businesses. Connect first replies, lead qualification, follow-ups and bookings in one clear workflow, with your team in control.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="hero-actions mt-9 flex flex-wrap items-center gap-3">
               <a href="#projects-section" className="inline-flex min-h-12 items-center gap-3 rounded-sm bg-[#6C151E] px-6 text-sm font-semibold text-[#F5DABF] transition-colors hover:bg-[#0F3D3A]">
                 Explore the work <ArrowRight className="h-4 w-4" />
               </a>
@@ -56,12 +56,12 @@ export default function HeroZoom() {
             <p className="mt-8 text-xs tracking-wide text-[#6C151E]/55">Designed around your process. Built to keep people in control.</p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[550px] lg:ml-auto">
+          <div className="hero-workflow relative mx-auto w-full max-w-[550px] lg:ml-auto">
             <div className="mb-4 flex items-center justify-between border-b border-[#6C151E]/15 pb-3">
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]/60">A connected workflow</span>
               <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.13em] text-[#0F3D3A]"><span className="h-1.5 w-1.5 rounded-full bg-[#0F3D3A]" /> Human-guided</span>
             </div>
-            <div className="relative space-y-3">
+            <div className="hero-flow-list relative space-y-3">
               <FlowCard number="01" title="New enquiry" detail="WhatsApp · Website · Social" icon={MessageCircle} />
               <div className="ml-9 h-4 border-l border-dashed border-[#6C151E]/35" />
               <FlowCard number="02" title="Understand the request" detail="Collect details. Use approved business information." icon={Workflow} />
@@ -77,11 +77,11 @@ export default function HeroZoom() {
         </div>
       </section>
 
-      <section className="flex min-h-[560px] items-center bg-[#0F3D3A] px-5 py-24 text-[#F5DABF] sm:px-10 lg:px-14">
+      <section className="about-intro flex min-h-[560px] items-center bg-[#0F3D3A] px-5 py-24 text-[#F5DABF] sm:px-10 lg:px-14">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_320px] lg:gap-24">
-          <div className="max-w-3xl">
+          <div className="about-copy max-w-3xl">
             <p className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/60"><span className="h-px w-8 bg-[#F5DABF]/60" /> The person behind the systems</p>
-            <h2 className="font-display text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[.95] tracking-[-.045em]">
+            <h2 className="about-heading font-display text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[.95] tracking-[-.045em]">
               Thoughtful automation. <span className="italic text-[#d9b99a]">Real human control.</span>
             </h2>
             <p className="mt-7 max-w-2xl text-base leading-[1.85] text-[#F5DABF]/80 sm:text-lg">
@@ -96,7 +96,7 @@ export default function HeroZoom() {
               ))}
             </div>
           </div>
-          <figure className="mx-auto w-full max-w-[260px] text-center lg:mx-0">
+          <figure className="about-portrait mx-auto w-full max-w-[260px] text-center lg:mx-0">
             <div className="relative mx-auto h-56 w-56 overflow-hidden rounded-sm border border-[#F5DABF]/25 p-2">
               <img src="/images/sam.jpeg" alt="Samhita Tavutu" className="h-full w-full object-cover" />
             </div>
