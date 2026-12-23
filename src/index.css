@@ -280,18 +280,3 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 }
 
 
-/* Section transition: a clean vertical mask reveals each incoming panel. */
-@keyframes section-wipe-in {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@supports (animation-timeline: view()) {
-  .min-h-screen > section:not(#about-section):not(#process-section) {
-    animation: section-wipe-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 70%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .min-h-screen > section { animation: none !important; }
-}
