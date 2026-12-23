@@ -280,3 +280,45 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 }
 
 
+
+/* Quiet, staggered movement for the opening two sections */
+@keyframes et-soft-arrive {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes et-orbit-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 14px, 0); }
+}
+.hero-intro .hero-copy > * {
+  opacity: 0;
+  animation: et-soft-arrive 850ms cubic-bezier(.18,.72,.22,1) both;
+}
+.hero-intro .hero-copy > *:nth-child(1) { animation-delay: 80ms; }
+.hero-intro .hero-copy > *:nth-child(2) { animation-delay: 190ms; }
+.hero-intro .hero-copy > *:nth-child(3) { animation-delay: 310ms; }
+.hero-intro .hero-copy > *:nth-child(4) { animation-delay: 430ms; }
+.hero-intro .hero-copy > *:nth-child(5) { animation-delay: 520ms; }
+.hero-workflow { animation: et-soft-arrive 1050ms cubic-bezier(.18,.72,.22,1) 240ms both; }
+.hero-flow-list > div:nth-child(1) { animation: et-soft-arrive 700ms cubic-bezier(.18,.72,.22,1) 420ms both; }
+.hero-flow-list > div:nth-child(3) { animation: et-soft-arrive 700ms cubic-bezier(.18,.72,.22,1) 540ms both; }
+.hero-flow-list > div:nth-child(5) { animation: et-soft-arrive 700ms cubic-bezier(.18,.72,.22,1) 660ms both; }
+.hero-flow-list > div:nth-child(7) { animation: et-soft-arrive 700ms cubic-bezier(.18,.72,.22,1) 780ms both; }
+.hero-orbit-one { animation: et-orbit-drift 18s ease-in-out infinite; }
+.hero-orbit-two { animation: et-orbit-drift 22s ease-in-out -7s infinite reverse; }
+.about-intro .about-copy > * {
+  opacity: 0;
+  animation: et-soft-arrive 850ms cubic-bezier(.18,.72,.22,1) both;
+}
+.about-intro .about-copy > *:nth-child(1) { animation-delay: 80ms; }
+.about-intro .about-copy > *:nth-child(2) { animation-delay: 190ms; }
+.about-intro .about-copy > *:nth-child(3) { animation-delay: 310ms; }
+.about-intro .about-copy > *:nth-child(4) { animation-delay: 420ms; }
+.about-intro .about-portrait { animation: et-soft-arrive 1000ms cubic-bezier(.18,.72,.22,1) 260ms both; }
+.about-portrait img { transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+.about-portrait:hover img { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro .hero-copy > *, .hero-workflow, .hero-flow-list > div,
+  .hero-orbit-one, .hero-orbit-two, .about-intro .about-copy > *,
+  .about-intro .about-portrait { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
