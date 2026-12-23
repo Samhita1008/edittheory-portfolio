@@ -1,5 +1,5 @@
 import { RefObject } from 'react';
-import { ArrowRight, CalendarCheck, Check, MessageCircle, UserRound } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export function scrollToStage(stageRef: RefObject<HTMLElement | null>, _progress: number) {
   stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -11,8 +11,6 @@ export default function HeroZoom() {
   return (
     <>
       <section className="hero-intro relative flex min-h-[min(900px,100svh)] items-center overflow-hidden bg-[#F5DABF] px-5 pb-16 pt-28 sm:px-10 lg:px-14">
-        <div aria-hidden="true" className="hero-orbit hero-orbit-one pointer-events-none absolute -right-28 -top-36 h-[34rem] w-[34rem] rounded-full border border-[#6C151E]/[0.07]" />
-        <div aria-hidden="true" className="hero-orbit hero-orbit-two pointer-events-none absolute -right-12 -top-20 h-[25rem] w-[25rem] rounded-full border border-[#6C151E]/[0.07]" />
         <div className="relative mx-auto grid w-full max-w-5xl items-center gap-14 lg:grid-cols-1 lg:gap-20">
           <div className="hero-copy max-w-2xl">
             <p className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6C151E]/65">
