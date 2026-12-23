@@ -1,12 +1,12 @@
 @import '@fontsource/anton/400.css';
 @import '@fontsource-variable/newsreader/index.css';
 @import '@fontsource-variable/hanken-grotesk/index.css';
-@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource/allura/400.css';
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Hanken Grotesk Variable", system-ui, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", "Hanken Grotesk Variable", sans-serif;
+  --font-display: "Allura", cursive;
   --color-bg-theme: #6C151E;
   --color-card-theme: #7c1f29;
   --color-accent-theme: #F5DABF;
@@ -354,13 +354,13 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 .journey-marker{box-shadow:0 0 0 5px #F5DABF}
 .journey-message>div,.journey-process>div,.journey-handoff>div{transition:transform 350ms ease,box-shadow 350ms ease}
 .journey-message:hover>div,.journey-process:hover>div,.journey-handoff:hover>div{transform:translateX(4px);box-shadow:0 16px 32px -25px rgba(70,20,20,.5)}
-.hero-intro .hero-heading{font-family:"Space Grotesk Variable","Hanken Grotesk Variable",sans-serif;font-weight:600;letter-spacing:-.045em}
+.hero-intro .hero-heading{font-family:"Allura",cursive;font-weight:600;letter-spacing:-.045em}
 @media(prefers-reduced-motion:reduce){.journey-spine,.journey-step{animation:none!important;opacity:1!important;transform:none!important}}
 
 
 /* Refined agency typography */
 .hero-intro .hero-heading,
-.about-intro .about-heading { font-family: "Space Grotesk Variable", "Hanken Grotesk Variable", sans-serif; font-weight: 600; letter-spacing: -0.04em; font-optical-sizing: auto; }
+.about-intro .about-heading { font-family: "Space Grotesk Variable", "Hanken Grotesk Variable", sans-serif; font-weight: 400; letter-spacing: 0; font-optical-sizing: auto; }
 .hero-intro .hero-heading { line-height: 1.015; text-wrap: balance; }
 .about-intro .about-heading { line-height: 1.04; }
 .hero-intro .hero-description, .about-intro .about-copy > p { letter-spacing: -0.012em; }
