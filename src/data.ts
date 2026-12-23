@@ -671,27 +671,27 @@ export const PROJECTS: Project[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     stepNumber: 1,
-    title: 'One Strong Idea',
-    description: 'I work with you to find your brand’s core message. Every system I build pivots around this core angle of value.',
+    title: 'Understand the enquiry journey',
+    description: 'Map where enquiries arrive, what customers ask, which details your team needs and how bookings are handled today.',
     badge: 'Discovery'
   },
   {
     stepNumber: 2,
-    title: 'Build the System',
-    description: 'That core statement becomes an automated engine—be it a video processing pipeline, cold email workflow, or scraping stream.',
-    badge: 'Engineering'
+    title: 'Design the workflow',
+    description: 'Connect the right channels, business information, CRM and calendar around your existing process. Keep the system focused on a clear outcome.',
+    badge: 'Architecture'
   },
   {
     stepNumber: 3,
-    title: 'AI Does the Heavy Lifting',
-    description: 'Formatting, persona matching, copy fitting, and distribution pipelines run autonomously, fueled by optimized AI prompts.',
-    badge: 'Autopilot'
+    title: 'Test the important cases',
+    description: 'Check normal conversations, missing details, opt-outs, booking changes and uncertain questions. Route exceptions to a person.',
+    badge: 'Validation'
   },
   {
     stepNumber: 4,
-    title: 'You Focus on Growth',
-    description: 'Spend your weeks closing deals, talking to loyal customers, and leading the brand while my custom automations handle the engine.',
-    badge: 'Scale'
+    title: 'Handover with control',
+    description: 'Document the workflow, show your team how to manage it and keep important decisions and account ownership in your hands.',
+    badge: 'Handover'
   }
 ];
 
