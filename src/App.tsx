@@ -210,8 +210,8 @@ function ProcessStory() {
             <Pipeline progress={lit} />
           </div>
           <div>
-            <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>How I transform ideas into engines.</RevealLine></h2>
-            <p className="mt-3 text-sm text-[#6C151E]/70">Observe the active data pulse travelling along the pipeline.</p>
+            <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>From enquiry to a workflow your team can trust.</RevealLine></h2>
+            <p className="mt-3 text-sm text-[#6C151E]/70">Four deliberate stages, from discovery to a team-ready handover.</p>
 
             <ol className="mt-8 space-y-2">
               {PROCESS_STEPS.map((step, i) => {
@@ -418,9 +418,9 @@ export default function App() {
                 <p className="flex flex-wrap items-center gap-2 text-sm text-[#F5DABF]/80">
                   <Github className="h-4 w-4" aria-hidden="true" /> Repository: Samhita1008 / edit-theory-agents. 9 Systems &amp; Post-Mortems
                 </p>
-                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Production Architecture &amp; Incident Post-Mortems</h3>
+                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Workflow Architecture &amp; Build Notes</h3>
                 <p className="text-sm leading-relaxed text-[#F5DABF]/85 sm:text-base">
-                  Project workflows and architecture breakdowns for 8 AI automation systems, alongside detailed post-mortems documenting production edge cases (API rate limits, webhook drops, non-deterministic outputs, proxy blocks) and their architectural remediations.
+                  Explore the workflow structures, architecture decisions and practical build notes behind the automation systems. Each breakdown shows how the pieces connect and where human review belongs.
                 </p>
               </div>
               <a
@@ -525,7 +525,7 @@ export default function App() {
           <p className="text-base">Connect Today</p>
           <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>Let's Build Something.</RevealLine></h2>
           <p className="mt-5 max-w-xl text-lg">
-            Reach out to schedule an automation review session. I respond within 24 hours with a personalized breakdown.
+            Tell me where enquiries or follow-ups get stuck. I’ll review the process and we can see whether a focused automation makes sense.
           </p>
 
           <div className="mt-12 grid gap-8 md:grid-cols-12">
