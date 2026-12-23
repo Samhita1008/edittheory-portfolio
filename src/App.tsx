@@ -264,15 +264,15 @@ export default function App() {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targets = document.querySelectorAll<HTMLElement>(
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(
       [
-        'section:not(#about-section):not(#process-section) :is(h1, h2, h3, h4, p, li, article, figure, img, video, blockquote, dl, button, input, textarea, select)',
-        'section:not(#about-section):not(#process-section) a',
+        'section:not(#process-section) :is(h1, h2, h3, h4, p, li, article, figure, img, video, blockquote, dl, button, input, textarea, select)',
+        'section:not(#process-section) a',
         '.service-band',
         'footer > div',
         'footer a',
       ].join(', '),
-    );
+    )).filter((el) => !el.closest('#about-section'));
     if (reduceMotion || !('IntersectionObserver' in window)) {
       targets.forEach((el) => el.classList.add('scroll-text-visible'));
       return;
