@@ -280,27 +280,16 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 }
 
 
-/* Clear section-to-section handoff: the incoming panel visibly lifts into place. */
-@keyframes section-handoff {
-  from {
-    transform: translate3d(0, 18vh, 0) scale(.94);
-    clip-path: inset(9% 0 0 round 30px 30px 0 0);
-    box-shadow: 0 -34px 76px rgba(30, 5, 9, .28);
-  }
-  to {
-    transform: translate3d(0, 0, 0) scale(1);
-    clip-path: inset(0 0 0 round 0);
-    box-shadow: 0 -10px 34px rgba(30, 5, 9, .12);
-  }
+/* Section transition: a clean vertical mask reveals each incoming panel. */
+@keyframes section-wipe-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 @supports (animation-timeline: view()) {
   .min-h-screen > section:not(#about-section):not(#process-section) {
-    animation: section-handoff linear both;
+    animation: section-wipe-in linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 55%;
-    transform-origin: 50% 0%;
-    position: relative;
-    z-index: 1;
+    animation-range: entry 0% entry 70%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
