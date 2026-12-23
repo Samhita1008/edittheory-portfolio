@@ -6,7 +6,7 @@
 
 @theme {
   --font-sans: "Hanken Grotesk Variable", system-ui, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Allura", cursive;
+  --font-display: "Archivo Variable", "Hanken Grotesk Variable", sans-serif;
   --color-bg-theme: #6C151E;
   --color-card-theme: #7c1f29;
   --color-accent-theme: #F5DABF;
@@ -358,9 +358,7 @@ body { font-weight: 400; -webkit-font-smoothing: antialiased; }
 @media(prefers-reduced-motion:reduce){.journey-spine,.journey-step{animation:none!important;opacity:1!important;transform:none!important}}
 
 
-/* Refined agency typography */
-.hero-intro .hero-heading,
-.about-intro .about-heading { font-family: "Space Grotesk Variable", "Hanken Grotesk Variable", sans-serif; font-weight: 400; letter-spacing: 0; font-optical-sizing: auto; }
-.hero-intro .hero-heading { line-height: 1.015; text-wrap: balance; }
-.about-intro .about-heading { line-height: 1.04; }
+/* Typography: cursive is reserved for the main hero headline only */
+.hero-intro .hero-heading { font-family: "Allura", cursive; font-weight: 600; letter-spacing: 0; line-height: 1.08; text-wrap: balance; }
+.about-intro .about-heading { font-family: "Archivo Variable", "Hanken Grotesk Variable", sans-serif; font-weight: 650; letter-spacing: -0.045em; line-height: 1.04; font-optical-sizing: auto; }
 .hero-intro .hero-description, .about-intro .about-copy > p { letter-spacing: -0.012em; }
