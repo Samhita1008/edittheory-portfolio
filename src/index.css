@@ -1167,3 +1167,34 @@ body, #root, .et-page {
 .scroll-text-reveal {
   will-change: auto !important;
 }
+
+/* Prioritise responsive scrolling over decorative motion and reveal effects. */
+.et-global-atmosphere::before,
+.et-global-atmosphere::after,
+.linefield-atmosphere::before,
+.linefield-atmosphere::after,
+.linefield-glow,
+.hero-orbit-one,
+.hero-orbit-two,
+.hero-path-draw,
+.journey-spine,
+.journey-step,
+.showcase-hanger,
+.flow-line,
+.animate-float-orb-1,
+.animate-float-orb-2,
+.animate-breathing-glow,
+.animate-flow-dash {
+  animation: none !important;
+}
+
+.section-scroll-reveal,
+.section-scroll-reveal.section-scroll-visible,
+.scroll-text-reveal,
+.scroll-text-reveal.scroll-text-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
