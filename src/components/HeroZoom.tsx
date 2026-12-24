@@ -9,7 +9,7 @@ export default function HeroZoom() {
       <div className="ex-hero-wrap">
         <div className="ex-hero-copy">
           <h1>Enquiries in.<br/><em>Follow-through, handled.</em></h1>
-          <p className="ex-hero-desc">I build systems that capture enquiries, reply fast and move the right conversations towards a booking. Your team stays in control.</p>
+          <p className="ex-hero-desc">I build systems that capture enquiries, reply fast, call back and move the right conversations towards a booking. Your team stays in control.</p>
           <div className="ex-hero-links">
             <a href="#projects-section">Explore the systems <ArrowRight size={17}/></a>
             <a href="#contact-section">Talk through your process <ArrowUpRight size={17}/></a>

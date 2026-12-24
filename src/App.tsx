@@ -114,6 +114,7 @@ const BUILD_ITEMS = [
   ['Enquiry handling:', 'Capture each new enquiry and send a fast, helpful first reply.'],
   ['Automatic follow-up:', 'Keep conversations moving when a lead has not replied yet.'],
   ['Appointment booking:', 'Offer available times, confirm bookings and log each lead for your team.'],
+  ['AI voice call-back (pilot):', 'Call new enquiries, answer from approved facts and note the visit for your team.'],
 ];
 const HELP_ITEMS = [
   ['Clinics:', 'Handle appointment enquiries, reminders and rescheduling requests.'],
@@ -179,6 +180,10 @@ const FAQS = [
   {
     question: 'Who is this system for?',
     answer: 'It is designed for service businesses such as clinics, salons and coaching centres that receive enquiries through messaging and want to turn more of them into confirmed appointments or calls.',
+  },
+  {
+    question: 'Can it call my enquiries?',
+    answer: 'Yes, as an add-on in pilot. An AI voice assistant calls people who have enquired, answers from facts you approve and hands other questions to your team. Calling charges are paid to the provider, and live calls start only after telecom requirements are completed.',
   },
   {
     question: 'Does it work with WhatsApp?',
@@ -358,7 +363,6 @@ export default function App() {
       {/* PROJECTS */}
       <ShowcaseSection
         id="projects-section"
-        bg="#6C151E"
         eyebrow="Larger builds"
         heading="Projects"
         intro="A closer look at the systems behind the work."
@@ -403,6 +407,7 @@ export default function App() {
             <ul className="mt-5 space-y-3 border-t border-[#6C151E]/15 pt-5 text-sm leading-relaxed">
               <li>✓ Enquiry capture and instant first replies</li>
               <li>✓ Follow-up sequence for unanswered enquiries</li>
+              <li>✓ Optional add-on: AI voice call-back for new enquiries</li>
               <li>✓ Appointment or consultation booking flow</li>
               <li>✓ Team handover and testing before launch</li>
             </ul>
