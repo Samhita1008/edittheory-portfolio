@@ -40,10 +40,7 @@ export default function HeroZoom() {
           </div>
 
           <div className="hero-visual relative mx-auto w-full max-w-[620px]" aria-label="An enquiry moves through three stages: new enquiry, first response and booked customer.">
-            <div className="hero-visual-topline flex items-center justify-between border-b border-[#6C151E]/20 pb-4 text-[10px] font-semibold uppercase tracking-[.2em] text-[#6C151E]/55">
-              <span>The enquiry journey</span><span>01 — 03</span>
-            </div>
-            <div className="hero-visual-canvas relative mt-3 aspect-[1.08/1] overflow-hidden">
+            <div className="hero-visual-canvas relative mt-0 aspect-[1.08/1] overflow-hidden">
               <div className="hero-visual-ghost" aria-hidden="true">03</div>
               <svg className="hero-journey-path absolute inset-0 h-full w-full" viewBox="0 0 600 520" fill="none" aria-hidden="true">
                 <path className="hero-path-base" d="M92 90 C220 55 370 95 420 205 C470 315 350 390 220 405 C130 416 100 350 150 300" />
@@ -58,8 +55,6 @@ export default function HeroZoom() {
                   <span className="hero-stage-copy"><strong>{stage.title}</strong><small>{stage.note}</small></span>
                 </div>
               ))}
-              <div className="hero-human-note"><span className="hero-human-dot" /> Human approval stays in the loop</div>
-              <span className="hero-visual-index">EDIT THEORY / SYSTEM 001</span>
             </div>
           </div>
         </div>
@@ -90,7 +85,6 @@ export default function HeroZoom() {
             </div>
             <figcaption className="mt-5">
               <span className="block font-display text-2xl font-semibold">Samhita Tavutu</span>
-              <span className="mt-1 block text-sm text-[#F5DABF]/65">Founder · Edit Theory</span>
               <span className="mt-1 block text-xs text-[#F5DABF]/50">Chennai, India</span>
             </figcaption>
           </figure>
