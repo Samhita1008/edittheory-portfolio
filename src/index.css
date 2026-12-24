@@ -768,3 +768,65 @@ html, body { background: #F5DABF !important; color: #6C151E; }
 @media (prefers-reduced-motion: reduce) {
   .et-global-atmosphere::before, .et-global-atmosphere::after { animation: none !important; }
 }
+
+
+/* Cream-page cleanup: align the contact form and keep the process chapter
+   visually connected to the green Projects chapter. */
+#process-section {
+  background: #0F3D3A !important;
+  color: #F5DABF !important;
+}
+#process-section .sticky { background: transparent !important; }
+#process-section h2, #process-section p, #process-section li { color: #F5DABF; }
+#process-section li { border-color: rgba(245,218,191,.32) !important; }
+#process-section li.bg-\\[\\#6C151E\\] { background: rgba(245,218,191,.12) !important; border-color: #F5DABF !important; }
+#process-section li.text-\\[\\#6C151E\\] { color: #F5DABF !important; }
+#process-section svg text { fill: #F5DABF; }
+#process-section svg circle { stroke: #F5DABF; }
+
+#projects-section > .relative > .mt-12 {
+  border: 1px solid rgba(245,218,191,.25) !important;
+  background: rgba(245,218,191,.10) !important;
+  color: #F5DABF !important;
+  box-shadow: 0 24px 70px -35px rgba(0,0,0,.45);
+  -webkit-backdrop-filter: blur(26px);
+  backdrop-filter: blur(26px);
+}
+#projects-section > .relative > .mt-12 p { color: rgba(245,218,191,.82) !important; }
+#projects-section > .relative > .mt-12 h3 { color: #F5DABF !important; }
+#projects-section > .relative > .mt-12 a { background: #F5DABF !important; color: #0F3D3A !important; }
+
+#contact-section {
+  background: #F5DABF !important;
+  color: #6C151E !important;
+}
+#contact-section h2, #contact-section p, #contact-section label { color: #6C151E !important; }
+#contact-section .md\\:col-span-4 a {
+  background: #0F3D3A !important;
+  color: #F5DABF !important;
+}
+#contact-section .md\\:col-span-4 a span,
+#contact-section .md\\:col-span-4 a span span,
+#contact-section .md\\:col-span-4 a svg { color: #F5DABF !important; }
+#contact-section .md\\:col-span-8 {
+  background: #0F3D3A !important;
+  color: #F5DABF !important;
+  border: 1px solid rgba(15,61,58,.22);
+  box-shadow: 0 24px 65px -38px rgba(15,61,58,.55);
+}
+#contact-section .md\\:col-span-8 label { color: #F5DABF !important; }
+#contact-section .md\\:col-span-8 input,
+#contact-section .md\\:col-span-8 textarea {
+  background: #F5DABF !important;
+  border-color: rgba(245,218,191,.5) !important;
+  color: #6C151E !important;
+}
+#contact-section .md\\:col-span-8 input::placeholder,
+#contact-section .md\\:col-span-8 textarea::placeholder { color: rgba(108,21,30,.55) !important; }
+#contact-section .md\\:col-span-8 button {
+  background: #F5DABF !important;
+  color: #0F3D3A !important;
+}
+#contact-section .md\\:col-span-8 button:hover { background: #fff1df !important; }
+#contact-section .md\\:col-span-8 p { color: rgba(245,218,191,.78) !important; }
+#contact-section .md\\:col-span-8 h3 { color: #F5DABF !important; }
