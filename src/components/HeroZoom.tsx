@@ -32,8 +32,7 @@ export default function HeroZoom() {
             </div>
             <p className="mt-8 text-xs tracking-wide text-[#6C151E]/55">Designed around your process. Built to keep people in control.</p>
           </div>
-
-          
+        </div>
       </section>
 
       <section className="about-intro flex min-h-[560px] items-center bg-[#0F3D3A] px-5 py-24 text-[#F5DABF] sm:px-10 lg:px-14">
