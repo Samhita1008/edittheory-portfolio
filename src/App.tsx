@@ -175,36 +175,6 @@ function PipeStop({ y, i, n, progress, label }: { y: number; i: number; n: numbe
 }
 const clampUnit = (n: number) => Math.min(1, Math.max(0, n));
 
-function ProcessStory() {
-  return (
-    <section id="process-section" className="relative mt-8 w-full pt-10 pb-2 text-[#6C151E]">
-      <div className="relative mx-auto max-w-6xl">
-        <div className="max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0F3D3A]">How we build</p>
-          <h2 className="mt-4 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-            <RevealLine>From enquiry to a workflow your team can trust.</RevealLine>
-          </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#6C151E]/75">
-            Four considered steps. Your team stays involved from the first conversation to launch.
-          </p>
-        </div>
-        <ol className="mt-10 grid gap-0 border-y border-[#6C151E]/20 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((step) => (
-            <li key={step.stepNumber} className="process-step-card group flex min-h-[230px] flex-col border-b border-[#6C151E]/20 bg-transparent px-5 py-6 transition-colors duration-300 hover:bg-[#0F3D3A]/[0.045] sm:even:border-l sm:even:pl-6 lg:border-b-0 lg:border-l lg:first:border-l-0 lg:px-5 lg:first:pl-0">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-display text-4xl font-semibold tracking-tight text-[#0F3D3A]">0{step.stepNumber}</span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6C151E]/65">{step.badge}</span>
-              </div>
-              <h3 className="mt-8 font-display text-lg font-semibold leading-snug text-[#6C151E]">{step.title}</h3>
-              <p className="mt-3 text-sm leading-[1.75] text-[#6C151E]/75">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 export default function App() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [selectedEntry, setSelectedEntry] = useState<ShowcaseEntry | null>(null);
@@ -332,7 +302,6 @@ export default function App() {
             </button>
             <a href="#demos-section" className={navLink}>Demos</a>
             <a href="#projects-section" className={navLink}>Projects</a>
-            <a href="#process-section" className={`${navLink} hidden sm:block`}>Work Process</a>
             <a href="#contact-section" className="whitespace-nowrap rounded-sm bg-[#F5DABF] px-4 py-1.5 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
               Get In Touch
             </a>
@@ -390,7 +359,6 @@ export default function App() {
               </a>
             </div>
           </div>
-        <ProcessStory />
       </ShowcaseSection>
 
       {/* PRICING */}
@@ -574,7 +542,6 @@ export default function App() {
             <a href="#about-section" className="hover:text-[#F5DABF]">About</a>
             <a href="#demos-section" className="hover:text-[#F5DABF]">Demos</a>
             <a href="#projects-section" className="hover:text-[#F5DABF]">Projects</a>
-            <a href="#process-section" className="hover:text-[#F5DABF]">Work Process</a>
             <a href="#contact-section" className="hover:text-[#F5DABF]">Contact</a>
           </div>
           <div className="flex items-center gap-4">
