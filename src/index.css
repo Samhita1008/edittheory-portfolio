@@ -1098,3 +1098,36 @@ body { touch-action: pan-y; }
 #pricing-section .pilot-summary-card a:hover {
   background: rgba(108,21,30,.07) !important;
 }
+
+
+/* Contact section: social links sit directly on the page; form fields lose the white fill. */
+#contact-section .md\\:col-span-4 a {
+  background: transparent !important;
+  color: #6C151E !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(108,21,30,.22) !important;
+  border-radius: 0 !important;
+  padding: 1rem 0 !important;
+  box-shadow: none !important;
+}
+#contact-section .md\\:col-span-4 a:hover {
+  background: transparent !important;
+  color: #8c2a35 !important;
+  border-bottom-color: #6C151E !important;
+}
+#contact-section .md\\:col-span-4 a svg,
+#contact-section .md\\:col-span-4 a span,
+#contact-section .md\\:col-span-4 a span span {
+  color: #6C151E !important;
+}
+#contact-section .et-contact-glass input,
+#contact-section .et-contact-glass textarea {
+  background: transparent !important;
+  color: #6C151E !important;
+  border: 1px solid rgba(108,21,30,.35) !important;
+  box-shadow: none !important;
+}
+#contact-section .et-contact-glass input::placeholder,
+#contact-section .et-contact-glass textarea::placeholder {
+  color: rgba(108,21,30,.55) !important;
+}
