@@ -1,36 +1,21 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * Living line field. Short horizontal and vertical segments drift at different depths,
- * some join into corner brackets, and they move away from the cursor and shift with scroll.
- * One canvas per section, drawn only while that section is on screen.
- * Flat 1px strokes, no glow, to match the Edit Theory look.
- */
+type Tone = 'dark' | 'light';
 
-type Tone = 'dark' | 'light'; // tone of the SECTION background
-
-const PALETTE: Record<Tone, { base: number[]; mid: number[]; accent: number[] }> = {
-  // dark section (maroon / teal): cream lines, terracotta accent
-  dark: { base: [245, 218, 191], mid: [245, 218, 191], accent: [226, 140, 104] },
-  // light section (cream): maroon lines, deeper red accent
-  light: { base: [108, 21, 30], mid: [108, 21, 30], accent: [168, 56, 44] },
+const PALETTE: Record<Tone, { line: string; streak: string }> = {
+  dark: { line: '245,218,191', streak: '255,235,213' },
+  light: { line: '108,21,30', streak: '143,37,45' },
 };
 
-interface Seg {
-  x: number; y: number; len: number; vert: boolean;
-  tier: 0 | 1 | 2; a: number; ph: number; sp: number; amp: number; depth: number;
-  vx: number; vy: number; inf: number;
-}
-
-const mouse = { x: -9999, y: -9999, on: false };
-let listening = false;
-function listen() {
-  if (listening) return;
-  listening = true;
-  window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
-  document.addEventListener('mouseleave', () => { mouse.on = false; });
-  window.addEventListener('touchmove', (e) => { const p = e.touches[0]; mouse.x = p.clientX; mouse.y = p.clientY; mouse.on = true; }, { passive: true });
-  window.addEventListener('touchend', () => { mouse.on = false; });
+interface Route {
+  points: { x: number; y: number }[];
+  lengths: number[];
+  total: number;
+  progress: number;
+  speed: number;
+  trail: number;
+  wait: number;
+  active: boolean;
 }
 
 export default function LineField({ tone = 'dark', density = 1 }: { tone?: Tone; density?: number }) {
@@ -39,86 +24,150 @@ export default function LineField({ tone = 'dark', density = 1 }: { tone?: Tone;
   useEffect(() => {
     const cv = ref.current;
     if (!cv) return;
-    const cx = cv.getContext('2d');
-    if (!cx) return;
-    listen();
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pal = PALETTE[tone];
-    let W = 0, H = 0, segs: Seg[] = [], raf = 0, visible = false;
-    const rnd = (n: number) => Math.random() * n;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
 
-    const build = () => {
-      const r = cv.getBoundingClientRect();
-      W = r.width; H = r.height;
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr));
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      segs = [];
-      const n = Math.min(220, Math.round((W * H) / 11000 * density));
-      for (let i = 0; i < n; i++) {
-        const k = Math.random();
-        const tier = (k < 0.1 ? 2 : k < 0.4 ? 1 : 0) as 0 | 1 | 2;
-        const vert = Math.random() < 0.5;
-        const s: Seg = {
-          x: rnd(W), y: rnd(H), len: 16 + rnd(tier === 2 ? 70 : 120), vert, tier,
-          a: tier === 2 ? 0.34 : tier === 1 ? 0.2 : 0.13,
-          ph: rnd(6.28), sp: 0.45 + rnd(0.85), amp: 9 + rnd(25), depth: 0.2 + rnd(0.8), vx: 0, vy: 0, inf: 0,
-        };
-        segs.push(s);
-        if (Math.random() < 0.22) segs.push({ ...s, len: 14 + rnd(70), vert: !vert }); // corner bracket
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const palette = PALETTE[tone];
+    let width = 0;
+    let height = 0;
+    let routes: Route[] = [];
+    let raf = 0;
+    let visible = false;
+    let last = 0;
+
+    const makeRoute = (): Route => {
+      const horizontal = Math.random() > 0.42;
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      const span = Math.min(width * (0.2 + Math.random() * 0.24), 360);
+      const rise = (Math.random() - 0.5) * Math.min(height * 0.2, 110);
+      const points = horizontal
+        ? [{ x, y }, { x: x + span * 0.48, y: y + rise * 0.25 }, { x: x + span, y: y + rise }]
+        : [{ x, y }, { x: x + rise * 0.25, y: y + span * 0.48 }, { x: x + rise, y: y + span }];
+      const lengths = [0];
+      for (let i = 1; i < points.length; i++) {
+        const dx = points[i].x - points[i - 1].x;
+        const dy = points[i].y - points[i - 1].y;
+        lengths.push(lengths[i - 1] + Math.hypot(dx, dy));
       }
+      return {
+        points, lengths, total: lengths[lengths.length - 1],
+        progress: -0.1 - Math.random() * 0.8,
+        speed: 0.000075 + Math.random() * 0.000055,
+        trail: 0.1 + Math.random() * 0.09,
+        wait: Math.random() * 2600,
+        active: false,
+      };
     };
 
-    const mix = (a: number[], b: number[], t: number) =>
-      `${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)}`;
-
-    const draw = (t: number, still: boolean) => {
-      cx.clearRect(0, 0, W, H);
+    const resize = () => {
       const rect = cv.getBoundingClientRect();
-      const scroll = -rect.top; // how far this section has scrolled past the viewport top
-      const span = H + 200, R = 190;
-      for (const s of segs) {
-        // Each segment has its own continuous two-axis motion, independent of pointer input.
-        const driftX = still ? 0 : Math.sin(t * 0.001 * s.sp + s.ph) * s.amp;
-        const driftY = still ? 0 : Math.cos(t * 0.00072 * s.sp + s.ph * 1.73) * s.amp * 0.72;
-        const bx = s.x + driftX;
-        let by = s.y + driftY - scroll * 0.07 * s.depth;
-        by = ((((by + 100) % span) + span) % span) - 100;
-
-        let tx = 0, ty = 0, inf = 0;
-        if (mouse.on && !still) {
-          const mx = bx + (s.vert ? 0 : s.len / 2) + rect.left;
-          const my = by + (s.vert ? s.len / 2 : 0) + rect.top;
-          const dx = mx - mouse.x, dy = my - mouse.y;
-          const d = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (d < R) { inf = 1 - d / R; const f = inf * inf * 46; tx = (dx / d) * f; ty = (dy / d) * f; }
-        }
-        s.vx += (tx - s.vx) * 0.12; s.vy += (ty - s.vy) * 0.12; s.inf += (inf - s.inf) * 0.16;
-
-        const x1 = bx + s.vx, y1 = by + s.vy, L = s.len * (1 + s.inf * 0.6);
-        const x2 = s.vert ? x1 : x1 + L, y2 = s.vert ? y1 + L : y1;
-        const col = s.tier === 2 ? pal.accent : pal.base;
-        const a = Math.min(0.9, s.a + s.inf * 0.45);
-        cx.strokeStyle = `rgba(${mix(col, pal.accent, Math.min(1, s.inf * 1.1))},${a})`;
-        cx.lineWidth = 1 + s.inf * 0.8;
-        cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke();
-      }
+      width = rect.width;
+      height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.max(1, Math.round(width * dpr));
+      cv.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.max(5, Math.min(15, Math.round((width * height) / 52000 * density)));
+      routes = Array.from({ length: count }, makeRoute);
+      drawStatic();
     };
 
-    const loop = (t: number) => { draw(t, false); raf = requestAnimationFrame(loop); };
-    const start = () => { if (!raf && !reduce) raf = requestAnimationFrame(loop); };
-    const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+    const pointAt = (route: Route, progress: number) => {
+      const distance = Math.max(0, Math.min(1, progress)) * route.total;
+      let i = 1;
+      while (i < route.lengths.length - 1 && route.lengths[i] < distance) i++;
+      const start = route.points[i - 1];
+      const end = route.points[i];
+      const segment = route.lengths[i] - route.lengths[i - 1] || 1;
+      const t = (distance - route.lengths[i - 1]) / segment;
+      return { x: start.x + (end.x - start.x) * t, y: start.y + (end.y - start.y) * t };
+    };
 
-    build();
-    draw(0, true);
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, width, height);
+      routes.forEach((route) => {
+        ctx.beginPath();
+        route.points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.strokeStyle = `rgba(${palette.line},0.075)`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    };
+
+    const draw = (time: number) => {
+      ctx.clearRect(0, 0, width, height);
+      const delta = last ? Math.min(40, time - last) : 16;
+      last = time;
+      routes.forEach((route) => {
+        ctx.beginPath();
+        route.points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.strokeStyle = `rgba(${palette.line},0.075)`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        if (route.wait > 0) {
+          route.wait -= delta;
+          return;
+        }
+        route.progress += route.speed * delta;
+        if (route.progress > 1 + route.trail) {
+          route.progress = -0.02;
+          route.wait = 900 + Math.random() * 3200;
+          return;
+        }
+        const head = Math.min(1, route.progress);
+        const tail = Math.max(0, head - route.trail);
+        if (route.progress < 0 || head <= tail) return;
+
+        const start = pointAt(route, tail);
+        const end = pointAt(route, head);
+        const gradient = ctx.createLinearGradient(start.x, start.y, end.x, end.y);
+        gradient.addColorStop(0, `rgba(${palette.streak},0)`);
+        gradient.addColorStop(0.72, `rgba(${palette.streak},0.28)`);
+        gradient.addColorStop(1, `rgba(${palette.streak},0.78)`);
+        ctx.beginPath();
+        ctx.moveTo(start.x, start.y);
+        ctx.lineTo(end.x, end.y);
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 1.35;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(end.x, end.y, 1.25, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${palette.streak},0.7)`;
+        ctx.fill();
+      });
+    };
+
+    const loop = (time: number) => {
+      draw(time);
+      raf = window.requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (!raf && !reduce) raf = window.requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    };
+
+    resize();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
       if (visible) start(); else stop();
     }, { rootMargin: '100px' });
-    io.observe(cv);
-    const onResize = () => { build(); draw(0, true); };
-    window.addEventListener('resize', onResize);
-    return () => { stop(); io.disconnect(); window.removeEventListener('resize', onResize); void visible; };
+    observer.observe(cv);
+    window.addEventListener('resize', resize);
+    return () => {
+      stop();
+      observer.disconnect();
+      window.removeEventListener('resize', resize);
+      void visible;
+    };
   }, [tone, density]);
 
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full" />;
