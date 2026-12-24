@@ -9,7 +9,6 @@ import { VideoModal } from './components/VideoPlayer';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import HeroZoom, { STAGE_STOPS, scrollToStage } from './components/HeroZoom';
-import LineField from './components/LineField';
 
 const LOGO = '/images/Edit Theory.png';
 
@@ -177,27 +176,26 @@ const clampUnit = (n: number) => Math.min(1, Math.max(0, n));
 
 function ProcessStory() {
   return (
-    <section id="process-section" className="relative mt-16 w-full overflow-hidden border-t border-[#6C151E]/15 pt-12 pb-6 text-[#6C151E]">
-      <LineField tone="light" />
+    <section id="process-section" className="relative mt-16 w-full border-t border-[#6C151E]/15 pt-12 pb-6 text-[#6C151E]">
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D3A]">How we build</p>
-          <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[1.04] tracking-tight">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0F3D3A]">How we build</p>
+          <h2 className="mt-4 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
             <RevealLine>From enquiry to a workflow your team can trust.</RevealLine>
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#6C151E]/75">
-            A clear four-step process, with your team involved before anything goes live.
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#6C151E]/75">
+            Four considered steps. Your team stays involved from the first conversation to launch.
           </p>
         </div>
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-0 border-y border-[#6C151E]/20 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((step) => (
-            <li key={step.stepNumber} className="process-step-card group relative flex min-h-[250px] flex-col rounded-xl border border-[#6C151E]/15 bg-white/35 p-6 transition duration-300 hover:-translate-y-1 hover:border-[#0F3D3A]/35 hover:bg-white/60">
+            <li key={step.stepNumber} className="process-step-card group flex min-h-[230px] flex-col border-b border-[#6C151E]/20 bg-transparent px-5 py-6 transition-colors duration-300 hover:bg-[#0F3D3A]/[0.045] sm:even:border-l sm:even:pl-6 lg:border-b-0 lg:border-l lg:first:border-l-0 lg:px-5 lg:first:pl-0">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-display text-4xl font-bold tracking-tight text-[#0F3D3A]/75">0{step.stepNumber}</span>
-                <span className="rounded-full border border-[#0F3D3A]/20 bg-[#0F3D3A]/[0.07] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F3D3A]">{step.badge}</span>
+                <span className="font-display text-4xl font-semibold tracking-tight text-[#0F3D3A]">0{step.stepNumber}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6C151E]/65">{step.badge}</span>
               </div>
-              <h3 className="mt-8 font-display text-xl font-bold leading-snug text-[#6C151E]">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#6C151E]/75">{step.description}</p>
+              <h3 className="mt-8 font-display text-lg font-semibold leading-snug text-[#6C151E]">{step.title}</h3>
+              <p className="mt-3 text-sm leading-[1.75] text-[#6C151E]/75">{step.description}</p>
             </li>
           ))}
         </ol>
