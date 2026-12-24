@@ -77,7 +77,7 @@ const HELP_ITEMS = [
 
 function BuildSection() {
   return (
-    <section id="build-section" className="relative overflow-hidden bg-[#0F3D3A]/85 px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
+    <section id="build-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
       <div className="relative mx-auto max-w-6xl">
         <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>Focused on real client conversions.</RevealLine></h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F5DABF]/80">
@@ -330,7 +330,7 @@ export default function App() {
       {/* PROJECTS */}
       <ShowcaseSection
         id="projects-section"
-        bg="#0F3D3A"
+        bg="#6C151E"
         eyebrow="Larger builds"
         heading="Projects"
         intro="Larger systems, tested on sample data. Click a video to watch the workflow."
@@ -362,7 +362,7 @@ export default function App() {
       </ShowcaseSection>
 
       {/* PRICING */}
-      <section id="pricing-section" className="relative overflow-hidden bg-[#F5DABF]/90 px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
+      <section id="pricing-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
           <p className="text-base text-[#8c2a35]">Start with a focused pilot</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>One system. One clear outcome.</RevealLine></h2>
@@ -384,7 +384,7 @@ export default function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq-section" className="relative overflow-hidden bg-[#6C151E]/85 px-4 py-24 sm:px-8 backdrop-blur-md">
+      <section id="faq-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-3xl">
           <p className="text-base text-[#F5DABF]">Frequently Asked Questions</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Clear Answers on Automation.</RevealLine></h2>
@@ -443,7 +443,7 @@ export default function App() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact-section" className="relative overflow-hidden bg-[#0F3D3A]/85 px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
+      <section id="contact-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
           <p className="text-base">Connect Today</p>
           <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>Let's Build Something.</RevealLine></h2>
@@ -533,7 +533,7 @@ export default function App() {
       </section>
 
       {/* FOOTER */}
-      <footer className="overflow-hidden bg-[#6C151E]/85 px-4 pb-8 pt-20 sm:px-8 backdrop-blur-md">
+      <footer className="overflow-hidden bg-[#6C151E] px-4 pb-8 pt-20 sm:px-8 backdrop-blur-md">
         <GiantName />
         <div className="mt-6" />
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-[#F5DABF]/65 md:flex-row">
