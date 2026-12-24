@@ -186,7 +186,7 @@ function ProcessStory() {
   return (
     <section id="process-section" ref={ref} className="relative overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '420vh' }}>
       <LineField tone="dark" />
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden style={{ height: '100dvh' }}>
+      <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
           <div className="hidden justify-center md:flex">
             <Pipeline progress={lit} />
