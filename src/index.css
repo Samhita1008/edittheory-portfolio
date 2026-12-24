@@ -1154,3 +1154,16 @@ body, #root, .et-page {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Site-wide rendering optimisation: avoid repainting large blurred layers while scrolling. */
+.et-page,
+.et-page section,
+.et-page footer,
+.et-global-atmosphere,
+.et-contact-glass {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.scroll-text-reveal {
+  will-change: auto !important;
+}
