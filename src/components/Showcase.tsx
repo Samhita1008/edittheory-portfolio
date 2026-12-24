@@ -82,7 +82,7 @@ interface SectionProps {
 
 export function ShowcaseSection({ id, bg, eyebrow, heading, intro, entries, onWatch, children }: SectionProps) {
   return (
-    <section id={id} className="relative overflow-hidden px-4 py-16 text-[#6C151E] sm:px-8">
+    <section id={id} style={{ backgroundColor: bg }} className="relative overflow-hidden px-4 py-16 text-[#6C151E] sm:px-8">
       <LineField tone="light" />
       <div className="relative mx-auto max-w-6xl">
         <p className="text-sm text-[#F5DABF]/70">{eyebrow}</p>
