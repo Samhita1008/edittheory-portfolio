@@ -177,7 +177,7 @@ const clampUnit = (n: number) => Math.min(1, Math.max(0, n));
 
 function ProcessStory() {
   return (
-    <section id="process-section" className="relative left-1/2 -ml-[50vw] mt-8 w-screen overflow-hidden bg-[#F5DABF] px-6 py-20 text-[#6C151E] sm:px-10 sm:py-24">
+    <section id="process-section" className="relative mt-16 w-full overflow-hidden border-t border-[#6C151E]/15 pt-12 pb-6 text-[#6C151E]">
       <LineField tone="light" />
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-3xl">
