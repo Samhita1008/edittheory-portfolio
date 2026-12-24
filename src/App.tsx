@@ -184,7 +184,7 @@ function ProcessStory() {
   const lit = useTransform(scrollYProgress, [0.02, 0.98], [0, 1]);
 
   return (
-    <section id="process-section" ref={ref} className="relative left-1/2 -ml-[50vw] mt-16 w-screen overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '260vh' }}>
+    <section id="process-section" ref={ref} className="relative left-1/2 -ml-[50vw] mt-8 w-screen overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '220vh' }}>
       <LineField tone="dark" />
       <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
@@ -426,7 +426,7 @@ export default function App() {
           <p className="mt-4 max-w-2xl text-base text-[#6C151E]/75">
             We start with your enquiry flow, then configure and test the replies, follow-ups and booking handover around your business. Pilot scope and pricing are confirmed before work begins.
           </p>
-          <div className="mt-10 max-w-xl rounded-sm border border-[#6C151E]/20 p-7">
+          <div className="pilot-summary-card mt-10 max-w-xl rounded-sm border border-[#6C151E]/20 p-7">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#8c2a35]">Enquiry-to-booking pilot</p>
             <h3 className="mt-2 font-display text-2xl font-bold">A working first version for your business</h3>
             <ul className="mt-5 space-y-3 border-t border-[#6C151E]/15 pt-5 text-sm leading-relaxed">
@@ -485,7 +485,7 @@ export default function App() {
             })}
           </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-sm bg-[#8c2a35] p-6 sm:flex-row sm:items-center">
+          <div className="faq-booking-cta mt-10 flex flex-col items-start justify-between gap-4 rounded-sm bg-[#8c2a35] p-6 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-lg font-bold">Want to improve how enquiries become bookings?</h3>
               <p className="mt-1 text-sm text-[#F5DABF]/80">
@@ -532,7 +532,7 @@ export default function App() {
               ))}
             </div>
 
-            <div className="rounded-sm bg-[#0F3D3A] p-6 sm:p-8 md:col-span-8 lg:col-span-6">
+            <div className="et-contact-glass rounded-2xl border border-white/45 bg-white/25 p-6 shadow-[0_18px_55px_-28px_rgba(108,21,30,.22)] backdrop-blur-2xl sm:p-8 md:col-span-8 lg:col-span-6">
               {formSubmitted ? (
                 <div className="py-10 text-center">
                   <h3 className="font-display text-xl font-bold">Opening Mail Client...</h3>
