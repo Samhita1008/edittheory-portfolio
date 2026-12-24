@@ -1073,3 +1073,28 @@ body { touch-action: pan-y; }
 #projects-section > .relative > .mt-12 { background: #6C151E !important; }
 #projects-section > .relative > .mt-12 [class*="text-[#F5DABF]"] { color: #F5DABF !important; }
 .showcase-hanger .border-dashed { border-color: rgba(108,21,30,.35) !important; }
+
+
+/* Pilot summary: remove the burgundy paper-like panel and use open typography. */
+#pricing-section .pilot-summary-card {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #6C151E !important;
+}
+#pricing-section .pilot-summary-card h3,
+#pricing-section .pilot-summary-card p,
+#pricing-section .pilot-summary-card li {
+  color: #6C151E !important;
+}
+#pricing-section .pilot-summary-card ul {
+  border-color: rgba(108,21,30,.22) !important;
+}
+#pricing-section .pilot-summary-card a {
+  background: transparent !important;
+  border: 1px solid #6C151E !important;
+  color: #6C151E !important;
+}
+#pricing-section .pilot-summary-card a:hover {
+  background: rgba(108,21,30,.07) !important;
+}
