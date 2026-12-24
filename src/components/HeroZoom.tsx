@@ -7,16 +7,22 @@ export function scrollToStage(stageRef: RefObject<HTMLElement | null>, _progress
 
 export const STAGE_STOPS = { about: 0 };
 
+const JOURNEY = [
+  { number: '01', title: 'New enquiry', note: 'Captured and organised', className: 'hero-stage-one' },
+  { number: '02', title: 'First response', note: 'Answered and qualified', className: 'hero-stage-two' },
+  { number: '03', title: 'Booked customer', note: 'Confirmed for your team', className: 'hero-stage-three' },
+];
+
 export default function HeroZoom() {
   return (
     <>
       <section className="hero-intro relative flex min-h-[min(900px,100svh)] items-center overflow-hidden bg-[#F5DABF] px-5 pb-16 pt-28 sm:px-10 lg:px-14">
-        <div className="relative mx-auto grid w-full max-w-5xl items-center gap-14 lg:grid-cols-1 lg:gap-20">
-          <div className="hero-copy max-w-2xl">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,.98fr)] lg:gap-10 xl:gap-16">
+          <div className="hero-copy relative z-10 max-w-2xl">
             <p className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6C151E]/65">
               <span className="h-px w-8 bg-[#8c2a35]" /> Edit Theory <span className="text-[#6C151E]/35">/</span> AI Automation Studio
             </p>
-            <h1 className="hero-heading max-w-[11ch] font-sans text-[clamp(3.3rem,6.6vw,6.3rem)] font-semibold leading-[.98] tracking-[-.065em] text-[#6C151E]">
+            <h1 className="hero-heading max-w-[12ch] text-[clamp(3.4rem,6.4vw,6.5rem)] font-semibold leading-[.98] tracking-[-.045em] text-[#6C151E]">
               Turn more enquiries into <span className="text-[#0F3D3A]">booked customers.</span>
             </h1>
             <p className="hero-description mt-7 max-w-xl text-base leading-[1.8] text-[#6C151E]/75 sm:text-lg">
@@ -31,6 +37,30 @@ export default function HeroZoom() {
               </a>
             </div>
             <p className="mt-8 text-xs tracking-wide text-[#6C151E]/55">Designed around your process. Built to keep people in control.</p>
+          </div>
+
+          <div className="hero-visual relative mx-auto w-full max-w-[620px]" aria-label="An enquiry moves through three stages: new enquiry, first response and booked customer.">
+            <div className="hero-visual-topline flex items-center justify-between border-b border-[#6C151E]/20 pb-4 text-[10px] font-semibold uppercase tracking-[.2em] text-[#6C151E]/55">
+              <span>The enquiry journey</span><span>01 — 03</span>
+            </div>
+            <div className="hero-visual-canvas relative mt-3 aspect-[1.08/1] overflow-hidden">
+              <div className="hero-visual-ghost" aria-hidden="true">03</div>
+              <svg className="hero-journey-path absolute inset-0 h-full w-full" viewBox="0 0 600 520" fill="none" aria-hidden="true">
+                <path className="hero-path-base" d="M92 90 C220 55 370 95 420 205 C470 315 350 390 220 405 C130 416 100 350 150 300" />
+                <path className="hero-path-draw" d="M92 90 C220 55 370 95 420 205 C470 315 350 390 220 405 C130 416 100 350 150 300" />
+                <circle cx="92" cy="90" r="34" stroke="#0F3D3A" strokeOpacity=".16" />
+                <circle cx="420" cy="205" r="34" stroke="#0F3D3A" strokeOpacity=".16" />
+                <circle cx="220" cy="405" r="34" stroke="#0F3D3A" strokeOpacity=".16" />
+              </svg>
+              {JOURNEY.map((stage) => (
+                <div key={stage.number} className={`hero-journey-stage ${stage.className}`}>
+                  <span className="hero-stage-number">{stage.number}</span>
+                  <span className="hero-stage-copy"><strong>{stage.title}</strong><small>{stage.note}</small></span>
+                </div>
+              ))}
+              <div className="hero-human-note"><span className="hero-human-dot" /> Human approval stays in the loop</div>
+              <span className="hero-visual-index">EDIT THEORY / SYSTEM 001</span>
+            </div>
           </div>
         </div>
       </section>
