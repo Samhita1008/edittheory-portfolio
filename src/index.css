@@ -703,3 +703,68 @@ html { scroll-behavior: smooth; }
     radial-gradient(ellipse at 46% 92%, rgba(188,92,83,.15), transparent 42%),
     linear-gradient(145deg, rgba(108,21,30,.18), rgba(15,61,58,.12));
 }
+
+
+/* Palette experiment: warm cream is the continuous page canvas; green and oxblood
+   become deliberate chapter colours rather than competing translucent overlays. */
+html, body { background: #F5DABF !important; color: #6C151E; }
+.et-page { background: #F5DABF !important; color: #6C151E; }
+.et-global-atmosphere {
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(255,255,255,.62), transparent 34%),
+    radial-gradient(ellipse at 84% 32%, rgba(15,61,58,.10), transparent 36%),
+    radial-gradient(ellipse at 52% 92%, rgba(108,21,30,.08), transparent 40%),
+    #F5DABF !important;
+}
+.et-global-atmosphere::before { background: #fff4e8; opacity: .34; }
+.et-global-atmosphere::after { background: #7ca99b; opacity: .12; }
+
+.hero-intro, .about-intro, #build-section, #pricing-section {
+  background: rgba(245,218,191,.94) !important;
+  color: #6C151E !important;
+}
+.service-band, #projects-section, #process-section, .et-page > footer {
+  background: #0F3D3A !important;
+  color: #F5DABF !important;
+}
+#demos-section, #faq-section {
+  background: #6C151E !important;
+  color: #F5DABF !important;
+}
+#contact-section {
+  background: rgba(245,218,191,.96) !important;
+  color: #6C151E !important;
+}
+.hero-intro, .about-intro, #build-section, #pricing-section, #contact-section {
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* Light chapters use oxblood ink; preserve the original light text on colour chapters. */
+.hero-intro, .about-intro, #build-section, #pricing-section, #contact-section {
+  --et-ink: #6C151E;
+}
+.hero-intro [class*="text-[#F5DABF]"],
+.about-intro [class*="text-[#F5DABF]"],
+#build-section [class*="text-[#F5DABF]"],
+#pricing-section [class*="text-[#F5DABF]"],
+#contact-section [class*="text-[#F5DABF]"] { color: #6C151E !important; }
+.hero-intro [class*="border-[#F5DABF]"],
+.about-intro [class*="border-[#F5DABF]"],
+#build-section [class*="border-[#F5DABF]"],
+#pricing-section [class*="border-[#F5DABF]"],
+#contact-section [class*="border-[#F5DABF]"] { border-color: rgba(108,21,30,.24) !important; }
+#contact-section .bg-\\[\\#0F3D3A\\] { background: #0F3D3A !important; color: #F5DABF !important; }
+#contact-section .bg-\\[\\#F5DABF\\] { background: #0F3D3A !important; color: #F5DABF !important; }
+#contact-section .bg-\\[\\#0F3D3A\\] [class*="text-[#F5DABF]"] { color: #F5DABF !important; }
+#contact-section input, #contact-section textarea { color: #6C151E !important; }
+#contact-section input::placeholder, #contact-section textarea::placeholder { color: rgba(108,21,30,.5) !important; }
+
+/* Keep navigation legible against the cream opening. */
+.et-page > nav a, .et-page > nav button { color: #F5DABF; }
+.et-page > nav a.bg-\\[\\#6C151E\\] { background: rgba(15,61,58,.92) !important; }
+.et-page > nav a.bg-\\[\\#F5DABF\\] { background: #0F3D3A !important; color: #F5DABF !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .et-global-atmosphere::before, .et-global-atmosphere::after { animation: none !important; }
+}
