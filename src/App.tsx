@@ -176,55 +176,31 @@ function PipeStop({ y, i, n, progress, label }: { y: number; i: number; n: numbe
 const clampUnit = (n: number) => Math.min(1, Math.max(0, n));
 
 function ProcessStory() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const active = useTransform(scrollYProgress, (p) => Math.min(PROCESS_STEPS.length - 1, Math.floor(p * PROCESS_STEPS.length * 0.999)));
-  const [idx, setIdx] = useState(0);
-  useEffect(() => active.on('change', setIdx), [active]);
-  const lit = useTransform(scrollYProgress, [0.02, 0.98], [0, 1]);
-
   return (
-    <section id="process-section" ref={ref} className="relative left-1/2 -ml-[50vw] mt-8 w-screen overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '220vh' }}>
-      <LineField tone="dark" />
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
-          <div className="hidden justify-center md:flex">
-            <Pipeline progress={lit} />
-          </div>
-          <div>
-            <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>From enquiry to a workflow your team can trust.</RevealLine></h2>
-            <p className="mt-3 text-sm text-[#F5DABF]/70">Four deliberate stages, from discovery to a team-ready handover.</p>
-
-            <ol className="mt-8 space-y-2">
-              {PROCESS_STEPS.map((step, i) => {
-                const on = i === idx;
-                return (
-                  <li
-                    key={step.stepNumber}
-                    className={`rounded-sm border px-5 py-4 transition-all duration-500 ${
-                      on ? 'border-[#6C151E] bg-[#6C151E] text-[#F5DABF]' : 'border-[#6C151E]/15 text-[#6C151E]/55'
-                    }`}
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-lg font-bold sm:text-xl">
-                        {step.stepNumber}. {step.title}
-                      </h3>
-                      <span className={`text-sm ${on ? 'text-[#F5DABF]' : ''}`}>{step.badge}</span>
-                    </div>
-                    <div
-                      className="grid transition-all duration-500"
-                      style={{ gridTemplateRows: on ? '1fr' : '0fr' }}
-                    >
-                      <p className="overflow-hidden text-sm leading-relaxed text-[#F5DABF]/85 sm:text-[15px]">
-                        <span className="block pt-2">{step.description}</span>
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+    <section id="process-section" className="relative left-1/2 -ml-[50vw] mt-8 w-screen overflow-hidden bg-[#F5DABF] px-6 py-20 text-[#6C151E] sm:px-10 sm:py-24">
+      <LineField tone="light" />
+      <div className="relative mx-auto max-w-6xl">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D3A]">How we build</p>
+          <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[1.04] tracking-tight">
+            <RevealLine>From enquiry to a workflow your team can trust.</RevealLine>
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#6C151E]/75">
+            A clear four-step process, with your team involved before anything goes live.
+          </p>
         </div>
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PROCESS_STEPS.map((step) => (
+            <li key={step.stepNumber} className="process-step-card group relative flex min-h-[250px] flex-col rounded-xl border border-[#6C151E]/15 bg-white/35 p-6 transition duration-300 hover:-translate-y-1 hover:border-[#0F3D3A]/35 hover:bg-white/60">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-display text-4xl font-bold tracking-tight text-[#0F3D3A]/75">0{step.stepNumber}</span>
+                <span className="rounded-full border border-[#0F3D3A]/20 bg-[#0F3D3A]/[0.07] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F3D3A]">{step.badge}</span>
+              </div>
+              <h3 className="mt-8 font-display text-xl font-bold leading-snug text-[#6C151E]">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#6C151E]/75">{step.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
