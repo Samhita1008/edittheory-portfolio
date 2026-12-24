@@ -184,25 +184,25 @@ function ProcessStory() {
   const lit = useTransform(scrollYProgress, [0.02, 0.98], [0, 1]);
 
   return (
-    <section id="process-section" ref={ref} className="relative left-1/2 -ml-[50vw] mt-6 w-screen overflow-hidden bg-[#F5DABF] text-[#6C151E]" style={{ height: '190vh' }}>
-      <LineField tone="light" />
+    <section id="process-section" ref={ref} className="relative left-1/2 -ml-[50vw] mt-16 w-screen overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '260vh' }}>
+      <LineField tone="dark" />
       <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-8 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
           <div className="hidden justify-center md:flex">
             <Pipeline progress={lit} />
           </div>
           <div>
             <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>From enquiry to a workflow your team can trust.</RevealLine></h2>
-            <p className="mt-3 text-sm text-[#6C151E]/70">Four deliberate stages, from discovery to a team-ready handover.</p>
+            <p className="mt-3 text-sm text-[#F5DABF]/70">Four deliberate stages, from discovery to a team-ready handover.</p>
 
-            <ol className="mt-6 space-y-2">
+            <ol className="mt-8 space-y-2">
               {PROCESS_STEPS.map((step, i) => {
                 const on = i === idx;
                 return (
                   <li
                     key={step.stepNumber}
                     className={`rounded-sm border px-5 py-4 transition-all duration-500 ${
-                      on ? 'border-[#0F3D3A] bg-[#0F3D3A] text-[#F5DABF]' : 'border-[#6C151E]/20 bg-white/35 text-[#6C151E]/80'
+                      on ? 'border-[#6C151E] bg-[#6C151E] text-[#F5DABF]' : 'border-[#6C151E]/15 text-[#6C151E]/55'
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-4">
@@ -215,7 +215,7 @@ function ProcessStory() {
                       className="grid transition-all duration-500"
                       style={{ gridTemplateRows: on ? '1fr' : '0fr' }}
                     >
-                      <p className={`overflow-hidden text-sm leading-relaxed sm:text-[15px] ${on ? 'text-[#F5DABF]/90' : 'text-[#6C151E]/75'}`}>
+                      <p className="overflow-hidden text-sm leading-relaxed text-[#F5DABF]/85 sm:text-[15px]">
                         <span className="block pt-2">{step.description}</span>
                       </p>
                     </div>
@@ -394,7 +394,7 @@ export default function App() {
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
       >
-          <div className="mt-8 rounded-2xl border border-[#F5DABF]/25 bg-[#0F3D3A]/90 p-7 text-[#F5DABF] shadow-[0_24px_70px_-35px_rgba(0,0,0,.32)] backdrop-blur-2xl sm:p-10">
+          <div className="mt-12 rounded-2xl border border-white/25 bg-white/[0.12] p-7 text-[#F5DABF] shadow-[0_24px_70px_-35px_rgba(0,0,0,.45)] backdrop-blur-2xl sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl space-y-3">
                 <p className="flex flex-wrap items-center gap-2 text-sm text-[#F5DABF]/80">
@@ -546,8 +546,8 @@ export default function App() {
               ) : (
                 <form onSubmit={submit} className="space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="block text-sm font-medium text-[#F5DABF]">
-                      <span className="mb-2 block text-[#F5DABF]">Your Name</span>
+                    <label className="block text-sm font-medium">
+                      Your Name
                       <input
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
@@ -555,8 +555,8 @@ export default function App() {
                         className="mt-1 w-full rounded-sm border border-[#F5DABF]/25 bg-white px-3 py-2.5 text-sm"
                       />
                     </label>
-                    <label className="block text-sm font-medium text-[#F5DABF]">
-                      <span className="mb-2 block text-[#F5DABF]">Your Brand Name</span>
+                    <label className="block text-sm font-medium">
+                      Your Brand Name
                       <input
                         value={contactFormBrand}
                         onChange={(e) => setContactFormBrand(e.target.value)}
@@ -565,8 +565,8 @@ export default function App() {
                       />
                     </label>
                   </div>
-                  <label className="block text-sm font-medium text-[#F5DABF]">
-                    <span className="mb-2 block text-[#F5DABF]">Where do enquiries currently get stuck?</span>
+                  <label className="block text-sm font-medium">
+                    Where do enquiries currently get stuck?
                     <textarea
                       required
                       rows={4}
