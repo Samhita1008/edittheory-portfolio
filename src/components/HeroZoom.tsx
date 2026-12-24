@@ -1,4 +1,5 @@
-import { RefObject } from 'react';
+import { RefObject, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
 export function scrollToStage(stageRef: RefObject<HTMLElement | null>, _progress: number) {
@@ -14,8 +15,15 @@ const JOURNEY = [
 ];
 
 export default function HeroZoom() {
+  const journeyRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: journeyRef, offset: ['start start', 'end end'] });
+  const inkX = useTransform(scrollYProgress, [0, 0.16, 0.34, 0.52, 0.72, 1], ['72%', '80%', '70%', '57%', '82%', '82%']);
+  const inkY = useTransform(scrollYProgress, [0, 0.16, 0.34, 0.52, 0.72, 1], ['12%', '19%', '34%', '49%', '76%', '82%']);
   return (
-    <>
+    <div ref={journeyRef} className="et-ink-journey relative">
+      <motion.div aria-hidden="true" className="et-scroll-ink-drop" style={{ left: inkX, top: inkY }}>
+        <span />
+      </motion.div>
       <section className="hero-intro relative flex min-h-[min(900px,100svh)] items-center overflow-hidden bg-[#F5DABF] px-5 pb-16 pt-28 sm:px-10 lg:px-14">
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,.98fr)] lg:gap-10 xl:gap-16">
           <div className="hero-copy relative z-10 max-w-2xl">
@@ -90,6 +98,6 @@ export default function HeroZoom() {
           </figure>
         </div>
       </section>
-    </>
+    </div>
   );
 }
