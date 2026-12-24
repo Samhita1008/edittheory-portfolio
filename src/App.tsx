@@ -279,6 +279,22 @@ export default function App() {
     }
 
     const observers: IntersectionObserver[] = [];
+
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(
+      'section:not(.hero-intro):not(#process-section)',
+    ));
+    sections.forEach((section) => {
+      section.classList.add('section-scroll-reveal');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add('section-scroll-visible');
+          observer.unobserve(section);
+        }
+      }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+      observer.observe(section);
+      observers.push(observer);
+    });
+
     targets.forEach((el, index) => {
       el.classList.add('scroll-text-reveal');
       el.style.setProperty('--scroll-reveal-delay', `${Math.min(index % 4, 3) * 65}ms`);
