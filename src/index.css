@@ -668,3 +668,38 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .et-global-atmosphere::before, .et-global-atmosphere::after { animation: none !important; }
 }
+
+
+/* Extend the same glass-like floating surface to the opening, about and closing chapters. */
+.hero-intro {
+  background: rgba(245,218,191,.84) !important;
+  -webkit-backdrop-filter: blur(26px);
+  backdrop-filter: blur(26px);
+}
+.about-intro {
+  background: rgba(15,61,58,.72) !important;
+  -webkit-backdrop-filter: blur(26px);
+  backdrop-filter: blur(26px);
+}
+.et-page > footer {
+  background: rgba(108,21,30,.70) !important;
+  -webkit-backdrop-filter: blur(26px);
+  backdrop-filter: blur(26px);
+}
+#faq-section {
+  background: rgba(108,21,30,.68) !important;
+}
+#contact-section, #build-section, #projects-section {
+  background: rgba(15,61,58,.66) !important;
+}
+#demos-section { background: rgba(108,21,30,.68) !important; }
+#pricing-section, #process-section {
+  background: rgba(245,218,191,.76) !important;
+}
+.et-global-atmosphere {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(245,218,191,.13), transparent 34%),
+    radial-gradient(ellipse at 86% 38%, rgba(15,61,58,.22), transparent 38%),
+    radial-gradient(ellipse at 46% 92%, rgba(188,92,83,.15), transparent 42%),
+    linear-gradient(145deg, rgba(108,21,30,.18), rgba(15,61,58,.12));
+}
