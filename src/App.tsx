@@ -184,7 +184,7 @@ function ProcessStory() {
   const lit = useTransform(scrollYProgress, [0.02, 0.98], [0, 1]);
 
   return (
-    <section id="process-section" ref={ref} className="relative overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '420vh' }}>
+    <section id="process-section" ref={ref} className="relative left-1/2 -ml-[50vw] mt-16 w-screen overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '260vh' }}>
       <LineField tone="dark" />
       <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
@@ -193,7 +193,7 @@ function ProcessStory() {
           </div>
           <div>
             <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>From enquiry to a workflow your team can trust.</RevealLine></h2>
-            <p className="mt-3 text-sm text-[#6C151E]/70">Four deliberate stages, from discovery to a team-ready handover.</p>
+            <p className="mt-3 text-sm text-[#F5DABF]/70">Four deliberate stages, from discovery to a team-ready handover.</p>
 
             <ol className="mt-8 space-y-2">
               {PROCESS_STEPS.map((step, i) => {
@@ -415,10 +415,8 @@ export default function App() {
               </a>
             </div>
           </div>
+        <ProcessStory />
       </ShowcaseSection>
-
-      {/* PROCESS (pinned, silhouette lights up) */}
-      <ProcessStory />
 
       {/* PRICING */}
       <section id="pricing-section" className="relative overflow-hidden bg-[#F5DABF]/90 px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
