@@ -979,3 +979,36 @@ html, body, .et-page { background: #F5DABF !important; color: #6C151E !important
   background: #F5DABF !important;
   color: #0F3D3A !important;
 }
+
+
+/* Final requested correction: pilot summary is burgundy with cream type. */
+#pricing-section .pilot-summary-card {
+  background: #6C151E !important;
+  border-color: rgba(245,218,191,.32) !important;
+  color: #F5DABF !important;
+}
+#pricing-section .pilot-summary-card h3,
+#pricing-section .pilot-summary-card p,
+#pricing-section .pilot-summary-card li { color: #F5DABF !important; }
+#pricing-section .pilot-summary-card a {
+  background: #F5DABF !important;
+  color: #6C151E !important;
+}
+
+/* Process section: compact four-step layout on the cream canvas. */
+#process-section {
+  background: #F5DABF !important;
+  color: #6C151E !important;
+}
+#process-section h2, #process-section h3,
+#process-section p { color: #6C151E; }
+#process-section .process-step-card {
+  background: rgba(255,255,255,.38) !important;
+  border-color: rgba(108,21,30,.16) !important;
+}
+#process-section .process-step-card:hover {
+  background: rgba(255,255,255,.68) !important;
+  border-color: rgba(15,61,58,.38) !important;
+}
+#process-section .process-step-card h3 { color: #6C151E !important; }
+#process-section .process-step-card p { color: rgba(108,21,30,.78) !important; }
