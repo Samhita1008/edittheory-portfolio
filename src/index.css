@@ -1228,6 +1228,4 @@ body, #root, .et-page {
   .et-scroll-ink-drop { width: 19px; height: 24px; }
   .et-scroll-ink-drop span { width: 12px; height: 18px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .et-scroll-ink-drop { display: none; }
-}
+/* Keep the scroll-linked ink visible; its movement is tied to native scrolling. */
