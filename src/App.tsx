@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, MotionValue, motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, ChevronDown, ExternalLink, FileText, Github, Instagram, Linkedin, Lock, Mail, Send } from 'lucide-react';
-import { CLIENT_TIERS, PROCESS_STEPS, PROJECTS, SERVICES } from './data';
+import { CLIENT_TIERS, PROCESS_STEPS, PROJECTS } from './data';
 import { BUILDS, DEMOS, getVideoUrl } from './showcase';
 import { Project, ShowcaseEntry } from './types';
 import { ShowcaseDetail, ShowcaseSection } from './components/Showcase';
@@ -47,26 +47,6 @@ function ScrollBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
   return <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#F5DABF]" style={{ scaleX }} />;
-}
-
-/** Service names drift sideways as the band scrolls through. */
-function ServiceBand() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const x = useTransform(scrollYProgress, [0, 1], ['6%', '-38%']);
-  const words = [...SERVICES, ...SERVICES].map((s) => s.title);
-  return (
-    <div ref={ref} aria-label={SERVICES.map((s) => s.title).join(', ')} className="service-band overflow-hidden bg-[#6C151E]/85 py-10 md:py-14 backdrop-blur-md">
-      <motion.div style={{ x }} className="flex w-max items-center gap-10 whitespace-nowrap font-anton text-[clamp(44px,8vw,112px)] uppercase leading-none text-[#F5DABF]" aria-hidden="true">
-        {words.map((w, i) => (
-          <span key={i} className="flex items-center gap-10">
-            <span className={i % 2 ? 'outline-text' : ''}>{w}</span>
-            <span className="h-3 w-3 shrink-0 bg-[#F5DABF]" />
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
 }
 
 /** The end-of-page wordmark that slides sideways as you reach the bottom. */
@@ -389,7 +369,6 @@ export default function App() {
         <HeroZoom />
       </div>
 
-      <ServiceBand />
       <BuildSection />
 
       {/* DEMOS */}
