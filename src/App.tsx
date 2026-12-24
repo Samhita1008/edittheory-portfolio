@@ -8,6 +8,7 @@ import { ShowcaseDetail, ShowcaseSection } from './components/Showcase';
 import { VideoModal } from './components/VideoPlayer';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
+import LineField from './components/LineField';
 import HeroZoom, { STAGE_STOPS, scrollToStage } from './components/HeroZoom';
 
 const LOGO = '/images/Edit Theory.png';
@@ -205,7 +206,7 @@ function ProcessStory() {
 }
 
 export default function App() {
-  const stageRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [selectedEntry, setSelectedEntry] = useState<ShowcaseEntry | null>(null);
   const [videoEntry, setVideoEntry] = useState<ShowcaseEntry | null>(null);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);

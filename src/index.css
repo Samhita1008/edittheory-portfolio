@@ -1067,3 +1067,9 @@ body { touch-action: pan-y; }
 @media (prefers-reduced-motion: reduce) {
   .showcase-hanger { animation: none !important; }
 }
+
+/* Contrast fixes: cream text on maroon where the light theme had hidden it */
+.hero-intro .hero-actions a.bg-\[\#6C151E\] { color: #F5DABF !important; }
+#projects-section > .relative > .mt-12 { background: #6C151E !important; }
+#projects-section > .relative > .mt-12 [class*="text-[#F5DABF]"] { color: #F5DABF !important; }
+.showcase-hanger .border-dashed { border-color: rgba(108,21,30,.35) !important; }

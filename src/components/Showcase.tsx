@@ -30,7 +30,6 @@ function StatusTag({ status }: { status: BuildStatus }) {
 
 interface CardProps {
   entry: ShowcaseEntry;
-  onOpen: (e: ShowcaseEntry) => void;
   onWatch: (e: ShowcaseEntry) => void;
 }
 
