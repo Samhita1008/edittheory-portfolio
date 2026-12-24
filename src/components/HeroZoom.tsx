@@ -1,5 +1,4 @@
-import { RefObject, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { RefObject } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 export function scrollToStage(stageRef: RefObject<HTMLElement | null>, _progress: number) {
@@ -15,33 +14,7 @@ const JOURNEY = [
 ];
 
 export default function HeroZoom() {
-  const journeyRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: journeyRef, offset: ['start start', 'end end'] });
-  const inkProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <div ref={journeyRef} className="et-ink-journey relative">
-      <svg className="et-liquid-ink-route" viewBox="0 0 1000 1500" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="et-ink-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#6C151E" stopOpacity="0.12" />
-            <stop offset="38%" stopColor="#6C151E" stopOpacity="0.78" />
-            <stop offset="100%" stopColor="#6C151E" stopOpacity="0.92" />
-          </linearGradient>
-          <filter id="et-ink-soft-edge" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="3" />
-          </filter>
-        </defs>
-        <motion.path
-          className="et-liquid-ink-halo"
-          d="M 720 105 C 855 55 930 170 875 285 C 825 390 690 420 565 455 C 425 495 315 555 310 685 C 305 805 425 850 560 895 C 700 945 765 1035 690 1145 C 630 1235 480 1285 390 1400"
-          style={{ pathLength: inkProgress }}
-        />
-        <motion.path
-          className="et-liquid-ink-core"
-          d="M 720 105 C 855 55 930 170 875 285 C 825 390 690 420 565 455 C 425 495 315 555 310 685 C 305 805 425 850 560 895 C 700 945 765 1035 690 1145 C 630 1235 480 1285 390 1400"
-          style={{ pathLength: inkProgress }}
-        />
-      </svg>
       <section className="hero-intro relative flex min-h-[min(900px,100svh)] items-center overflow-hidden bg-[#F5DABF] px-5 pb-16 pt-28 sm:px-10 lg:px-14">
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,.98fr)] lg:gap-10 xl:gap-16">
           <div className="hero-copy relative z-10 max-w-2xl">
@@ -116,6 +89,5 @@ export default function HeroZoom() {
           </figure>
         </div>
       </section>
-    </div>
   );
 }
