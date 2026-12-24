@@ -1131,3 +1131,26 @@ body { touch-action: pan-y; }
 #contact-section .et-contact-glass textarea::placeholder {
   color: rgba(108,21,30,.55) !important;
 }
+
+
+/* Scroll performance: keep the page's atmosphere, but avoid costly full-screen blur
+   and constant transform animations competing with native scrolling. */
+.et-global-atmosphere::before,
+.et-global-atmosphere::after {
+  filter: none !important;
+  animation: none !important;
+}
+.showcase-hanger {
+  animation: none !important;
+  will-change: auto !important;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+body, #root, .et-page {
+  overscroll-behavior-y: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
