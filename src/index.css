@@ -1200,3 +1200,38 @@ body, #root, .et-page {
 }
 
 
+
+
+/* Restore the original continuous warm-cream page background. */
+html,
+body,
+#root,
+.et-page {
+  background: #F5DABF !important;
+  color: #6C151E !important;
+}
+.et-page > section,
+#about-section,
+#build-section,
+#demos-section,
+#projects-section,
+#pricing-section,
+#process-section,
+#faq-section,
+#contact-section,
+.hero-intro,
+.about-intro,
+.service-band,
+.et-page > footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.et-global-atmosphere {
+  background:
+    radial-gradient(ellipse at 14% 10%, rgba(255,255,255,.66), transparent 34%),
+    radial-gradient(ellipse at 84% 34%, rgba(15,61,58,.09), transparent 38%),
+    radial-gradient(ellipse at 48% 92%, rgba(108,21,30,.07), transparent 42%),
+    #F5DABF !important;
+}
