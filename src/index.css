@@ -604,3 +604,67 @@ html { scroll-behavior: smooth; }
 }
 #demos-section .linefield-dark .linefield-glow-one { background: #d9a18d; }
 #projects-section .linefield-dark .linefield-glow-one { background: #a6d3be; }
+
+
+/* One continuous floating atmosphere across the entire Edit Theory site */
+.et-page { position: relative; isolation: isolate; background: #6C151E; }
+.et-global-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(245,218,191,.11), transparent 34%),
+    radial-gradient(ellipse at 86% 38%, rgba(15,61,58,.20), transparent 38%),
+    radial-gradient(ellipse at 46% 92%, rgba(188,92,83,.13), transparent 42%);
+}
+.et-global-atmosphere::before,
+.et-global-atmosphere::after {
+  content: "";
+  position: absolute;
+  width: min(52vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .17;
+  background: #F5DABF;
+  animation: et-global-float 34s ease-in-out infinite alternate;
+}
+.et-global-atmosphere::before { top: -28%; left: -16%; }
+.et-global-atmosphere::after {
+  right: -20%; bottom: -32%;
+  background: #77a99a;
+  opacity: .13;
+  animation-duration: 42s;
+  animation-delay: -17s;
+}
+.et-page > nav, .et-page > section, .et-page > div:not(.et-global-atmosphere),
+.et-page > footer { position: relative; z-index: 1; }
+.et-page > .fixed { z-index: 60; }
+@keyframes et-global-float {
+  from { transform: translate3d(-2%, -1%, 0) scale(.94); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+/* Let the shared atmosphere show through every chapter, not only the showcase. */
+#build-section, #demos-section, #projects-section, #faq-section, #contact-section,
+#pricing-section, #process-section {
+  background-color: rgba(108,21,30,.68) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+#build-section, #projects-section, #contact-section {
+  background-color: rgba(15,61,58,.66) !important;
+}
+#process-section, #pricing-section {
+  background-color: rgba(245,218,191,.76) !important;
+}
+.service-band {
+  background-color: rgba(108,21,30,.66) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+#process-section .sticky { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .et-global-atmosphere::before, .et-global-atmosphere::after { animation: none !important; }
+}
