@@ -1198,3 +1198,36 @@ body, #root, .et-page {
   transition: none !important;
   will-change: auto !important;
 }
+
+
+/* Scroll-linked liquid ink: one droplet travels from the hero into About. */
+.et-ink-journey {
+  isolation: isolate;
+}
+.et-scroll-ink-drop {
+  position: absolute;
+  z-index: 25;
+  width: 24px;
+  height: 30px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  will-change: left, top;
+}
+.et-scroll-ink-drop span {
+  display: block;
+  width: 15px;
+  height: 23px;
+  border-radius: 72% 28% 62% 38% / 62% 38% 62% 38%;
+  transform: rotate(42deg);
+  background: radial-gradient(ellipse at 32% 25%, #a8494d 0%, #6C151E 38%, #3e0b11 100%);
+  box-shadow: 0 2px 7px rgba(55, 8, 13, .24), 0 0 15px rgba(108, 21, 30, .16);
+}
+@media (max-width: 640px) {
+  .et-scroll-ink-drop { width: 19px; height: 24px; }
+  .et-scroll-ink-drop span { width: 12px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-scroll-ink-drop { display: none; }
+}
