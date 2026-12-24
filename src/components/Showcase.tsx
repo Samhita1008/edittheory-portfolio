@@ -37,7 +37,7 @@ interface CardProps {
 function Tile({ entry, onWatch }: CardProps) {
   const url = getVideoUrl(entry.id);
   return (
-    <article id={entry.id} className="min-w-0">
+    <article id={entry.id} className="showcase-hanger min-w-0">
       {url ? (
         <button
           type="button"
