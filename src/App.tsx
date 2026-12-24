@@ -204,8 +204,9 @@ function ProcessStory() {
   const lit = useTransform(scrollYProgress, [0.02, 0.98], [0, 1]);
 
   return (
-    <section id="process-section" ref={ref} className="relative bg-[#F5DABF]/90 text-[#6C151E] backdrop-blur-md" style={{ height: '420vh' }}>
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden" style={{ height: '100dvh' }}>
+    <section id="process-section" ref={ref} className="relative overflow-hidden bg-[#0F3D3A] text-[#F5DABF] backdrop-blur-md" style={{ height: '420vh' }}>
+      <LineField tone="dark" />
+      <div className="sticky top-0 flex h-screen items-center overflow-hidden style={{ height: '100dvh' }}>
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 pt-16 sm:px-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
           <div className="hidden justify-center md:flex">
             <Pipeline progress={lit} />
@@ -414,7 +415,7 @@ export default function App() {
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
       >
-          <div className="mt-12 rounded-sm bg-[#8c2a35] p-7 sm:p-10">
+          <div className="mt-12 rounded-2xl border border-white/25 bg-white/[0.12] p-7 text-[#F5DABF] shadow-[0_24px_70px_-35px_rgba(0,0,0,.45)] backdrop-blur-2xl sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl space-y-3">
                 <p className="flex flex-wrap items-center gap-2 text-sm text-[#F5DABF]/80">
