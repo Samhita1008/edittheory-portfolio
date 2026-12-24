@@ -587,3 +587,20 @@ html { scroll-behavior: smooth; }
   .linefield-atmosphere::before, .linefield-glow { animation: none !important; }
   #demos-section, #projects-section { transition: none; }
 }
+
+
+/* Each chapter gets its own colour temperature while retaining the same floating linework. */
+#demos-section .linefield-dark::before {
+  background:
+    radial-gradient(ellipse at 16% 18%, rgba(245,218,191,.15), transparent 35%),
+    radial-gradient(ellipse at 82% 72%, rgba(188,92,83,.18), transparent 40%),
+    radial-gradient(ellipse at 54% 8%, rgba(255,235,213,.07), transparent 28%);
+}
+#projects-section .linefield-dark::before {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(166,211,190,.16), transparent 35%),
+    radial-gradient(ellipse at 80% 76%, rgba(245,218,191,.10), transparent 40%),
+    radial-gradient(ellipse at 54% 5%, rgba(255,255,255,.075), transparent 30%);
+}
+#demos-section .linefield-dark .linefield-glow-one { background: #d9a18d; }
+#projects-section .linefield-dark .linefield-glow-one { background: #a6d3be; }
