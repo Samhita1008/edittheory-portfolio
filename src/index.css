@@ -910,3 +910,20 @@ html, body, .et-page { background: #F5DABF !important; color: #6C151E !important
 .et-page > nav > div > a:first-child,
 .et-page > nav > div > div { background: rgba(245,218,191,.78) !important; border: 1px solid rgba(108,21,30,.12); }
 .et-page > nav a.bg-\\[\\#F5DABF\\] { background: #6C151E !important; color: #F5DABF !important; }
+
+
+/* Finish the light-surface typography pass, while preserving dark card contrast. */
+.about-intro, .service-band, .et-page > footer { color: #6C151E !important; }
+.about-intro [class*="text-[#F5DABF]"],
+.service-band [class*="text-[#F5DABF]"],
+.et-page > footer [class*="text-[#F5DABF]"] { color: #6C151E !important; }
+#build-section [class*="bg-[#0F3D3A]"] [class*="text-[#F5DABF]"],
+#build-section [class*="bg-[#6C151E]"] [class*="text-[#F5DABF]"],
+#demos-section [class*="bg-[#0F3D3A]"] [class*="text-[#F5DABF]"],
+#demos-section [class*="bg-[#6C151E]"] [class*="text-[#F5DABF]"],
+#projects-section [class*="bg-[#0F3D3A]"] [class*="text-[#F5DABF]"],
+#projects-section [class*="bg-[#6C151E]"] [class*="text-[#F5DABF]"],
+#faq-section [class*="bg-[#0F3D3A]"] [class*="text-[#F5DABF]"],
+#faq-section [class*="bg-[#6C151E]"] [class*="text-[#F5DABF]"],
+#contact-section [class*="bg-[#0F3D3A]"] [class*="text-[#F5DABF]"],
+#contact-section [class*="bg-[#6C151E]"] [class*="text-[#F5DABF]"] { color: #F5DABF !important; }
