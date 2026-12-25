@@ -1370,3 +1370,95 @@ html, body, #root, .et-page {
     animation: none !important;
   }
 }
+
+
+/* Requested typography and floating workflow-notes card refinements. */
+.nav-brand,
+.nav-links {
+  background: rgba(255,250,243,.72) !important;
+  border: 1px solid rgba(108,21,30,.13) !important;
+  box-shadow: 0 8px 28px -22px rgba(108,21,30,.28);
+  backdrop-filter: blur(12px);
+}
+.et-page > nav,
+.et-page > nav a,
+.et-page > nav button,
+.et-page > nav span {
+  color: #6C151E !important;
+}
+.et-page > nav .nav-cta {
+  background: rgba(108,21,30,.08) !important;
+  border: 1px solid rgba(108,21,30,.35) !important;
+  color: #6C151E !important;
+}
+.et-page > nav .nav-cta:hover {
+  background: rgba(108,21,30,.15) !important;
+}
+.about-intro,
+.about-intro h2,
+.about-intro p,
+.about-intro figcaption,
+.about-intro .about-heading-accent,
+.about-intro .about-copy > p,
+.about-intro .about-copy > div,
+.about-intro .about-copy > div span {
+  color: #6C151E !important;
+}
+.about-intro .about-copy > p:first-child span,
+.about-intro .about-copy > div span {
+  border-color: rgba(108,21,30,.28) !important;
+  background-color: rgba(108,21,30,.035);
+}
+.about-intro .about-copy > p:first-child span:first-child {
+  background: #6C151E !important;
+}
+.about-intro .about-portrait > div {
+  border-color: rgba(108,21,30,.28) !important;
+}
+.workflow-notes-card {
+  position: relative;
+  background: rgba(255,255,255,.34) !important;
+  border-color: rgba(108,21,30,.18) !important;
+  color: #6C151E !important;
+  box-shadow: 0 22px 58px -34px rgba(108,21,30,.34), 0 8px 22px -18px rgba(108,21,30,.22) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
+  backdrop-filter: blur(14px) saturate(115%) !important;
+  animation: workflow-card-float 8s ease-in-out infinite;
+}
+.workflow-notes-card p,
+.workflow-notes-card h3,
+.workflow-notes-card svg {
+  color: #6C151E !important;
+}
+.workflow-notes-card .workflow-notes-link {
+  background: rgba(108,21,30,.07) !important;
+  border: 1px solid rgba(108,21,30,.34) !important;
+  color: #6C151E !important;
+}
+.workflow-notes-card .workflow-notes-link:hover {
+  background: rgba(108,21,30,.13) !important;
+}
+@keyframes workflow-card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.et-page > footer,
+.et-page > footer .giant-name,
+.et-page > footer .giant-name *,
+.et-page > footer .footer-meta,
+.et-page > footer .footer-meta a,
+.et-page > footer .footer-meta span,
+.et-page > footer a,
+.et-page > footer svg {
+  color: #6C151E !important;
+}
+.et-page > footer .giant-name {
+  text-shadow: 0 10px 34px rgba(108,21,30,.08);
+}
+.et-page > footer .footer-meta {
+  border-top: 1px solid rgba(108,21,30,.16);
+  padding-top: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-notes-card { animation: none !important; }
+}
