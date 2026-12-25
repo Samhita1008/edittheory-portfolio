@@ -71,10 +71,10 @@ function ScreenParallax() {
     const animate = () => {
       currentX += (targetX - currentX) * 0.075;
       currentY += (targetY - currentY) * 0.075;
-      page.style.setProperty('--pointer-shift-x', `${(currentX * -5).toFixed(2)}px`);
-      page.style.setProperty('--pointer-shift-y', `${(currentY * -4).toFixed(2)}px`);
-      page.style.setProperty('--atmosphere-shift-x', `${(currentX * 6.75).toFixed(2)}px`);
-      page.style.setProperty('--atmosphere-shift-y', `${(currentY * 5.4).toFixed(2)}px`);
+      page.style.setProperty('--pointer-shift-x', `${(currentX * -18).toFixed(2)}px`);
+      page.style.setProperty('--pointer-shift-y', `${(currentY * -14).toFixed(2)}px`);
+      page.style.setProperty('--atmosphere-shift-x', `${(currentX * 24).toFixed(2)}px`);
+      page.style.setProperty('--atmosphere-shift-y', `${(currentY * 19).toFixed(2)}px`);
       frame = window.requestAnimationFrame(animate);
     };
 
