@@ -1235,3 +1235,36 @@ body,
     radial-gradient(ellipse at 48% 92%, rgba(108,21,30,.07), transparent 42%),
     #F5DABF !important;
 }
+
+
+/* Final page-canvas correction: all major page sections share the same cream surface. */
+html,
+body,
+#root,
+.et-page {
+  background: #F5DABF !important;
+  background-color: #F5DABF !important;
+}
+.et-page > section,
+.et-page > footer,
+#about-section,
+#about-section > section,
+#build-section,
+#demos-section,
+#projects-section,
+#pricing-section,
+#process-section,
+#faq-section,
+#contact-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.et-global-atmosphere {
+  background:
+    radial-gradient(ellipse at 14% 10%, rgba(255,255,255,.66), transparent 34%),
+    radial-gradient(ellipse at 84% 34%, rgba(15,61,58,.09), transparent 38%),
+    radial-gradient(ellipse at 48% 92%, rgba(108,21,30,.07), transparent 42%),
+    #F5DABF !important;
+}
