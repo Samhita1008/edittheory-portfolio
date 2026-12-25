@@ -1995,3 +1995,213 @@ html, body, body:has(.et-page) { background: var(--et-night) !important; color: 
   .ex-hero .hero-copy > *, .ex-hero .hero-heading, .ex-hero .hero-description,
   .ex-hero .hero-actions, .ex-hero .hero-workflow { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* EDIT THEORY — light blue clarity pass 04
+   One airy sky-blue canvas, deep ink typography, and crisp white-blue surfaces.
+   Contrast is intentional: no dark text on dark backgrounds and no pale text on pale backgrounds. */
+:root {
+  --et-sky: #EAF4FF;
+  --et-sky-mid: #DCEBFA;
+  --et-sky-deep: #C9DDF3;
+  --et-paper: #F8FBFF;
+  --et-ink: #142B49;
+  --et-ink-soft: #294663;
+  --et-muted-ink: #526B84;
+  --et-accent: #326BA8;
+  --et-accent-deep: #204F82;
+  --et-stroke: rgba(34, 78, 121, .16);
+}
+html, body, body:has(.et-page) {
+  background: var(--et-sky) !important;
+  color: var(--et-ink) !important;
+}
+.et-page {
+  background:
+    radial-gradient(ellipse at 78% 4%, rgba(255,255,255,.92), transparent 36%),
+    radial-gradient(ellipse at 8% 40%, rgba(180,211,244,.38), transparent 40%),
+    linear-gradient(180deg, #EFF7FF 0%, #E6F1FC 48%, #EDF6FF 100%) !important;
+  color: var(--et-ink) !important;
+}
+.et-global-atmosphere { opacity: .12 !important; mix-blend-mode: multiply !important; }
+.et-page > nav {
+  background: rgba(239,247,255,.88) !important;
+  border-bottom: 1px solid var(--et-stroke) !important;
+  backdrop-filter: blur(18px) !important;
+}
+.et-page > nav .nav-brand, .et-page > nav .nav-links {
+  background: rgba(250,253,255,.94) !important;
+  border: 1px solid var(--et-stroke) !important;
+  box-shadow: 0 10px 34px rgba(39,78,119,.08) !important;
+}
+.et-page > nav, .et-page > nav a, .et-page > nav button, .et-page > nav span {
+  color: var(--et-ink) !important;
+}
+.et-page > nav .nav-cta {
+  background: var(--et-ink) !important;
+  color: #FFFFFF !important;
+}
+.et-page > nav .nav-cta:hover { background: var(--et-accent) !important; }
+
+/* The whole page shares one pale-blue atmosphere; section boundaries stay subtle. */
+.ex-hero, .ex-about-intro, #build-section, #demos-section, #projects-section,
+#pricing-section, #process-section, #faq-section, #contact-section, .et-page > footer {
+  background-color: var(--et-sky) !important;
+  background-image:
+    radial-gradient(ellipse at 84% 14%, rgba(255,255,255,.78), transparent 38%),
+    radial-gradient(ellipse at 10% 84%, rgba(174,207,240,.25), transparent 42%),
+    linear-gradient(rgba(49,91,137,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(49,91,137,.035) 1px, transparent 1px) !important;
+  background-size: auto, auto, 58px 58px, 58px 58px !important;
+  color: var(--et-ink) !important;
+  border-color: var(--et-stroke) !important;
+}
+.ex-about-intro, #demos-section, #projects-section, #pricing-section,
+#process-section, #faq-section, #contact-section, #build-section {
+  background-color: var(--et-sky-mid) !important;
+}
+.ex-hero { background-color: var(--et-sky) !important; min-height: min(900px, 100svh) !important; }
+.ex-hero:before {
+  border: 1px solid rgba(50,107,168,.2) !important;
+  box-shadow: 0 0 0 4vw rgba(83,139,198,.035), 0 0 0 10vw rgba(83,139,198,.03) !important;
+}
+.ex-hero .ex-kicker, .ex-about-intro .ex-kicker,
+#build-section .ex-kicker, #demos-section .ex-kicker, #projects-section .ex-kicker,
+#pricing-section .ex-kicker, #process-section .ex-kicker, #faq-section .ex-kicker,
+#contact-section .ex-kicker {
+  color: var(--et-accent-deep) !important;
+}
+
+/* Hero and page typography: deep blue ink on light blue. */
+.et-page h1, .et-page h2, .et-page h3, .et-page h4,
+.et-page section h2, .et-page section h3,
+.ex-hero h1, .hero-intro .hero-heading, .ex-hero .hero-heading {
+  color: var(--et-ink) !important;
+  -webkit-text-fill-color: var(--et-ink) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+.ex-hero h1, .hero-intro .hero-heading, .ex-hero .hero-heading {
+  font-size: clamp(58px, 8.2vw, 116px) !important;
+  line-height: .96 !important;
+  letter-spacing: -.065em !important;
+}
+.ex-hero h1 em, .hero-intro .hero-heading em {
+  color: var(--et-accent) !important;
+  -webkit-text-fill-color: var(--et-accent) !important;
+}
+.et-page section p, .et-page section li, .et-page section label,
+.ex-hero-desc, .hero-intro .hero-description, .ex-hero p:not(.ex-kicker),
+.ex-about-inner > p:not(.ex-kicker), .ex-about-points span {
+  color: var(--et-ink-soft) !important;
+  -webkit-text-fill-color: var(--et-ink-soft) !important;
+  opacity: 1 !important;
+}
+.et-page section strong { color: var(--et-ink) !important; }
+.ex-hero-desc, .hero-intro .hero-description, .ex-hero p:not(.ex-kicker) {
+  font-size: clamp(17px, 1.35vw, 20px) !important;
+  line-height: 1.65 !important;
+  max-width: 540px;
+}
+.ex-hero-footnote, .ex-hero-index { color: var(--et-muted-ink) !important; border-color: var(--et-stroke) !important; }
+.ex-hero-footnote b { color: var(--et-accent) !important; }
+.ex-hero-links a:first-child {
+  background: var(--et-ink) !important; color: #FFFFFF !important;
+  border: 1px solid var(--et-ink) !important;
+}
+.ex-hero-links a:first-child:hover { background: var(--et-accent) !important; border-color: var(--et-accent) !important; }
+.ex-hero-links a:last-child {
+  color: var(--et-ink) !important; border: 1px solid rgba(20,43,73,.32) !important;
+}
+.ex-hero-links a:last-child:hover { border-color: var(--et-accent) !important; color: var(--et-accent) !important; }
+
+/* Workflow illustration becomes a white glass card with dark, legible copy. */
+.ex-journey-panel {
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(235,245,255,.98)) !important;
+  color: var(--et-ink) !important;
+  border: 1px solid rgba(48,100,153,.2) !important;
+  box-shadow: 0 24px 70px rgba(42,82,124,.13), 0 0 44px rgba(106,157,207,.1) !important;
+  transform: none !important;
+}
+.ex-panel-top { color: var(--et-ink) !important; border-color: var(--et-stroke) !important; }
+.ex-panel-top i { background: var(--et-accent) !important; box-shadow: 0 0 0 4px rgba(50,107,168,.1) !important; }
+.ex-panel-title, .ex-stage small, .ex-steps button { color: var(--et-muted-ink) !important; }
+.ex-steps button.active { color: var(--et-ink) !important; }
+.ex-steps button.active span { background: var(--et-accent) !important; border-color: var(--et-accent) !important; color: #FFFFFF !important; }
+.ex-stage { background: #E3EFFB !important; border-left-color: var(--et-accent) !important; }
+.ex-stage-icon { background: var(--et-accent) !important; color: #FFFFFF !important; }
+.ex-stage h2, .ex-stage p, .ex-panel-bottom span { color: var(--et-ink) !important; }
+.ex-panel-bottom button { background: var(--et-ink) !important; color: #FFFFFF !important; }
+.ex-panel-disclaimer { color: var(--et-muted-ink) !important; }
+
+/* Cards, demos, pricing, process and FAQ use white/light-blue surfaces. */
+.ex-about-inner h2 { font-size: clamp(46px, 6.8vw, 92px) !important; line-height: .98 !important; letter-spacing: -.06em !important; }
+.ex-about-inner h2 em { color: var(--et-accent) !important; -webkit-text-fill-color: var(--et-accent) !important; text-decoration-color: rgba(50,107,168,.45) !important; }
+.ex-about-points svg { color: var(--et-accent) !important; }
+#build-section h2, #demos-section h2, #projects-section h2, #pricing-section h2,
+#process-section h2, #faq-section h2, #contact-section h2 { color: var(--et-ink) !important; -webkit-text-fill-color: var(--et-ink) !important; }
+#build-section .border-t-2 { border-color: rgba(50,107,168,.42) !important; }
+#build-section a, #pricing-section a {
+  background: var(--et-ink) !important; color: #FFFFFF !important;
+}
+#build-section a:hover, #pricing-section a:hover { background: var(--et-accent) !important; }
+#demos-section .showcase-hanger, #projects-section .showcase-hanger,
+#projects-section .workflow-notes-card, #projects-section > .relative > .workflow-notes-card,
+#pricing-section .pilot-summary-card, #process-section .process-step-card,
+#faq-section .faq-booking-cta {
+  background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(233,243,254,.96)) !important;
+  border: 1px solid var(--et-stroke) !important;
+  color: var(--et-ink) !important;
+  box-shadow: 0 16px 46px rgba(42,82,124,.09) !important;
+  backdrop-filter: blur(12px) !important;
+}
+#demos-section .showcase-hanger *, #projects-section .showcase-hanger *,
+#projects-section .workflow-notes-card *, #pricing-section .pilot-summary-card *,
+#process-section .process-step-card *, #faq-section .faq-booking-cta * {
+  color: var(--et-ink) !important;
+}
+#projects-section .workflow-notes-link, #faq-section .faq-booking-cta a {
+  background: var(--et-ink) !important; color: #FFFFFF !important; border: 0 !important;
+}
+#pricing-section .pilot-summary-card { border-left: 3px solid var(--et-accent) !important; }
+#pricing-section .pilot-summary-card .text-sm { color: var(--et-accent-deep) !important; }
+#faq-section .faq-booking-cta { background: linear-gradient(120deg, #F9FCFF, #E4F0FC) !important; }
+#faq-section .divide-y, #faq-section .border-y { border-color: var(--et-stroke) !important; }
+
+/* Contact form and footer keep the same bright palette and clear hierarchy. */
+#contact-section .et-contact-glass {
+  background: rgba(255,255,255,.78) !important;
+  border: 1px solid var(--et-stroke) !important;
+  box-shadow: 0 22px 60px rgba(42,82,124,.1) !important;
+  backdrop-filter: blur(16px) !important;
+}
+#contact-section input, #contact-section textarea {
+  background: #FFFFFF !important; color: var(--et-ink) !important;
+  border: 1px solid rgba(41,78,115,.25) !important;
+}
+#contact-section input::placeholder, #contact-section textarea::placeholder { color: #687F97 !important; }
+#contact-section button { background: var(--et-ink) !important; color: #FFFFFF !important; }
+#contact-section a {
+  background: rgba(255,255,255,.82) !important; color: var(--et-ink) !important;
+  border: 1px solid var(--et-stroke) !important;
+}
+#contact-section a svg { color: var(--et-accent) !important; }
+.et-page > footer {
+  border-top: 1px solid var(--et-stroke) !important;
+  background-color: #DCEBFA !important;
+}
+.et-page > footer *, .et-page > footer .giant-name { color: var(--et-ink) !important; }
+.et-page > footer .footer-meta { border-color: var(--et-stroke) !important; }
+.et-page > footer .giant-name { opacity: .92; }
+
+.et-hero a:focus-visible, .ex-hero a:focus-visible, .ex-hero button:focus-visible,
+.et-page a:focus-visible, .et-page button:focus-visible,
+.et-page input:focus-visible, .et-page textarea:focus-visible {
+  outline: 3px solid var(--et-accent) !important; outline-offset: 4px !important;
+}
+@media (max-width: 640px) {
+  .ex-hero h1, .hero-intro .hero-heading { font-size: clamp(50px, 13.4vw, 76px) !important; line-height: .98 !important; }
+  .ex-hero-desc, .hero-intro .hero-description { font-size: 17px !important; line-height: 1.6 !important; }
+  .ex-journey-panel { box-shadow: 0 16px 48px rgba(42,82,124,.12) !important; }
+}
