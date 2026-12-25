@@ -2205,3 +2205,31 @@ html, body, body:has(.et-page) {
   .ex-hero-desc, .hero-intro .hero-description { font-size: 17px !important; line-height: 1.6 !important; }
   .ex-journey-panel { box-shadow: 0 16px 48px rgba(42,82,124,.12) !important; }
 }
+
+
+/* HERO REFINEMENT — let the message own the opening screen. */
+.ex-hero-wrap {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: center !important;
+  max-width: 1280px !important;
+  gap: 0 !important;
+}
+.ex-hero-copy {
+  max-width: 1040px !important;
+  width: 100% !important;
+}
+.ex-hero h1 {
+  max-width: 1050px !important;
+}
+.ex-hero-desc {
+  max-width: 650px !important;
+}
+.ex-hero-footnote {
+  margin-top: 48px !important;
+}
+@media (max-width: 640px) {
+  .ex-hero-wrap { grid-template-columns: minmax(0, 1fr) !important; }
+  .ex-hero-copy { max-width: 100% !important; }
+  .ex-hero-footnote { margin-top: 34px !important; }
+}
