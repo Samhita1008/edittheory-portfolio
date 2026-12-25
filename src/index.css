@@ -2233,3 +2233,22 @@ html, body, body:has(.et-page) {
   .ex-hero-copy { max-width: 100% !important; }
   .ex-hero-footnote { margin-top: 34px !important; }
 }
+
+
+/* FINAL BACKGROUND CONSISTENCY — one uninterrupted canvas from hero through footer. */
+.et-page,
+.et-page > section,
+.et-page > footer,
+.et-page .ex-hero,
+.et-page .ex-about-intro,
+.et-page #build-section,
+.et-page #demos-section,
+.et-page #projects-section,
+.et-page #pricing-section,
+.et-page #process-section,
+.et-page #faq-section,
+.et-page #contact-section {
+  background: #EAF4FF !important;
+  background-color: #EAF4FF !important;
+  background-image: none !important;
+}
