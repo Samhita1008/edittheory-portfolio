@@ -1523,7 +1523,7 @@ html, body, #root, .et-page {
     will-change: translate;
   }
   .et-global-atmosphere {
-    translate: calc(var(--pointer-shift-x, 0px) * -1.35) calc(var(--pointer-shift-y, 0px) * -1.35);
+    translate: var(--atmosphere-shift-x, 0px) var(--atmosphere-shift-y, 0px);
     transition: translate 180ms ease-out;
     will-change: translate;
   }
