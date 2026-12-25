@@ -8,6 +8,7 @@ const STATUS_STYLE: Record<BuildStatus, string> = {
   completed: 'bg-[#0F3D3A] text-[#F5DABF] border border-[#0F3D3A]',
   'in-progress': 'bg-[#F5DABF] text-[#6C151E] border border-[#F5DABF]',
   concept: 'border border-dashed border-[#F5DABF]/70 text-[#F5DABF]',
+  'client-deployed': 'bg-[#F5DABF] text-[#0F3D3A] border border-[#F5DABF]',
 };
 
 export function StatusBadge({ status }: { status: BuildStatus }) {
@@ -19,7 +20,7 @@ export function StatusBadge({ status }: { status: BuildStatus }) {
 }
 
 function StatusTag({ status }: { status: BuildStatus }) {
-  const dot = status === 'completed' ? 'bg-[#F5DABF]' : status === 'in-progress' ? 'border border-[#F5DABF] bg-[#F5DABF]/40' : 'border border-dashed border-[#F5DABF]/70';
+  const dot = status === 'completed' || status === 'client-deployed' ? 'bg-[#F5DABF]' : status === 'in-progress' ? 'border border-[#F5DABF] bg-[#F5DABF]/40' : 'border border-dashed border-[#F5DABF]/70';
   return (
     <span className="inline-flex items-center gap-2 text-sm text-[#6C151E]">
       <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
@@ -31,9 +32,10 @@ function StatusTag({ status }: { status: BuildStatus }) {
 interface CardProps {
   entry: ShowcaseEntry;
   onWatch: (e: ShowcaseEntry) => void;
+  onOpen: (e: ShowcaseEntry) => void;
 }
 
-function Tile({ entry, onWatch }: CardProps) {
+function Tile({ entry, onWatch, onOpen }: CardProps) {
   const url = getVideoUrl(entry.id);
   return (
     <article id={entry.id} className="showcase-hanger min-w-0">
@@ -58,7 +60,7 @@ function Tile({ entry, onWatch }: CardProps) {
       )}
       <div className="mt-3 flex items-baseline gap-3">
         <span className="font-anton text-lg leading-none text-[#6C151E]/70">{String(entry.number).padStart(2, '0')}</span>
-        <h3 className="font-display text-lg font-bold leading-tight tracking-tight">{entry.title}</h3>
+        <button type="button" onClick={() => onOpen(entry)} className="text-left font-display text-lg font-bold leading-tight tracking-tight underline-offset-4 hover:underline">{entry.title}</button>
       </div>
       <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 pl-8 text-xs text-[#6C151E]/60">
         <span>{entry.category}</span>
@@ -79,17 +81,17 @@ interface SectionProps {
   children?: React.ReactNode;
 }
 
-export function ShowcaseSection({ id, eyebrow, heading, intro, entries, onWatch, children }: SectionProps) {
+export function ShowcaseSection({ id, eyebrow, heading, intro, entries, onOpen, onWatch, children }: SectionProps) {
   return (
     <section id={id} className="relative overflow-hidden bg-transparent px-4 py-16 text-[#6C151E] sm:px-8">
       <LineField tone="light" />
       <div className="relative mx-auto max-w-6xl">
         <p className="text-sm text-[#6C151E]/70">{eyebrow}</p>
         <h2 className="mt-1 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-tight tracking-tight">{heading}</h2>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F5DABF]/70">{intro}</p>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#6C151E]/70">{intro}</p>
         <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {entries.map((e) => (
-            <Tile key={e.id} entry={e} onWatch={onWatch} />
+            <Tile key={e.id} entry={e} onWatch={onWatch} onOpen={onOpen} />
           ))}
         </div>
         {children}

@@ -2,16 +2,20 @@ import { BuildStatus, ShowcaseEntry } from './types';
 
 export const STATUS_META: Record<BuildStatus, { label: string; meaning: string }> = {
   completed: {
-    label: 'Completed',
-    meaning: 'Built and tested end to end on sample data. Not a client deployment unless stated.',
+    label: 'Independent build',
+    meaning: 'Built independently and tested on sample data. Not a client deployment.',
   },
   'in-progress': {
-    label: 'In progress',
-    meaning: 'Partly built. The card lists which workflows exist and which are still planned.',
+    label: 'Working demo',
+    meaning: 'A working demonstration with clearly marked unfinished parts.',
   },
   concept: {
-    label: 'Concept',
-    meaning: 'A designed blueprint. Nothing is built or deployed yet.',
+    label: 'Prototype',
+    meaning: 'A prototype or blueprint; check the case study for what is actually built.',
+  },
+  'client-deployed': {
+    label: 'Client deployment',
+    meaning: 'Implemented for a client and deployed in their environment.',
   },
 };
 

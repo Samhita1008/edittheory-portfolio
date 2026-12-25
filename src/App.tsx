@@ -182,11 +182,23 @@ const FAQS = [
   },
   {
     question: 'Does it work with WhatsApp?',
-    answer: 'Yes. The assistant can handle customer conversations on WhatsApp and can be configured around your business account and enquiry flow.',
+    answer: 'WhatsApp is possible through an approved WhatsApp Business Platform provider. Account eligibility, number setup, templates and provider costs must be checked before the scope is confirmed.',
   },
   {
     question: 'How does a pilot work?',
-    answer: 'We map your enquiry flow, agree on the information the assistant can use, connect the required tools and test the replies, follow-ups and booking handover before launch. Your team stays in control of exceptions and sensitive replies.',
+    answer: 'We map one enquiry flow, agree on the approved information and handover rules, then build and test it with sample data before launch. The first step is a short discussion of your current process; after that I share the scope, dependencies, timeline and cost for approval.',
+  },
+  {
+    question: 'Who owns the system and platform accounts?',
+    answer: 'The preferred setup is to use accounts owned by your business. Any third-party subscriptions, API usage or messaging-provider charges are separate operating costs and are agreed before work begins.',
+  },
+  {
+    question: 'What happens when the automation is unsure or something fails?',
+    answer: 'Uncertain or out-of-scope requests should be handed to your team rather than guessed. Before launch, we test the agreed failure and handover paths. Monitoring, incident response and ongoing changes are scoped separately.',
+  },
+  {
+    question: 'Where is enquiry data stored?',
+    answer: 'The storage location and fields are agreed before the build. The system should collect only the information needed for the workflow, use business-controlled accounts where possible and define who can access the records.',
   },
 ];
 
