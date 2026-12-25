@@ -150,8 +150,7 @@ function Pipeline({ progress }: { progress: MotionValue<number> }) {
   const drawn = useTransform(progress, (v) => clampUnit(v));
   return (
     <svg viewBox="0 0 120 420" className="h-[66vh] w-auto" role="img" aria-label="Pipeline with four stages, filling in as you scroll">
-      <line x1="60" y1="30" x2="60" y2="390" stroke="#6C151E" strokeOpacity="0.2" strokeWidth="2" />
-      <motion.line x1="60" y1="30" x2="60" y2="390" stroke="#6C151E" strokeWidth="2" style={{ pathLength: drawn }} />
+      <line x1="60" y1="30" x2="60" y2="390" stroke="#0F3D3A" strokeOpacity="0.28" strokeWidth="2" />
       {PROCESS_STEPS.map((s, i) => (
         <PipeStop key={s.stepNumber} y={30 + (360 / (n - 1)) * i} i={i} n={n} progress={progress} label={String(s.stepNumber)} />
       ))}
@@ -162,12 +161,8 @@ function PipeStop({ y, i, n, progress, label }: { y: number; i: number; n: numbe
   const on = useTransform(progress, (v) => (v >= i / n - 0.001 ? 1 : 0));
   return (
     <g>
-      <circle cx="60" cy={y} r="17" fill="#F5DABF" stroke="#6C151E" strokeWidth="2" />
-      <motion.circle cx="60" cy={y} r="17" fill="#6C151E" style={{ opacity: on }} />
-      <motion.text x="60" y={y + 5} textAnchor="middle" fontFamily="Archivo" fontWeight="700" fontSize="15" fill="#F5DABF" style={{ opacity: on }}>
-        {label}
-      </motion.text>
-      <text x="60" y={y + 5} textAnchor="middle" fontFamily="Archivo" fontWeight="700" fontSize="15" fill="#6C151E" opacity="0.5">
+      <circle cx="60" cy={y} r="17" fill="#F5DABF" stroke="#0F3D3A" strokeWidth="2" />
+      <text x="60" y={y + 5} textAnchor="middle" fontFamily="Archivo" fontWeight="700" fontSize="15" fill="#0F3D3A">
         {label}
       </text>
     </g>
