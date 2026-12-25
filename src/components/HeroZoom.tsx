@@ -24,18 +24,19 @@ export default function HeroZoom() {
     <section className="about-intro ex-about-intro" aria-labelledby="about-founder-heading">
       <div className="ex-about-founder">
         <div className="about-copy ex-founder-copy">
-          <p className="ex-kicker">A LITTLE ABOUT ME</p>
-          <h2 id="about-founder-heading" className="ex-founder-heading">Hi, I'm Samhita.</h2>
-          <p className="ex-founder-lead">I started Edit Theory as a space to build practical digital tools and automation systems.</p>
-          <p className="ex-founder-body">I'm currently developing my skills and working on projects around n8n, AI workflows and web development. I'm at the beginning of this journey, building, testing and improving my work as I go.</p>
-          <p className="ex-founder-body">Edit Theory is something I'm building independently. If you're curious about working together, you can get in touch and tell me what you're trying to solve.</p>
+          <p className="ex-kicker">THE FOUNDER</p>
+          <h2 id="about-founder-heading" className="ex-founder-heading">I’m Samhita.<br/><em>I build Edit Theory.</em></h2>
+          <p className="ex-founder-lead">Founder of Edit Theory, an independent practice focused on thoughtful automation, AI-powered workflows and purposeful web experiences.</p>
+          <p className="ex-founder-body">My work brings together technology and the way people actually get things done. I’m particularly interested in the moments where a good system makes a real difference: an enquiry that gets a timely response, a follow-up that doesn’t get lost, or a process that feels simpler for everyone involved.</p>
+          <p className="ex-founder-body">I take each build from the idea and workflow through to the tools, logic and experience behind it. My current focus is on n8n, applied AI and web development, with an emphasis on making every part useful, considered and easy to work with.</p>
+          <p className="ex-founder-body">Edit Theory is being built independently, with a clear point of view: technology should make the work better, not make it more complicated.</p>
         </div>
         <figure className="about-portrait ex-founder-portrait">
           <div className="ex-founder-photo-frame">
             <img src="/images/sam.jpeg" alt="Samhita" />
           </div>
           <figcaption>
-            <strong>Samhita</strong>
+            <strong>Samhita Tavutu</strong>
             <span>Founder, Edit Theory</span>
           </figcaption>
         </figure>
