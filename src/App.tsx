@@ -55,7 +55,7 @@ function GiantName() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const x = useTransform(scrollYProgress, [0, 1], ['12%', '-18%']);
   return (
-    <div ref={ref} className="overflow-hidden pb-4">
+    <div ref={ref} className="giant-name overflow-hidden pb-4">
       <motion.div style={{ x }} className="whitespace-nowrap font-anton text-[clamp(80px,24vw,360px)] uppercase leading-[0.9] text-[#F5DABF]" aria-label="Edit Theory">
         Edit Theory
       </motion.div>
@@ -261,18 +261,18 @@ export default function App() {
       {/* NAV */}
       <nav className="fixed inset-x-0 top-0 z-50 mix-blend-normal">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
-          <a href="#" className="flex items-center gap-2.5 rounded-sm bg-[#6C151E]/70 py-1 pl-1 pr-4 backdrop-blur" aria-label="Edit Theory, home">
+          <a href="#" className="nav-brand flex items-center gap-2.5 rounded-sm py-1 pl-1 pr-4" aria-label="Edit Theory, home">
             <img src={LOGO} alt="" className="h-8 w-8 rounded-sm object-cover" />
             <span className="whitespace-nowrap font-display text-sm font-bold leading-none">Edit Theory</span>
             <span className="hidden text-xs text-[#F5DABF]/60 sm:inline">AI Automation Systems</span>
           </a>
-          <div className="flex items-center gap-1 rounded-sm bg-[#6C151E]/70 px-2 py-1 backdrop-blur">
+          <div className="nav-links flex items-center gap-1 rounded-sm px-2 py-1">
             <button type="button" className={`${navLink} hidden sm:block`} onClick={() => scrollToStage(stageRef, STAGE_STOPS.about)}>
               About
             </button>
             <a href="#demos-section" className={navLink}>Demos</a>
             <a href="#projects-section" className={navLink}>Projects</a>
-            <a href="#contact-section" className="whitespace-nowrap rounded-sm bg-[#F5DABF] px-4 py-1.5 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
+            <a href="#contact-section" className="nav-cta whitespace-nowrap rounded-sm px-4 py-1.5 text-sm font-bold transition">
               Get In Touch
             </a>
           </div>
@@ -307,14 +307,14 @@ export default function App() {
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
       >
-          <div className="mt-12 rounded-2xl border border-white/25 bg-white/[0.12] p-7 text-[#F5DABF] shadow-[0_24px_70px_-35px_rgba(0,0,0,.45)] backdrop-blur-2xl sm:p-10">
+          <div className="workflow-notes-card mt-12 rounded-2xl border p-7 sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl space-y-3">
-                <p className="flex flex-wrap items-center gap-2 text-sm text-[#F5DABF]/80">
+                <p className="flex flex-wrap items-center gap-2 text-sm">
                   <Github className="h-4 w-4" aria-hidden="true" /> Repository: Samhita1008 / edit-theory-agents. 9 Systems &amp; Post-Mortems
                 </p>
                 <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Workflow Architecture &amp; Build Notes</h3>
-                <p className="text-sm leading-relaxed text-[#F5DABF]/85 sm:text-base">
+                <p className="text-sm leading-relaxed sm:text-base">
                   Explore the workflow structures, architecture decisions and practical build notes behind the automation systems. Each breakdown shows how the pieces connect and where human review belongs.
                 </p>
               </div>
@@ -322,7 +322,7 @@ export default function App() {
                 href="https://github.com/Samhita1008/edit-theory-agents"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-[#F5DABF] px-6 py-3 text-sm font-bold text-[#6C151E] transition hover:bg-white"
+                className="workflow-notes-link inline-flex shrink-0 items-center gap-2 rounded-sm px-6 py-3 text-sm font-bold transition"
               >
                 <Github className="h-4 w-4" aria-hidden="true" /> View on GitHub <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
@@ -502,10 +502,10 @@ export default function App() {
       </section>
 
       {/* FOOTER */}
-      <footer className="overflow-hidden bg-[#6C151E] px-4 pb-8 pt-20 sm:px-8 backdrop-blur-md">
+      <footer className="overflow-hidden px-4 pb-8 pt-20 sm:px-8">
         <GiantName />
         <div className="mt-6" />
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-[#F5DABF]/65 md:flex-row">
+        <div className="footer-meta mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm md:flex-row">
           <span>© 2025 - 2026. Enquiry, Follow-up &amp; Booking Systems for Local Businesses.</span>
           <div className="flex items-center gap-5">
             <a href="#about-section" className="hover:text-[#F5DABF]">About</a>
