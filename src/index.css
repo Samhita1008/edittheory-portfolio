@@ -2252,3 +2252,125 @@ html, body, body:has(.et-page) {
   background-color: #EAF4FF !important;
   background-image: none !important;
 }
+
+
+/* FOUNDER INTRODUCTION — put the real person and authorship back into the story. */
+.et-page .ex-about-intro {
+  display: block !important;
+  min-height: 0 !important;
+  padding: clamp(76px, 10vw, 132px) clamp(22px, 7vw, 112px) !important;
+  background: #EAF4FF !important;
+  background-color: #EAF4FF !important;
+  background-image: none !important;
+  color: #142B49 !important;
+}
+.ex-about-founder {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 310px);
+  align-items: center;
+  gap: clamp(42px, 8vw, 112px);
+}
+.ex-founder-copy { max-width: 760px; }
+.ex-founder-copy .ex-kicker {
+  margin: 0 0 26px;
+  color: #326BA8 !important;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.ex-founder-heading {
+  margin: 0 0 28px;
+  color: #142B49 !important;
+  -webkit-text-fill-color: #142B49 !important;
+  font: 560 clamp(46px, 6.5vw, 82px)/.99 "Newsreader Variable", Georgia, serif !important;
+  letter-spacing: -.055em !important;
+}
+.ex-founder-heading em {
+  color: #326BA8 !important;
+  -webkit-text-fill-color: #326BA8 !important;
+  font-weight: 480;
+}
+.ex-founder-lead {
+  max-width: 660px;
+  margin: 0 0 14px;
+  color: #142B49 !important;
+  -webkit-text-fill-color: #142B49 !important;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 650;
+  line-height: 1.45;
+}
+.ex-founder-body {
+  max-width: 670px;
+  margin: 0 0 13px;
+  color: #294663 !important;
+  -webkit-text-fill-color: #294663 !important;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.ex-founder-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 28px;
+}
+.ex-founder-tags span {
+  padding: 9px 12px;
+  border: 1px solid rgba(34,78,121,.2);
+  color: #294663 !important;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .015em;
+}
+.ex-founder-portrait {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  text-align: left;
+}
+.ex-founder-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 9px;
+  border: 1px solid rgba(34,78,121,.2);
+  background: rgba(255,255,255,.48);
+  box-shadow: 18px 22px 54px rgba(44,83,124,.13);
+}
+.ex-founder-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  filter: saturate(.94);
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+}
+.ex-founder-portrait:hover .ex-founder-photo-frame img { transform: scale(1.025); }
+.ex-founder-portrait figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 17px 2px 0;
+}
+.ex-founder-portrait figcaption strong {
+  color: #142B49 !important;
+  font: 650 21px/1.2 "Archivo Variable", sans-serif;
+}
+.ex-founder-portrait figcaption span {
+  color: #526B84 !important;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .ex-about-founder { grid-template-columns: 1fr; gap: 38px; }
+  .ex-founder-copy { order: 1; }
+  .ex-founder-portrait { order: 2; max-width: 260px; margin: 0; }
+  .ex-founder-heading { font-size: clamp(43px, 12vw, 66px) !important; }
+  .ex-founder-body { font-size: 15px; }
+}
