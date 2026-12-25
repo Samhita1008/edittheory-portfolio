@@ -1582,3 +1582,12 @@ html, body, #root, .et-page {
 /* Hero headline uses the portfolio's existing burgundy and deep-green palette. */
 .ex-hero h1 { color: #6C151E !important; }
 .ex-hero h1 em { color: #0F3D3A !important; }
+
+/* Hero primary action: use the site's burgundy and cream palette. */
+.ex-hero-links a:first-child {
+  background: #6C151E !important;
+  color: #F5DABF !important;
+  border: 1px solid #6C151E !important;
+  padding: 16px 22px !important;
+}
+.ex-hero-links a:first-child svg { color: #F5DABF !important; }
