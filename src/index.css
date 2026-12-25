@@ -1462,3 +1462,19 @@ html, body, #root, .et-page {
 @media (prefers-reduced-motion: reduce) {
   .workflow-notes-card { animation: none !important; }
 }
+
+
+/* Keep the workflow-notes card light despite the legacy showcase override. */
+#projects-section > .relative > .workflow-notes-card {
+  background: rgba(255,255,255,.34) !important;
+  color: #6C151E !important;
+}
+#projects-section > .relative > .workflow-notes-card h3,
+#projects-section > .relative > .workflow-notes-card p,
+#projects-section > .relative > .workflow-notes-card svg {
+  color: #6C151E !important;
+}
+#projects-section > .relative > .workflow-notes-card .workflow-notes-link {
+  background: rgba(108,21,30,.07) !important;
+  color: #6C151E !important;
+}
