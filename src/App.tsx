@@ -125,14 +125,14 @@ function BuildSection() {
   return (
     <section id="build-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
       <div className="relative mx-auto max-w-6xl">
-        <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>Focused on real client conversions.</RevealLine></h2>
+        <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>Turn enquiries into appointments.</RevealLine></h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F5DABF]/80">
-          I build one focused system: it responds to enquiries, follows up and helps customers book, while your team stays in control.
+          One connected system for replies, follow-ups and bookings. Your team stays in control.
         </p>
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {[
-            { h: 'What I Build', p: 'One connected system that takes an enquiry from first reply to follow-up and booking.', items: BUILD_ITEMS },
-            { h: 'Who I Help', p: 'For service businesses that rely on enquiries becoming appointments.', items: HELP_ITEMS },
+            { h: 'What I Build', p: 'From first reply to follow-up and booking.', items: BUILD_ITEMS },
+            { h: 'Who I Help', p: 'For businesses built on appointments.', items: HELP_ITEMS },
           ].map((col, ci) => (
             <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
             <div>
@@ -151,7 +151,7 @@ function BuildSection() {
           <Rise i={2} className="border-t-2 border-[#F5DABF] pt-5">
           <div>
             <h3 className="font-display text-2xl font-bold">Other Work</h3>
-            <p className="mt-2 text-sm font-medium leading-relaxed">A few additional automation services, kept separate from the main offer.</p>
+            <p className="mt-2 text-sm font-medium leading-relaxed">Other ways I can help.</p>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#F5DABF]/85">
               <li><strong className="font-semibold">Lead research &amp; scraping:</strong> structured prospect discovery and qualification.</li>
               <li><strong className="font-semibold">Content repurposing:</strong> turning long-form video or podcasts into channel-ready assets.</li>
@@ -380,14 +380,14 @@ export default function App() {
       {/* PRICING */}
       <section id="pricing-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
-          <p className="text-base text-[#8c2a35]">Start with a focused pilot</p>
-          <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>One system. One clear outcome.</RevealLine></h2>
+          <p className="text-base text-[#8c2a35]">START SMALL. BUILD RIGHT.</p>
+          <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>One workflow. A clear result.</RevealLine></h2>
           <p className="mt-4 max-w-2xl text-base text-[#6C151E]/75">
-            We start with your enquiry flow, then configure and test the replies, follow-ups and booking handover around your business. Pilot scope and pricing are confirmed before work begins.
+            We map one enquiry flow, build it around your rules and test it before launch. Scope and pricing are agreed upfront.
           </p>
           <div className="pilot-summary-card mt-10 max-w-xl rounded-sm border border-[#6C151E]/20 p-7">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#8c2a35]">Enquiry-to-booking pilot</p>
-            <h3 className="mt-2 font-display text-2xl font-bold">A working first version for your business</h3>
+            <h3 className="mt-2 font-display text-2xl font-bold">Built around your business.</h3>
             <ul className="mt-5 space-y-3 border-t border-[#6C151E]/15 pt-5 text-sm leading-relaxed">
               <li>✓ Enquiry capture and instant first replies</li>
               <li>✓ Follow-up sequence for unanswered enquiries</li>
@@ -402,10 +402,10 @@ export default function App() {
       {/* FAQ */}
       <section id="faq-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-3xl">
-          <p className="text-base text-[#F5DABF]">Frequently Asked Questions</p>
-          <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Clear Answers on Automation.</RevealLine></h2>
+          <p className="text-base text-[#F5DABF]">THE DETAILS</p>
+          <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Straight answers.</RevealLine></h2>
           <p className="mt-4 text-base text-[#F5DABF]/75">
-            How the enquiry, follow-up and booking system works for local service businesses.
+            What to know before we build.
           </p>
 
           <div className="mt-10 divide-y divide-[#F5DABF]/20 border-y border-[#F5DABF]/20">
@@ -446,9 +446,9 @@ export default function App() {
 
           <div className="faq-booking-cta mt-10 flex flex-col items-start justify-between gap-4 rounded-sm bg-[#8c2a35] p-6 sm:flex-row sm:items-center">
             <div>
-              <h3 className="font-display text-lg font-bold">Want to improve how enquiries become bookings?</h3>
+              <h3 className="font-display text-lg font-bold">Ready to fix the follow-through?</h3>
               <p className="mt-1 text-sm text-[#F5DABF]/80">
-                Let's map your current enquiry and booking process.
+                Let's look at your current process.
               </p>
             </div>
             <a href="#contact-section" className="shrink-0 rounded-sm bg-[#F5DABF] px-6 py-3 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
@@ -461,10 +461,10 @@ export default function App() {
       {/* CONTACT */}
       <section id="contact-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
-          <p className="text-base">Connect Today</p>
-          <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>Let's Build Something.</RevealLine></h2>
+          <p className="text-base">GET IN TOUCH</p>
+          <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>What gets stuck?</RevealLine></h2>
           <p className="mt-5 max-w-xl text-lg">
-            Tell me where enquiries or follow-ups get stuck. I’ll review the process and we can see whether a focused automation makes sense.
+            Tell me where enquiries slow down. We can see whether automation is the right fix.
           </p>
 
           <div className="mt-12 grid gap-8 md:grid-cols-12">
