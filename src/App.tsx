@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig, MotionValue, motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, ChevronDown, ExternalLink, FileText, Github, Instagram, Linkedin, Lock, Mail, Send } from 'lucide-react';
-import { CLIENT_TIERS, PROCESS_STEPS, PROJECTS } from './data';
+import { CLIENT_TIERS, PROJECTS } from './data';
 import { BUILDS, DEMOS, getVideoUrl } from './showcase';
 import { Project, ShowcaseEntry } from './types';
 import { ShowcaseDetail, ShowcaseSection } from './components/Showcase';
@@ -144,29 +144,6 @@ const FAQS = [
   },
 ];
 
-
-function Pipeline() {
-  const n = PROCESS_STEPS.length;
-  return (
-    <svg viewBox="0 0 120 420" className="h-[66vh] w-auto" role="img" aria-label="Pipeline with four stages, filling in as you scroll">
-      <line x1="60" y1="30" x2="60" y2="390" stroke="#0F3D3A" strokeOpacity="0.28" strokeWidth="2" />
-      {PROCESS_STEPS.map((s, i) => (
-        <PipeStop key={s.stepNumber} y={30 + (360 / (n - 1)) * i} label={String(s.stepNumber)} />
-      ))}
-    </svg>
-  );
-}
-function PipeStop({ y, label }: { y: number; label: string }) {
-  return (
-    <g>
-      <circle cx="60" cy={y} r="17" fill="#F5DABF" stroke="#0F3D3A" strokeWidth="2" />
-      <text x="60" y={y + 5} textAnchor="middle" fontFamily="Archivo" fontWeight="700" fontSize="15" fill="#0F3D3A">
-        {label}
-      </text>
-    </g>
-  );
-}
-const clampUnit = (n: number) => Math.min(1, Math.max(0, n));
 
 export default function App() {
   const stageRef = useRef<HTMLDivElement>(null);
