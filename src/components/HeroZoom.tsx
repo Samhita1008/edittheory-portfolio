@@ -24,24 +24,19 @@ export default function HeroZoom() {
     <section className="about-intro ex-about-intro" aria-labelledby="about-founder-heading">
       <div className="ex-about-founder">
         <div className="about-copy ex-founder-copy">
-          <p className="ex-kicker">THE PERSON BEHIND EDIT THEORY</p>
-          <h2 id="about-founder-heading" className="ex-founder-heading">Built by me.<br/><em>Made for real teams.</em></h2>
-          <p className="ex-founder-lead">I'm Samhita, the founder and builder behind Edit Theory.</p>
-          <p className="ex-founder-body">I design and build AI-powered enquiry and booking systems, automations and digital experiences for businesses. From mapping the workflow to connecting the tools and shaping the website, I do the work myself.</p>
-          <p className="ex-founder-body">My approach is practical: fast, useful responses; clear follow-through; and human control wherever a decision needs judgement. Edit Theory is an independent studio, built by one person with care for how the details work.</p>
-          <div className="ex-founder-tags">
-            <span>Founder &amp; independent builder</span>
-            <span>n8n + AI workflows</span>
-            <span>Web development</span>
-          </div>
+          <p className="ex-kicker">A LITTLE ABOUT ME</p>
+          <h2 id="about-founder-heading" className="ex-founder-heading">Hi, I'm Samhita.</h2>
+          <p className="ex-founder-lead">I started Edit Theory as a space to build practical digital tools and automation systems.</p>
+          <p className="ex-founder-body">I'm currently developing my skills and working on projects around n8n, AI workflows and web development. I'm at the beginning of this journey, building, testing and improving my work as I go.</p>
+          <p className="ex-founder-body">Edit Theory is something I'm building independently. If you're curious about working together, you can get in touch and tell me what you're trying to solve.</p>
         </div>
         <figure className="about-portrait ex-founder-portrait">
           <div className="ex-founder-photo-frame">
-            <img src="/images/sam.jpeg" alt="Samhita Tavutu, founder of Edit Theory" />
+            <img src="/images/sam.jpeg" alt="Samhita" />
           </div>
           <figcaption>
-            <strong>Samhita Tavutu</strong>
-            <span>Founder · Edit Theory</span>
+            <strong>Samhita</strong>
+            <span>Founder, Edit Theory</span>
           </figcaption>
         </figure>
       </div>
