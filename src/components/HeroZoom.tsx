@@ -15,6 +15,7 @@ const JOURNEY = [
 
 export default function HeroZoom() {
   return (
+    <>
       <section className="hero-intro relative flex min-h-[min(900px,100svh)] items-center overflow-hidden bg-[#F5DABF] px-5 pb-16 pt-28 sm:px-10 lg:px-14">
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,.98fr)] lg:gap-10 xl:gap-16">
           <div className="hero-copy relative z-10 max-w-2xl">
@@ -89,5 +90,6 @@ export default function HeroZoom() {
           </figure>
         </div>
       </section>
+    </>
   );
 }
