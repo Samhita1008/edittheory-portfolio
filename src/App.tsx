@@ -73,6 +73,8 @@ function ScreenParallax() {
       currentY += (targetY - currentY) * 0.075;
       page.style.setProperty('--pointer-shift-x', `${(currentX * -5).toFixed(2)}px`);
       page.style.setProperty('--pointer-shift-y', `${(currentY * -4).toFixed(2)}px`);
+      page.style.setProperty('--atmosphere-shift-x', `${(currentX * 6.75).toFixed(2)}px`);
+      page.style.setProperty('--atmosphere-shift-y', `${(currentY * 5.4).toFixed(2)}px`);
       frame = window.requestAnimationFrame(animate);
     };
 
@@ -85,6 +87,8 @@ function ScreenParallax() {
       window.cancelAnimationFrame(frame);
       page.style.removeProperty('--pointer-shift-x');
       page.style.removeProperty('--pointer-shift-y');
+      page.style.removeProperty('--atmosphere-shift-x');
+      page.style.removeProperty('--atmosphere-shift-y');
     };
   }, []);
 
