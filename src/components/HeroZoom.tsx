@@ -65,16 +65,16 @@ export default function HeroZoom() {
           <div className="about-copy max-w-3xl">
             <p className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]/60"><span className="h-px w-8 bg-[#F5DABF]/60" /> The person behind the systems</p>
             <h2 className="about-heading font-newsreader text-[clamp(3rem,6.2vw,6rem)] font-medium leading-[.94] tracking-[-.04em] text-[#6C151E]">
-              Systems that move work forward. <span className="about-heading-accent italic text-[#0F3D3A]">People stay in charge.</span>
+              I’m Samhita. <span className="about-heading-accent italic text-[#0F3D3A]">I build Edit Theory.</span>
             </h2>
             <p className="mt-7 max-w-2xl text-base leading-[1.85] text-[#F5DABF]/80 sm:text-lg">
-              I’m Samhita, an independent AI automation engineer based in Chennai. I design systems that take repetitive enquiry work off a team’s plate, without taking important decisions away from people.
+              Founder of Edit Theory, an independent practice focused on thoughtful automation, AI-powered workflows and purposeful web experiences.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-[1.8] text-[#F5DABF]/65">
-              That means clear workflows, business-approved information, sensible escalation and a person stepping in whenever judgement matters.
+              I’m interested in making everyday processes work better through clear workflows, practical problem-solving and thoughtful use of technology. My current focus is n8n, applied AI and web development, explored through projects I build and test myself.
             </p>
             <div className="mt-8 flex flex-wrap gap-2 text-xs text-[#F5DABF]/85">
-              {['Independent studio', 'n8n & LLM workflows', 'Human approval by design'].map((item) => (
+              {['Founder, Edit Theory', 'n8n & applied AI', 'Web development'].map((item) => (
                 <span key={item} className="border border-[#F5DABF]/25 px-3 py-2">{item}</span>
               ))}
             </div>
@@ -85,7 +85,7 @@ export default function HeroZoom() {
             </div>
             <figcaption className="mt-5">
               <span className="block font-display text-2xl font-semibold">Samhita Tavutu</span>
-              <span className="mt-1 block text-xs text-[#F5DABF]/50">Chennai, India</span>
+              <span className="mt-1 block text-xs text-[#F5DABF]/50">Founder · Edit Theory</span>
             </figcaption>
           </figure>
         </div>
