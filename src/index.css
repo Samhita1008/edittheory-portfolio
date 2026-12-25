@@ -1514,17 +1514,19 @@ html, body, #root, .et-page {
 
 /* Whole-canvas pointer parallax: the page gently leans toward the cursor. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Move every visible page layer as one connected canvas, with the atmosphere
+     travelling farther to create a clear but fluid depth response. */
   .et-page > nav,
   .et-page > section,
   .et-page > footer,
   .et-page > #about-section {
     translate: var(--pointer-shift-x, 0px) var(--pointer-shift-y, 0px);
-    transition: translate 180ms ease-out;
+    transition: none !important;
     will-change: translate;
   }
   .et-global-atmosphere {
     translate: var(--atmosphere-shift-x, 0px) var(--atmosphere-shift-y, 0px);
-    transition: translate 180ms ease-out;
+    transition: none !important;
     will-change: translate;
   }
 }
