@@ -4,7 +4,7 @@ type Tone = 'dark' | 'light';
 
 const PALETTE: Record<Tone, { line: string }> = {
   dark: { line: '245,218,191' },
-  light: { line: '108,21,30' },
+  light: { line: '15,61,58' },
 };
 
 /** Quiet architectural linework. The atmosphere comes from slow ambient light, not travelling streaks. */
