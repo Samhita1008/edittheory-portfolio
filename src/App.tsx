@@ -49,60 +49,46 @@ function ScrollBar() {
   return <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#F5DABF]" style={{ scaleX }} />;
 }
 
-/** A restrained pointer-following ring for desktop cursors. */
-function CursorOrbit() {
-  const ref = useRef<HTMLDivElement>(null);
-
+/** A gentle whole-page parallax response to desktop pointer movement. */
+function ScreenParallax() {
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const node = ref.current;
-    if (!node || !finePointer || reduceMotion) return;
+    const page = document.querySelector<HTMLElement>('.et-page');
+    if (!page || !finePointer || reduceMotion) return;
 
-    let targetX = -100;
-    let targetY = -100;
-    let currentX = targetX;
-    let currentY = targetY;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
     let frame = 0;
-    let visible = false;
 
     const move = (event: PointerEvent) => {
-      targetX = event.clientX;
-      targetY = event.clientY;
-      if (!visible) {
-        visible = true;
-        node.classList.add('cursor-orbit-visible');
-      }
+      targetX = ((event.clientX / window.innerWidth) - 0.5) * 2;
+      targetY = ((event.clientY / window.innerHeight) - 0.5) * 2;
     };
+    const reset = () => { targetX = 0; targetY = 0; };
     const animate = () => {
-      currentX += (targetX - currentX) * 0.19;
-      currentY += (targetY - currentY) * 0.19;
-      node.style.transform = `translate3d(${currentX - 17}px, ${currentY - 17}px, 0)`;
+      currentX += (targetX - currentX) * 0.075;
+      currentY += (targetY - currentY) * 0.075;
+      page.style.setProperty('--pointer-shift-x', `${(currentX * -5).toFixed(2)}px`);
+      page.style.setProperty('--pointer-shift-y', `${(currentY * -4).toFixed(2)}px`);
       frame = window.requestAnimationFrame(animate);
     };
-    const over = (event: PointerEvent) => {
-      const target = event.target as HTMLElement | null;
-      node.classList.toggle('cursor-orbit-hover', !!target?.closest('a, button, input, textarea, select, [role="button"]'));
-    };
-    const down = () => node.classList.add('cursor-orbit-pressed');
-    const up = () => node.classList.remove('cursor-orbit-pressed');
 
     window.addEventListener('pointermove', move, { passive: true });
-    window.addEventListener('pointerover', over, { passive: true });
-    window.addEventListener('pointerdown', down);
-    window.addEventListener('pointerup', up);
+    window.addEventListener('pointerleave', reset);
     frame = window.requestAnimationFrame(animate);
-
     return () => {
       window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerover', over);
-      window.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointerleave', reset);
       window.cancelAnimationFrame(frame);
+      page.style.removeProperty('--pointer-shift-x');
+      page.style.removeProperty('--pointer-shift-y');
     };
   }, []);
 
-  return <div ref={ref} className="cursor-orbit" aria-hidden="true"><span /></div>;
+  return null;
 }
 
 /** The end-of-page wordmark that slides sideways as you reach the bottom. */
@@ -314,7 +300,7 @@ export default function App() {
     <div className="et-page min-h-screen bg-[#F5DABF] font-sans text-[#6C151E]">
       <div className="et-global-atmosphere" aria-hidden="true"><LineField tone="light" density={1.15} /></div>
       <ScrollBar />
-      <CursorOrbit />
+      <ScreenParallax />
       {/* NAV */}
       <nav className="fixed inset-x-0 top-0 z-50 mix-blend-normal">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
