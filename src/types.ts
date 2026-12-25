@@ -74,7 +74,7 @@ export interface AuthState {
 }
 
 /** How far a build has actually got. Shown on every card so nothing is overstated. */
-export type BuildStatus = 'completed' | 'in-progress' | 'concept';
+export type BuildStatus = 'completed' | 'in-progress' | 'concept' | 'client-deployed';
 
 export type StageState = 'built' | 'planned';
 
