@@ -1578,3 +1578,7 @@ html, body, #root, .et-page {
 .ex-founder-portrait figcaption strong{color:#6C151E!important;font:650 20px/1.2 "Archivo Variable",sans-serif}
 .ex-founder-portrait figcaption span{color:rgba(108,21,30,.68)!important;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.ex-hero{min-height:760px!important;padding-top:130px!important}.ex-hero h1{font-size:clamp(48px,12vw,76px)!important}.ex-hero-footnote{margin-top:48px}.ex-about-founder{grid-template-columns:1fr;gap:38px}.ex-founder-portrait{max-width:260px;margin:0}.ex-founder-heading{font-size:clamp(43px,12vw,66px)!important}}
+
+/* Hero headline colour treatment */
+.ex-hero h1 { color: #C7474F !important; }
+.ex-hero h1 em { color: #D9E98A !important; }
