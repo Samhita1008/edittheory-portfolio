@@ -255,8 +255,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="et-page min-h-screen bg-[#6C151E] font-sans text-[#F5DABF]">
-      <div className="et-global-atmosphere" aria-hidden="true"><LineField tone="dark" density={1.15} /></div>
+    <div className="et-page min-h-screen bg-[#F5DABF] font-sans text-[#6C151E]">
+      <div className="et-global-atmosphere" aria-hidden="true"><LineField tone="light" density={1.15} /></div>
       <ScrollBar />
       {/* NAV */}
       <nav className="fixed inset-x-0 top-0 z-50 mix-blend-normal">
@@ -288,7 +288,6 @@ export default function App() {
       {/* DEMOS */}
       <ShowcaseSection
         id="demos-section"
-        bg="#6C151E"
         eyebrow="End-to-end systems"
         heading="Demos"
         intro="One complete automation per business type. Click a video to watch the workflow."
