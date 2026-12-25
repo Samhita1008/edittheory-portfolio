@@ -337,7 +337,7 @@ export default function App() {
         id="demos-section"
         eyebrow="End-to-end systems"
         heading="Demos"
-        intro="One complete automation per business type. Click a video to watch the workflow."
+        intro="See each workflow in action."
         entries={DEMOS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -349,7 +349,7 @@ export default function App() {
         bg="#6C151E"
         eyebrow="Larger builds"
         heading="Projects"
-        intro="Larger systems, tested on sample data. Click a video to watch the workflow."
+        intro="A closer look at the systems behind the work."
         entries={BUILDS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -360,9 +360,9 @@ export default function App() {
                 <p className="flex flex-wrap items-center gap-2 text-sm">
                   <Github className="h-4 w-4" aria-hidden="true" /> Repository: Samhita1008 / edit-theory-agents. 9 Systems &amp; Post-Mortems
                 </p>
-                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Workflow Architecture &amp; Build Notes</h3>
+                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">How it works</h3>
                 <p className="text-sm leading-relaxed sm:text-base">
-                  Explore the workflow structures, architecture decisions and practical build notes behind the automation systems. Each breakdown shows how the pieces connect and where human review belongs.
+                  A look inside the systems: how each step connects, what the automation handles and where your team stays in control.
                 </p>
               </div>
               <a
@@ -394,7 +394,7 @@ export default function App() {
               <li>✓ Appointment or consultation booking flow</li>
               <li>✓ Team handover and testing before launch</li>
             </ul>
-            <a href="#contact-section" className="mt-7 inline-flex rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-bold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a pilot</a>
+            <a href="#contact-section" className="mt-7 inline-flex rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-bold text-[#F5DABF] transition hover:bg-[#8c2a35]">Plan a pilot</a>
           </div>
         </div>
       </section>
