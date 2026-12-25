@@ -145,20 +145,18 @@ const FAQS = [
 ];
 
 
-function Pipeline({ progress }: { progress: MotionValue<number> }) {
+function Pipeline() {
   const n = PROCESS_STEPS.length;
-  const drawn = useTransform(progress, (v) => clampUnit(v));
   return (
     <svg viewBox="0 0 120 420" className="h-[66vh] w-auto" role="img" aria-label="Pipeline with four stages, filling in as you scroll">
       <line x1="60" y1="30" x2="60" y2="390" stroke="#0F3D3A" strokeOpacity="0.28" strokeWidth="2" />
       {PROCESS_STEPS.map((s, i) => (
-        <PipeStop key={s.stepNumber} y={30 + (360 / (n - 1)) * i} i={i} n={n} progress={progress} label={String(s.stepNumber)} />
+        <PipeStop key={s.stepNumber} y={30 + (360 / (n - 1)) * i} label={String(s.stepNumber)} />
       ))}
     </svg>
   );
 }
-function PipeStop({ y, i, n, progress, label }: { y: number; i: number; n: number; progress: MotionValue<number>; label: string }) {
-  const on = useTransform(progress, (v) => (v >= i / n - 0.001 ? 1 : 0));
+function PipeStop({ y, label }: { y: number; label: string }) {
   return (
     <g>
       <circle cx="60" cy={y} r="17" fill="#F5DABF" stroke="#0F3D3A" strokeWidth="2" />
