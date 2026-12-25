@@ -8,7 +8,6 @@ export default function HeroZoom() {
     <section className="hero-intro ex-hero relative">
       <div className="ex-hero-wrap">
         <div className="ex-hero-copy">
-          <p className="ex-kicker">EDIT THEORY / ENQUIRY SYSTEMS</p>
           <h1>Enquiries in.<br/><em>Follow-through, handled.</em></h1>
           <p className="ex-hero-desc">I build systems that capture enquiries, reply fast and move the right conversations towards a booking. Your team stays in control.</p>
           <div className="ex-hero-links">
