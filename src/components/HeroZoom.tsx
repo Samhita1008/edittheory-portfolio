@@ -25,9 +25,9 @@ export default function HeroZoom() {
         <div className="about-copy ex-founder-copy">
           <p className="ex-kicker">THE FOUNDER</p>
           <h2 id="about-founder-heading" className="ex-founder-heading">I’m Samhita.<br/><em>I build Edit Theory.</em></h2>
-          <p className="ex-founder-lead">Founder of Edit Theory, an independent practice focused on thoughtful automation, AI-powered workflows and purposeful web experiences.</p>
-          <p className="ex-founder-body">My work brings together technology and the way people actually get things done. I’m particularly interested in the moments where a good system makes a real difference: an enquiry that gets a timely response, a follow-up that doesn’t get lost, or a process that feels simpler for everyone involved.</p>
-          <p className="ex-founder-body">I take each build from the idea and workflow through to the tools, logic and experience behind it. My current focus is on n8n, applied AI and web development, with an emphasis on making every part useful, considered and easy to work with.</p>
+          <p className="ex-founder-lead">Founder of Edit Theory, an independent practice building enquiry, follow-up and booking systems for service businesses.</p>
+          <p className="ex-founder-body">I design the workflow around how a business already works, then build and test the automation behind it. The goal is practical: respond sooner, keep follow-ups consistent and make booking easier without adding another complicated tool for the team.</p>
+          <p className="ex-founder-body">Automation does not make the decisions that matter on its own. I build in clear handover points so a person can review uncertain requests, take over a conversation or pause the workflow when needed.</p>
           <p className="ex-founder-body">Edit Theory is being built independently, with a clear point of view: technology should make the work better, not make it more complicated.</p>
         </div>
         <figure className="about-portrait ex-founder-portrait">
