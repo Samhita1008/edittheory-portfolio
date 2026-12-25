@@ -49,6 +49,62 @@ function ScrollBar() {
   return <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#F5DABF]" style={{ scaleX }} />;
 }
 
+/** A restrained pointer-following ring for desktop cursors. */
+function CursorOrbit() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const node = ref.current;
+    if (!node || !finePointer || reduceMotion) return;
+
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = targetX;
+    let currentY = targetY;
+    let frame = 0;
+    let visible = false;
+
+    const move = (event: PointerEvent) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        visible = true;
+        node.classList.add('cursor-orbit-visible');
+      }
+    };
+    const animate = () => {
+      currentX += (targetX - currentX) * 0.19;
+      currentY += (targetY - currentY) * 0.19;
+      node.style.transform = `translate3d(${currentX - 17}px, ${currentY - 17}px, 0)`;
+      frame = window.requestAnimationFrame(animate);
+    };
+    const over = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      node.classList.toggle('cursor-orbit-hover', !!target?.closest('a, button, input, textarea, select, [role="button"]'));
+    };
+    const down = () => node.classList.add('cursor-orbit-pressed');
+    const up = () => node.classList.remove('cursor-orbit-pressed');
+
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerover', over, { passive: true });
+    window.addEventListener('pointerdown', down);
+    window.addEventListener('pointerup', up);
+    frame = window.requestAnimationFrame(animate);
+
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerover', over);
+      window.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointerup', up);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return <div ref={ref} className="cursor-orbit" aria-hidden="true"><span /></div>;
+}
+
 /** The end-of-page wordmark that slides sideways as you reach the bottom. */
 function GiantName() {
   const ref = useRef<HTMLDivElement>(null);
@@ -258,6 +314,7 @@ export default function App() {
     <div className="et-page min-h-screen bg-[#F5DABF] font-sans text-[#6C151E]">
       <div className="et-global-atmosphere" aria-hidden="true"><LineField tone="light" density={1.15} /></div>
       <ScrollBar />
+      <CursorOrbit />
       {/* NAV */}
       <nav className="fixed inset-x-0 top-0 z-50 mix-blend-normal">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
