@@ -1496,3 +1496,62 @@ html, body, #root, .et-page {
 #about-section .about-intro .about-portrait > div {
   border-color: rgba(108,21,30,.28) !important;
 }
+
+
+/* Remove the decorative corner glow orbs while retaining the fine linework. */
+.et-global-atmosphere::before,
+.et-global-atmosphere::after,
+.linefield-atmosphere::before,
+.linefield-atmosphere::after,
+.linefield-glow {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Subtle burgundy cursor ring that glides behind the real pointer. */
+.cursor-orbit {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(108, 21, 30, .72);
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity .22s ease, width .22s ease, height .22s ease, border-color .22s ease, background-color .22s ease;
+  will-change: transform;
+}
+.cursor-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: inherit;
+  background: #6C151E;
+  opacity: .72;
+}
+.cursor-orbit > span {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(108, 21, 30, .12);
+  border-radius: inherit;
+}
+.cursor-orbit.cursor-orbit-visible { opacity: 1; }
+.cursor-orbit.cursor-orbit-hover {
+  width: 46px;
+  height: 46px;
+  border-color: rgba(108, 21, 30, .9);
+  background: rgba(108, 21, 30, .045);
+}
+.cursor-orbit.cursor-orbit-pressed {
+  width: 27px;
+  height: 27px;
+  background: rgba(108, 21, 30, .12);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-orbit { display: none !important; }
+}
