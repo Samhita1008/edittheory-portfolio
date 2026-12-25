@@ -1538,3 +1538,8 @@ html, body, #root, .et-page {
     translate: none !important;
   }
 }
+
+/* Keep the About headline accent in Edit Theory green. */
+#about-section .about-intro .about-heading .about-heading-accent {
+  color: #0F3D3A !important;
+}
