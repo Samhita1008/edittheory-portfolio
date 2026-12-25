@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { RefObject, useState } from 'react';
+
+export const STAGE_STOPS = { about: 0 };
+export function scrollToStage(ref: RefObject<HTMLElement | null>, _progress: number) { ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, ShieldCheck, Zap } from 'lucide-react';
 const stages = [
   { title: 'A new enquiry arrives', copy: 'A customer messages while your team is busy.', icon: MessageCircle },
