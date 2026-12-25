@@ -1478,3 +1478,21 @@ html, body, #root, .et-page {
   background: rgba(108,21,30,.07) !important;
   color: #6C151E !important;
 }
+
+
+/* Final contrast correction for the About copy on the shared cream canvas. */
+#about-section .about-intro .about-copy p,
+#about-section .about-intro .about-copy > div,
+#about-section .about-intro .about-copy > div span,
+#about-section .about-intro .about-portrait figcaption,
+#about-section .about-intro .about-portrait figcaption span {
+  color: #6C151E !important;
+  opacity: 1 !important;
+}
+#about-section .about-intro .about-copy > div span {
+  border-color: rgba(108,21,30,.28) !important;
+  background: rgba(108,21,30,.035) !important;
+}
+#about-section .about-intro .about-portrait > div {
+  border-color: rgba(108,21,30,.28) !important;
+}
