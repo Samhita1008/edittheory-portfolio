@@ -230,6 +230,7 @@ const externalVideoFiles: Record<string, string> = {
   'demo-study-abroad': 'https://edit-theory-video.hatchable.site/videos/study-abroad-webinar.mp4',
   'demo-real-estate': 'https://edit-theory-video.hatchable.site/videos/real-estate-lead-to-site-visit.mp4',
   'demo-clinic': 'https://edit-theory-video.hatchable.site/videos/carefirst-demo-30s.mp4',
+  'demo-b2b-quotation': 'https://edit-theory-video.hatchable.site/videos/b2b-enquiry-to-quotation.mp4',
   'project-enquiry-assistant': 'https://edit-theory-video.hatchable.site/videos/enquiry-assistant.mp4',
   'project-rwa': 'https://edit-theory-video.hatchable.site/videos/rwa-complaint-vendor-coordination.mp4',
   'project-concierge': 'https://edit-theory-video.hatchable.site/videos/edit-theory-concierge.mp4',
