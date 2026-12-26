@@ -126,14 +126,14 @@ function BuildSection() {
   return (
     <section id="build-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
       <div className="relative mx-auto max-w-6xl">
-        <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>From enquiry to appointment.</RevealLine></h2>
+        <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>What I do.</RevealLine></h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F5DABF]/80">
-          One system. Your team stays in control.
+          Workflows built around how a business already works.
         </p>
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {[
-            { h: 'What I Build', p: 'The whole follow-through.', items: BUILD_ITEMS },
-            { h: 'Who I Help', p: 'Appointment-based businesses.', items: HELP_ITEMS },
+            { h: 'What I Build', p: 'Core workflows.', items: BUILD_ITEMS },
+            { h: 'Industries', p: 'Where these fit.', items: HELP_ITEMS },
           ].map((col, ci) => (
             <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
             <div>
@@ -152,7 +152,7 @@ function BuildSection() {
           <Rise i={2} className="border-t-2 border-[#F5DABF] pt-5">
           <div>
             <h3 className="font-display text-2xl font-bold">Other Work</h3>
-            <p className="mt-2 text-sm font-medium leading-relaxed">Beyond bookings.</p>
+            <p className="mt-2 text-sm font-medium leading-relaxed">Related builds.</p>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#F5DABF]/85">
               <li><strong className="font-semibold">Lead research &amp; scraping:</strong> find and qualify prospects.</li>
               <li><strong className="font-semibold">Content repurposing:</strong> one video, many posts.</li>
@@ -160,7 +160,7 @@ function BuildSection() {
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#contact-section" className="rounded-sm bg-[#F5DABF] px-5 py-2.5 text-sm font-semibold text-[#0F3D3A] transition hover:bg-[#8c2a35]">
-                Ask About Other Work
+                Get in touch
               </a>
             </div>
           </div>
@@ -346,7 +346,7 @@ export default function App() {
         id="demos-section"
         eyebrow="By business type"
         heading="Demos"
-        intro="Watch it work."
+        intro="Workflow walkthroughs."
         entries={DEMOS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -357,7 +357,7 @@ export default function App() {
         id="projects-section"
         eyebrow="Larger builds"
         heading="Projects"
-        intro="The bigger systems."
+        intro="Independent builds."
         entries={BUILDS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -388,14 +388,14 @@ export default function App() {
       {/* PRICING */}
       <section id="pricing-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#6C151E] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
-          <p className="text-base text-[#8c2a35]">START SMALL. BUILD RIGHT.</p>
-          <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>One workflow. A clear result.</RevealLine></h2>
+          <p className="text-base text-[#8c2a35]">WORKING TOGETHER</p>
+          <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>How a pilot works.</RevealLine></h2>
           <p className="mt-4 max-w-2xl text-base text-[#6C151E]/75">
-            One enquiry flow, built and tested. Price agreed upfront.
+            One workflow, built and tested on sample data. Scope and cost are agreed first.
           </p>
           <div className="pilot-summary-card mt-10 max-w-xl rounded-sm border border-[#6C151E]/20 p-7">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#8c2a35]">Enquiry-to-booking pilot</p>
-            <h3 className="mt-2 font-display text-2xl font-bold">What you get</h3>
+            <h3 className="mt-2 font-display text-2xl font-bold">Typical scope</h3>
             <ul className="mt-5 space-y-3 border-t border-[#6C151E]/15 pt-5 text-sm leading-relaxed">
               <li>✓ Instant first replies</li>
               <li>✓ Automatic follow-ups</li>
@@ -403,7 +403,7 @@ export default function App() {
               <li>✓ Appointment booking</li>
               <li>✓ Tested, then handed to your team</li>
             </ul>
-            <a href="#contact-section" className="mt-7 inline-flex rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-bold text-[#F5DABF] transition hover:bg-[#8c2a35]">Plan a pilot</a>
+            <a href="#contact-section" className="mt-7 inline-flex rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-bold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a project</a>
           </div>
         </div>
       </section>
@@ -412,9 +412,9 @@ export default function App() {
       <section id="faq-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-3xl">
           <p className="text-base text-[#F5DABF]">THE DETAILS</p>
-          <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Straight answers.</RevealLine></h2>
+          <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Common questions.</RevealLine></h2>
           <p className="mt-4 text-base text-[#F5DABF]/75">
-            Before we start.
+            About working together.
           </p>
 
           <div className="mt-10 divide-y divide-[#F5DABF]/20 border-y border-[#F5DABF]/20">
@@ -455,13 +455,13 @@ export default function App() {
 
           <div className="faq-booking-cta mt-10 flex flex-col items-start justify-between gap-4 rounded-sm bg-[#8c2a35] p-6 sm:flex-row sm:items-center">
             <div>
-              <h3 className="font-display text-lg font-bold">Ready to stop losing leads?</h3>
+              <h3 className="font-display text-lg font-bold">Have a project in mind?</h3>
               <p className="mt-1 text-sm text-[#F5DABF]/80">
-                Show me where they slip.
+                I would be glad to hear about it.
               </p>
             </div>
             <a href="#contact-section" className="shrink-0 rounded-sm bg-[#F5DABF] px-6 py-3 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
-              Get a quote
+              Get in touch
             </a>
           </div>
         </div>
@@ -471,9 +471,9 @@ export default function App() {
       <section id="contact-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
           <p className="text-base">GET IN TOUCH</p>
-          <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>Where do leads slip?</RevealLine></h2>
+          <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>Say hello.</RevealLine></h2>
           <p className="mt-5 max-w-xl text-lg">
-            Tell me in two lines. I'll tell you if automation can fix it.
+            For projects, questions or collaboration.
           </p>
 
           <div className="mt-12 grid gap-8 md:grid-cols-12">
@@ -534,13 +534,13 @@ export default function App() {
                     </label>
                   </div>
                   <label className="block text-sm font-medium">
-                    What goes wrong today?
+                    Message
                     <textarea
                       required
                       rows={4}
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
-                      placeholder="e.g. We miss enquiries after hours..."
+                      placeholder="Tell me about your project"
                       className="mt-1 w-full resize-none rounded-sm border border-[#F5DABF]/25 bg-white px-3 py-2.5 text-sm"
                     />
                   </label>
