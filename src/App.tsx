@@ -114,7 +114,7 @@ const BUILD_ITEMS = [
   ['Enquiry handling:', 'Every new lead gets a fast first reply.'],
   ['Automatic follow-up:', 'Quiet leads get a polite nudge.'],
   ['Appointment booking:', 'Times offered, bookings logged.'],
-  ['AI voice call-back (pilot):', 'New enquiries get a call back.'],
+  ['AI voice call-back (pilot):', 'Calls new enquiries, talks in a natural, human-like voice and books the visit.'],
 ];
 const HELP_ITEMS = [
   ['Clinics:', 'Appointments, reminders, reschedules.'],
@@ -175,11 +175,11 @@ function BuildSection() {
 const FAQS = [
   {
     question: 'What does it handle?',
-    answer: 'First replies, follow-ups and bookings, using information you approve. Your team can step in anytime.',
+    answer: 'First replies, follow-ups, bookings and, in pilot, AI voice calls, using information you approve. Your team can step in anytime.',
   },
   {
     question: 'Can it call my enquiries?',
-    answer: 'Yes, as an add-on in pilot. It calls people who have enquired. Calling charges are paid to the provider, and live calls start only after telecom requirements are completed.',
+    answer: 'Yes, as an add-on in pilot. It calls people who have enquired, talks in a natural, human-like voice and books the visit. It says it is an AI if asked. Calling charges are paid to the provider, and live calls start only after telecom requirements are completed.',
   },
   {
     question: 'Does it work with WhatsApp?',
@@ -399,7 +399,7 @@ export default function App() {
             <ul className="mt-5 space-y-3 border-t border-[#6C151E]/15 pt-5 text-sm leading-relaxed">
               <li>✓ Instant first replies</li>
               <li>✓ Automatic follow-ups</li>
-              <li>✓ AI voice call-back (optional add-on)</li>
+              <li>✓ AI voice call-back (pilot add-on): calls, talks and books</li>
               <li>✓ Appointment booking</li>
               <li>✓ Tested, then handed to your team</li>
             </ul>
