@@ -111,29 +111,29 @@ function GiantName() {
 
 
 const BUILD_ITEMS = [
-  ['Enquiry handling:', 'Capture each new enquiry and send a fast, helpful first reply.'],
-  ['Automatic follow-up:', 'Keep conversations moving when a lead has not replied yet.'],
-  ['Appointment booking:', 'Offer available times, confirm bookings and log each lead for your team.'],
-  ['AI voice call-back (pilot):', 'Call new enquiries, answer from approved facts and note the visit for your team.'],
+  ['Enquiry handling:', 'Every new lead gets a fast first reply.'],
+  ['Automatic follow-up:', 'Quiet leads get a polite nudge.'],
+  ['Appointment booking:', 'Times offered, bookings logged.'],
+  ['AI voice call-back (pilot):', 'New enquiries get a call back.'],
 ];
 const HELP_ITEMS = [
-  ['Clinics:', 'Handle appointment enquiries, reminders and rescheduling requests.'],
-  ['Salons:', 'Turn service and availability questions into confirmed appointments.'],
-  ['Coaching centres:', 'Respond to course enquiries, collect lead details and book counselling calls.'],
+  ['Clinics:', 'Appointments, reminders, reschedules.'],
+  ['Salons:', 'Service questions become bookings.'],
+  ['Coaching centres:', 'Course enquiries become counselling calls.'],
 ];
 
 function BuildSection() {
   return (
     <section id="build-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
       <div className="relative mx-auto max-w-6xl">
-        <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>Turn enquiries into appointments.</RevealLine></h2>
+        <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>From enquiry to appointment.</RevealLine></h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F5DABF]/80">
-          One connected system for replies, follow-ups and bookings. Your team stays in control.
+          One system. Your team stays in control.
         </p>
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {[
-            { h: 'What I Build', p: 'From first reply to follow-up and booking.', items: BUILD_ITEMS },
-            { h: 'Who I Help', p: 'For businesses built on appointments.', items: HELP_ITEMS },
+            { h: 'What I Build', p: 'The whole follow-through.', items: BUILD_ITEMS },
+            { h: 'Who I Help', p: 'Appointment-based businesses.', items: HELP_ITEMS },
           ].map((col, ci) => (
             <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
             <div>
@@ -152,11 +152,11 @@ function BuildSection() {
           <Rise i={2} className="border-t-2 border-[#F5DABF] pt-5">
           <div>
             <h3 className="font-display text-2xl font-bold">Other Work</h3>
-            <p className="mt-2 text-sm font-medium leading-relaxed">Other ways I can help.</p>
+            <p className="mt-2 text-sm font-medium leading-relaxed">Beyond bookings.</p>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#F5DABF]/85">
-              <li><strong className="font-semibold">Lead research &amp; scraping:</strong> structured prospect discovery and qualification.</li>
-              <li><strong className="font-semibold">Content repurposing:</strong> turning long-form video or podcasts into channel-ready assets.</li>
-              <li><strong className="font-semibold">D2C workflow support:</strong> custom internal automations for lean teams.</li>
+              <li><strong className="font-semibold">Lead research &amp; scraping:</strong> find and qualify prospects.</li>
+              <li><strong className="font-semibold">Content repurposing:</strong> one video, many posts.</li>
+              <li><strong className="font-semibold">D2C workflow support:</strong> automations for lean teams.</li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#contact-section" className="rounded-sm bg-[#F5DABF] px-5 py-2.5 text-sm font-semibold text-[#0F3D3A] transition hover:bg-[#8c2a35]">
@@ -174,36 +174,28 @@ function BuildSection() {
 
 const FAQS = [
   {
-    question: 'What does the enquiry assistant handle?',
-    answer: 'It captures new enquiries, replies using information your business has approved, collects lead details, follows up when a customer goes quiet and can book a call or appointment. Your team can step in whenever needed.',
-  },
-  {
-    question: 'Who is this system for?',
-    answer: 'It is designed for service businesses such as clinics, salons and coaching centres that receive enquiries through messaging and want to turn more of them into confirmed appointments or calls.',
+    question: 'What does it handle?',
+    answer: 'First replies, follow-ups and bookings, using information you approve. Your team can step in anytime.',
   },
   {
     question: 'Can it call my enquiries?',
-    answer: 'Yes, as an add-on in pilot. An AI voice assistant calls people who have enquired, answers from facts you approve and hands other questions to your team. Calling charges are paid to the provider, and live calls start only after telecom requirements are completed.',
+    answer: 'Yes, as an add-on in pilot. It calls people who have enquired. Calling charges are paid to the provider, and live calls start only after telecom requirements are completed.',
   },
   {
     question: 'Does it work with WhatsApp?',
-    answer: 'WhatsApp is possible through an approved WhatsApp Business Platform provider. Account eligibility, number setup, templates and provider costs must be checked before the scope is confirmed.',
+    answer: 'Yes, through an approved WhatsApp Business provider. Eligibility, number setup, templates and provider costs are checked first.',
   },
   {
     question: 'How does a pilot work?',
-    answer: 'We map one enquiry flow, agree on the approved information and handover rules, then build and test it with sample data before launch. The first step is a short discussion of your current process; after that I share the scope, dependencies, timeline and cost for approval.',
+    answer: 'We map one enquiry flow, build it, test it on sample data, then launch. You approve scope and cost first.',
   },
   {
-    question: 'Who owns the system and platform accounts?',
-    answer: 'The preferred setup is to use accounts owned by your business. Any third-party subscriptions, API usage or messaging-provider charges are separate operating costs and are agreed before work begins.',
+    question: 'Who owns the accounts and data?',
+    answer: 'You do, wherever possible. Only the data the workflow needs is collected. Third-party charges are agreed upfront.',
   },
   {
-    question: 'What happens when the automation is unsure or something fails?',
-    answer: 'Uncertain or out-of-scope requests should be handed to your team rather than guessed. Before launch, we test the agreed failure and handover paths. Monitoring, incident response and ongoing changes are scoped separately.',
-  },
-  {
-    question: 'Where is enquiry data stored?',
-    answer: 'The storage location and fields are agreed before the build. The system should collect only the information needed for the workflow, use business-controlled accounts where possible and define who can access the records.',
+    question: 'What if the AI is unsure?',
+    answer: 'It hands the conversation to your team instead of guessing.',
   },
 ];
 
@@ -352,9 +344,9 @@ export default function App() {
       {/* DEMOS */}
       <ShowcaseSection
         id="demos-section"
-        eyebrow="End-to-end systems"
+        eyebrow="By business type"
         heading="Demos"
-        intro="See each workflow in action."
+        intro="Watch it work."
         entries={DEMOS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -365,7 +357,7 @@ export default function App() {
         id="projects-section"
         eyebrow="Larger builds"
         heading="Projects"
-        intro="A closer look at the systems behind the work."
+        intro="The bigger systems."
         entries={BUILDS}
         onOpen={setSelectedEntry}
         onWatch={(e) => setVideoEntry(e)}
@@ -374,11 +366,11 @@ export default function App() {
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl space-y-3">
                 <p className="flex flex-wrap items-center gap-2 text-sm">
-                  <Github className="h-4 w-4" aria-hidden="true" /> Repository: Samhita1008 / edit-theory-agents. 9 Systems &amp; Post-Mortems
+                  <Github className="h-4 w-4" aria-hidden="true" /> Repository: Samhita1008 / edit-theory-agents. 9 builds with engineering notes
                 </p>
-                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">How it works</h3>
+                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Under the hood</h3>
                 <p className="text-sm leading-relaxed sm:text-base">
-                  A look inside the systems: how each step connects, what the automation handles and where your team stays in control.
+                  See how each system is built.
                 </p>
               </div>
               <a
@@ -399,17 +391,17 @@ export default function App() {
           <p className="text-base text-[#8c2a35]">START SMALL. BUILD RIGHT.</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.02] tracking-tight"><RevealLine>One workflow. A clear result.</RevealLine></h2>
           <p className="mt-4 max-w-2xl text-base text-[#6C151E]/75">
-            We map one enquiry flow, build it around your rules and test it before launch. Scope and pricing are agreed upfront.
+            One enquiry flow, built and tested. Price agreed upfront.
           </p>
           <div className="pilot-summary-card mt-10 max-w-xl rounded-sm border border-[#6C151E]/20 p-7">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#8c2a35]">Enquiry-to-booking pilot</p>
-            <h3 className="mt-2 font-display text-2xl font-bold">Built around your business.</h3>
+            <h3 className="mt-2 font-display text-2xl font-bold">What you get</h3>
             <ul className="mt-5 space-y-3 border-t border-[#6C151E]/15 pt-5 text-sm leading-relaxed">
-              <li>✓ Enquiry capture and instant first replies</li>
-              <li>✓ Follow-up sequence for unanswered enquiries</li>
-              <li>✓ Optional add-on: AI voice call-back for new enquiries</li>
-              <li>✓ Appointment or consultation booking flow</li>
-              <li>✓ Team handover and testing before launch</li>
+              <li>✓ Instant first replies</li>
+              <li>✓ Automatic follow-ups</li>
+              <li>✓ AI voice call-back (optional add-on)</li>
+              <li>✓ Appointment booking</li>
+              <li>✓ Tested, then handed to your team</li>
             </ul>
             <a href="#contact-section" className="mt-7 inline-flex rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-bold text-[#F5DABF] transition hover:bg-[#8c2a35]">Plan a pilot</a>
           </div>
@@ -422,7 +414,7 @@ export default function App() {
           <p className="text-base text-[#F5DABF]">THE DETAILS</p>
           <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-tight"><RevealLine>Straight answers.</RevealLine></h2>
           <p className="mt-4 text-base text-[#F5DABF]/75">
-            What to know before we build.
+            Before we start.
           </p>
 
           <div className="mt-10 divide-y divide-[#F5DABF]/20 border-y border-[#F5DABF]/20">
@@ -463,13 +455,13 @@ export default function App() {
 
           <div className="faq-booking-cta mt-10 flex flex-col items-start justify-between gap-4 rounded-sm bg-[#8c2a35] p-6 sm:flex-row sm:items-center">
             <div>
-              <h3 className="font-display text-lg font-bold">Ready to fix the follow-through?</h3>
+              <h3 className="font-display text-lg font-bold">Ready to stop losing leads?</h3>
               <p className="mt-1 text-sm text-[#F5DABF]/80">
-                Let's look at your current process.
+                Show me where they slip.
               </p>
             </div>
             <a href="#contact-section" className="shrink-0 rounded-sm bg-[#F5DABF] px-6 py-3 text-sm font-bold text-[#6C151E] transition hover:bg-[#fbe9d6]">
-              Get Custom Scope
+              Get a quote
             </a>
           </div>
         </div>
@@ -479,9 +471,9 @@ export default function App() {
       <section id="contact-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
         <div className="relative mx-auto max-w-6xl">
           <p className="text-base">GET IN TOUCH</p>
-          <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>What gets stuck?</RevealLine></h2>
+          <h2 className="mt-2 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-tight"><RevealLine>Where do leads slip?</RevealLine></h2>
           <p className="mt-5 max-w-xl text-lg">
-            Tell me where enquiries slow down. We can see whether automation is the right fix.
+            Tell me in two lines. I'll tell you if automation can fix it.
           </p>
 
           <div className="mt-12 grid gap-8 md:grid-cols-12">
@@ -527,7 +519,7 @@ export default function App() {
                       <input
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="e.g. Emily Weiss"
+                        placeholder="e.g. Priya Sharma"
                         className="mt-1 w-full rounded-sm border border-[#F5DABF]/25 bg-white px-3 py-2.5 text-sm"
                       />
                     </label>
@@ -536,19 +528,19 @@ export default function App() {
                       <input
                         value={contactFormBrand}
                         onChange={(e) => setContactFormBrand(e.target.value)}
-                        placeholder="e.g. Glossier D2C"
+                        placeholder="e.g. Smile Dental Clinic"
                         className="mt-1 w-full rounded-sm border border-[#F5DABF]/25 bg-white px-3 py-2.5 text-sm"
                       />
                     </label>
                   </div>
                   <label className="block text-sm font-medium">
-                    Where do enquiries currently get stuck?
+                    What goes wrong today?
                     <textarea
                       required
                       rows={4}
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
-                      placeholder="e.g. We miss enquiries after business hours, or follow-ups and appointment bookings are manual..."
+                      placeholder="e.g. We miss enquiries after hours..."
                       className="mt-1 w-full resize-none rounded-sm border border-[#F5DABF]/25 bg-white px-3 py-2.5 text-sm"
                     />
                   </label>
