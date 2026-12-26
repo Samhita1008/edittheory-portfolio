@@ -1,16 +1,4 @@
-<div align="center">
-
-<img src="./assets/banner.svg" alt="Edit Theory portfolio" width="100%" />
-
-<br/>
-
-[![Live site](https://img.shields.io/badge/live-edittheory--portfolio.vercel.app-6C151E?style=for-the-badge&labelColor=6C151E)](https://edittheory-portfolio.vercel.app/)
-![React](https://img.shields.io/badge/React%2019-6C151E?style=for-the-badge&labelColor=6C151E&logo=react&logoColor=F5DABF)
-![TypeScript](https://img.shields.io/badge/TypeScript-6C151E?style=for-the-badge&labelColor=6C151E&logo=typescript&logoColor=F5DABF)
-![Vite](https://img.shields.io/badge/Vite-6C151E?style=for-the-badge&labelColor=6C151E&logo=vite&logoColor=F5DABF)
-![Tailwind](https://img.shields.io/badge/Tailwind%204-6C151E?style=for-the-badge&labelColor=6C151E&logo=tailwindcss&logoColor=F5DABF)
-
-</div>
+# Edit Theory Portfolio
 
 Source for [edittheory-portfolio.vercel.app](https://edittheory-portfolio.vercel.app/), the case-study site for **Edit Theory**, an AI automation practice for service businesses.
 
@@ -47,11 +35,3 @@ npm run dev
 - [edit-theory-agents](https://github.com/Samhita1008/edit-theory-agents): the automation agents this site documents
 - [edit-theory-concierge](https://github.com/Samhita1008/edit-theory-concierge): the flagship full-stack product
 - [websites-portfolio](https://github.com/Samhita1008/websites-portfolio): concept sites for local brands
-
----
-
-<div align="center">
-
-Built by **Samhita** · [samhitatavutu@gmail.com](mailto:samhitatavutu@gmail.com) · [LinkedIn](https://linkedin.com/in/samhita-tavutu-b17b2a37b/)
-
-</div>
