@@ -25,7 +25,7 @@ export default function HeroZoom() {
         <div className="about-copy ex-founder-copy">
           <p className="ex-kicker">ABOUT</p>
           <h2 id="about-founder-heading" className="ex-founder-heading">I’m Samhita.<br/><em>I build Edit Theory.</em></h2>
-          <p className="ex-founder-lead">I design thoughtful automations for healthcare, wellness, education and real estate businesses, so each enquiry gets a timely reply and a clear next step. I am also piloting AI voice call-back, which calls, talks and books in a natural, human-like voice.</p>
+          <p className="ex-founder-lead">I design thoughtful automations for healthcare, wellness, education and real estate businesses, which include enquiry replies, follow-ups, AI voice calling, answering and call-backs (pilot), calendar booking and many other options.</p>
           <p className="ex-founder-body">If your business has different requirements, I would be glad to understand them and build around them.</p>
         </div>
         <figure className="about-portrait ex-founder-portrait">
