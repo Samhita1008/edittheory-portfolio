@@ -1591,3 +1591,8 @@ html, body, #root, .et-page {
   padding: 16px 22px !important;
 }
 .ex-hero-links a:first-child svg { color: #F5DABF !important; }
+
+/* Hero copy must stay readable on the cream canvas */
+.ex-hero .ex-hero-desc { color: #6C151E !important; }
+.ex-hero .ex-hero-links a:last-child { color: #6C151E !important; border-bottom-color: rgba(108,21,30,.4); }
+.ex-hero .ex-hero-footnote, .ex-hero .ex-hero-footnote * { color: #0F3D3A !important; }
