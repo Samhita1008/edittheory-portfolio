@@ -8,7 +8,7 @@ export default function HeroZoom() {
     <section className="hero-intro ex-hero relative">
       <div className="ex-hero-wrap">
         <div className="ex-hero-copy">
-          <h1>AI automation<br/><em>for service businesses.</em></h1>
+          <h1>From first enquiry<br/><em>to booked appointment.</em></h1>
           <p className="ex-hero-desc">Enquiry handling, follow-ups, bookings and AI voice call-back (pilot).</p>
           <div className="ex-hero-links">
             <a href="#projects-section">View work <ArrowRight size={17}/></a>
