@@ -9,6 +9,7 @@ import { VideoModal } from './components/VideoPlayer';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import LineField from './components/LineField';
+import ScrollDeck from './components/ScrollDeck';
 import TrustSection from './components/TrustSection';
 import HeroZoom, { STAGE_STOPS, scrollToStage } from './components/HeroZoom';
 
@@ -22,7 +23,7 @@ function RevealLine({ children }: { children: React.ReactNode }) {
   const seen = useInView(ref, { once: true, margin: '0px 0px -12% 0px' });
   return (
     <span ref={ref} className="block overflow-hidden pb-[0.14em]">
-      <motion.span className="block" initial={{ y: '108%' }} animate={{ y: seen ? 0 : '108%' }} transition={{ duration: 0.95, ease: EASE }}>
+      <motion.span className="et-rise-line block" initial={{ y: '108%' }} animate={{ y: seen ? 0 : '108%' }} transition={{ duration: 0.95, ease: EASE }}>
         {children}
       </motion.span>
     </span>
@@ -33,7 +34,7 @@ function RevealLine({ children }: { children: React.ReactNode }) {
 function Rise({ children, i = 0, className = '' }: { children: React.ReactNode; i?: number; className?: string }) {
   return (
     <motion.div
-      className={className}
+      className={`et-rise ${className}`}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
@@ -314,6 +315,7 @@ export default function App() {
     <div className="et-page min-h-screen bg-[#F5DABF] font-sans text-[#6C151E]">
       <div className="et-global-atmosphere" aria-hidden="true"><LineField tone="light" density={1.15} /></div>
       <ScrollBar />
+      <ScrollDeck />
       <ScreenParallax />
       {/* NAV */}
       <nav className="fixed inset-x-0 top-0 z-50 mix-blend-normal">
