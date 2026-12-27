@@ -125,10 +125,10 @@ const HELP_ITEMS = [
 
 function BuildSection() {
   return (
-    <section id="build-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 text-[#F5DABF] sm:px-8 backdrop-blur-md">
+    <section id="build-section" className="relative overflow-hidden bg-[#F5DABF] px-4 py-24 text-[#6C151E] sm:px-8">
       <div className="relative mx-auto max-w-6xl">
         <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-tight"><RevealLine>What I do.</RevealLine></h2>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F5DABF]/80">
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-[#6C151E]/80">
           Workflows built around how a business already works.
         </p>
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
@@ -136,10 +136,10 @@ function BuildSection() {
             { h: 'What I Build', p: 'Core workflows.', items: BUILD_ITEMS },
             { h: 'Industry Applications', p: 'Operational workflows shaped around each sector.', items: HELP_ITEMS },
           ].map((col, ci) => (
-            <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
+            <Rise key={col.h} i={ci} className="border-t-2 border-[#6C151E] pt-5">
             <div>
               <h3 className="font-display text-2xl font-bold">{col.h}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#F5DABF]/75">{col.p}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#6C151E]/75">{col.p}</p>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed">
                 {col.items.map(([a, b]) => (
                   <li key={a}>
@@ -154,13 +154,13 @@ function BuildSection() {
           <div>
             <h3 className="font-display text-2xl font-bold">Additional Solutions</h3>
             <p className="mt-2 text-sm font-medium leading-relaxed">Specialised systems for focused business needs.</p>
-            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#F5DABF]/85">
+            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#6C151E]/85">
               <li><strong className="font-semibold">Prospect Intelligence:</strong> structured lead research, discovery and qualification.</li>
               <li><strong className="font-semibold">Content Distribution Workflows:</strong> adapt long-form content into platform-ready assets.</li>
               <li><strong className="font-semibold">D2C Operations:</strong> practical automations for customer-facing workflows and lean teams.</li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#contact-section" className="rounded-sm bg-[#F5DABF] px-5 py-2.5 text-sm font-semibold text-[#0F3D3A] transition hover:bg-[#8c2a35]">
+              <a href="#contact-section" className="rounded-sm bg-[#6C151E] px-5 py-2.5 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">
                 Get in touch
               </a>
             </div>
