@@ -46,10 +46,10 @@ function Tile({ entry, onWatch, onOpen }: CardProps) {
           aria-label={`Play ${entry.title}`}
           className="group relative block aspect-video w-full overflow-hidden rounded-sm bg-black"
         >
-          <video src={`${url}#t=0.5`} autoPlay loop muted playsInline preload="auto" className="h-full w-full object-cover" aria-hidden="true" tabIndex={-1} />
+          <video src={`${url}#t=0.5`} autoPlay loop muted playsInline preload="auto" className="pointer-events-none h-full w-full object-cover" aria-hidden="true" tabIndex={-1} />
           <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/10">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F5DABF] text-[#6C151E]">
-              <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#F5DABF] text-[#6C151E] shadow-xl sm:h-24 sm:w-24">
+              <Play className="ml-1 h-9 w-9 fill-current sm:h-10 sm:w-10" aria-hidden="true" />
             </span>
           </span>
         </button>
