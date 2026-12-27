@@ -1620,7 +1620,7 @@ html, body, #root, .et-page {
 }
 
 /* Trust section */
-#trust-section.trust { background: #F5DABF !important; color: #6C151E !important; padding: 6rem 1.25rem; position: relative; }
+#trust-section.trust { background: transparent !important; background-color: transparent !important; color: #6C151E !important; padding: 6rem 1.25rem; position: relative; }
 #trust-section::before, #trust-section::after { display: none !important; }
 .trust-wrap { max-width: 72rem; margin: 0 auto; }
 .trust h2, .trust h3, .trust h4, .trust p, .trust strong, .trust span, .trust dt, .trust dd, .trust small { color: #6C151E !important; }
