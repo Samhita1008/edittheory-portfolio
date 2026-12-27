@@ -11,9 +11,9 @@ function AnimatedLine({ words, accent = false, startDelay = 0 }: { words: string
         <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom">
           <motion.span
             className="inline-block"
-            initial={{ y: '112%', opacity: 0 }}
+            initial={{ y: '-28%', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.78, ease: [0.2, 0.7, 0.2, 1], delay: startDelay + index * 0.105 }}
+            transition={{ duration: 0.68, ease: [0.2, 0.7, 0.2, 1], delay: startDelay + index * 0.105 }}
           >
             {word}
           </motion.span>
