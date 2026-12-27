@@ -224,7 +224,7 @@ export function VideoModal({ src, title, description, githubUrl, entryId, onClos
   }, [src, onClose]);
 
   if (!src) return null;
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -256,7 +256,8 @@ export function VideoModal({ src, title, description, githubUrl, entryId, onClos
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
