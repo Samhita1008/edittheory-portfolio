@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Maximize, Pause, Play, Square, X, Inbox, ScanText, Calculator, FileText, ShieldCheck, Send, Clock3, PackageCheck, ChartNoAxesCombined, GraduationCap, CalendarDays, MessageCircle, ClipboardList, Flame, UserRound, RefreshCw, LayoutDashboard, Globe2, Home, Languages, FileImage, CalendarCheck, BellRing, MapPin, Headset, Stethoscope, CheckCircle2, Clock, Users, Repeat2, HeartPulse } from 'lucide-react';
+import { Maximize, Pause, Play, Square, Volume2, VolumeX, X, Inbox, ScanText, Calculator, FileText, ShieldCheck, Send, Clock3, PackageCheck, ChartNoAxesCombined, GraduationCap, CalendarDays, MessageCircle, ClipboardList, Flame, UserRound, RefreshCw, LayoutDashboard, Globe2, Home, Languages, FileImage, CalendarCheck, BellRing, MapPin, Headset, Stethoscope, CheckCircle2, Clock, Users, Repeat2, HeartPulse } from 'lucide-react';
 
 const fmt = (s: number) => {
   if (!isFinite(s) || s < 0) s = 0;
@@ -22,6 +22,7 @@ export function VideoPlayer({ src, title, autoPlay = false }: PlayerProps) {
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
   const [muted, setMuted] = useState(true);
+  const [playbackRate, setPlaybackRate] = useState(1);
   const [stopped, setStopped] = useState(true);
   const [error, setError] = useState(false);
 
@@ -111,10 +112,10 @@ export function VideoPlayer({ src, title, autoPlay = false }: PlayerProps) {
       <video
         ref={vid}
         src={`${src}#t=0.1`}
-        className="aspect-video w-full bg-black object-contain"
+        className="aspect-video max-h-[72vh] w-full bg-black object-contain"
         playsInline
         preload="metadata"
-        muted={true}
+        muted={muted}
         onClick={toggle}
         onPlay={() => {
           setPlaying(true);
@@ -175,6 +176,19 @@ export function VideoPlayer({ src, title, autoPlay = false }: PlayerProps) {
             {fmt(time)} / {fmt(dur)}
           </span>
           <span className="flex-1" />
+          <button type="button" onClick={() => setMuted((m) => !m)} className={btn} aria-label={muted ? "Unmute" : "Mute"}>
+            {muted ? <VolumeX className="h-5 w-5" aria-hidden="true" /> : <Volume2 className="h-5 w-5" aria-hidden="true" />}
+          </button>
+          <label className="flex h-10 items-center gap-1 rounded-sm px-1 text-xs text-[#F5DABF]/90">
+            <span className="hidden sm:inline">Speed</span>
+            <select value={playbackRate} onChange={(e) => {
+              const rate = Number(e.target.value);
+              setPlaybackRate(rate);
+              if (vid.current) vid.current.playbackRate = rate;
+            }} aria-label="Playback speed" className="h-9 rounded-sm border border-[#F5DABF]/25 bg-[#2a070c] px-1.5 text-xs text-[#F5DABF] outline-none">
+              {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => <option key={rate} value={rate}>{rate}x</option>)}
+            </select>
+          </label>
           <button type="button" onClick={fullscreen} className={btn} aria-label="Fullscreen">
             <Maximize className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -218,7 +232,7 @@ export function VideoModal({ src, title, description, githubUrl, entryId, onClos
       className="video-modal-backdrop fixed inset-0 z-[90] flex items-center justify-center bg-[#1c0508]/95 p-3 sm:p-8"
       onClick={onClose}
     >
-      <div className="video-modal-content w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
+      <div className="video-modal-content max-h-[92vh] w-full max-w-7xl overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="video-modal-heading mb-3 flex items-center justify-between gap-4">
           <p className="min-w-0 truncate font-display text-lg font-bold text-[#F5DABF] sm:text-2xl">{title}</p>
           <button
@@ -230,8 +244,8 @@ export function VideoModal({ src, title, description, githubUrl, entryId, onClos
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,0.85fr)]">
-          <div className="video-modal-player"><VideoPlayer src={src} title={title} autoPlay /></div>
+        <div className="flex flex-col gap-5">
+          <div className="video-modal-player w-full"><VideoPlayer src={src} title={title} autoPlay /></div>
           {entryId === "demo-b2b-quotation" ? <B2BQuotationWalkthrough /> : entryId === "demo-study-abroad" ? <StudyAbroadWalkthrough /> : entryId === "demo-real-estate" ? <RealEstateWalkthrough /> : entryId === "demo-clinic" ? <ClinicWalkthrough /> : (
             <aside className="video-modal-details rounded-sm border border-[#F5DABF]/20 bg-[#4a0e15] p-5 sm:p-6">
               <p className="workflow-text-reveal workflow-text-delay-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]/55">Workflow overview</p>
@@ -239,7 +253,8 @@ export function VideoModal({ src, title, description, githubUrl, entryId, onClos
               <p className="workflow-text-reveal workflow-text-delay-3 mt-3 text-sm leading-7 text-[#F5DABF]/80">{description || "This workflow connects the steps shown in the video into one organised process."}</p>
               {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="workflow-text-reveal workflow-text-delay-4 mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[#F5DABF]/50 pb-1 text-sm font-semibold text-[#F5DABF] transition hover:border-[#F5DABF] hover:text-white">View GitHub Repository <span aria-hidden="true">↗</span></a>}
             </aside>
-          )}       </div>
+          )}
+        </div>
       </div>
     </div>
   );
