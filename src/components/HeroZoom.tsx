@@ -1,22 +1,14 @@
 export const STAGE_STOPS = { about: 0 };
 import { RefObject } from 'react';
 export function scrollToStage(ref: RefObject<HTMLElement | null>, _progress: number) { ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
-function AnimatedLine({ words, accent = false, startDelay = 0 }: { words: string[]; accent?: boolean; startDelay?: number }) {
+function StaticLine({ words, accent = false }: { words: string[]; accent?: boolean }) {
   return (
     <span className={`block ${accent ? 'text-[#0F3D3A]' : ''}`}>
       {words.map((word, index) => (
         <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: '-28%', opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.68, ease: [0.2, 0.7, 0.2, 1], delay: startDelay + index * 0.105 }}
-          >
-            {word}
-          </motion.span>
+          <span className="inline-block">{word}</span>
         </span>
       ))}
     </span>
@@ -29,8 +21,8 @@ export default function HeroZoom() {
       <div className="ex-hero-wrap">
         <div className="ex-hero-copy">
           <h1 aria-label="From first enquiry to booked appointment.">
-            <AnimatedLine words={['From', 'first', 'enquiry']} />
-            <AnimatedLine words={['to', 'booked', 'appointment.']} accent startDelay={0.32} />
+            <StaticLine words={['From', 'first', 'enquiry']} />
+            <StaticLine words={['to', 'booked', 'appointment.']} accent />
           </h1>
           <p className="ex-hero-desc">Enquiry handling, follow-ups, bookings and AI voice call-back (pilot).</p>
           <div className="ex-hero-links">
