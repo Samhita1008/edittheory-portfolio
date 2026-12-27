@@ -117,9 +117,9 @@ const BUILD_ITEMS = [
   ['AI voice call-back (pilot):', 'Calls new enquiries, talks in a natural, human-like voice and books the visit.'],
 ];
 const HELP_ITEMS = [
-  ['Clinics:', 'Appointments, reminders, reschedules.'],
-  ['Salons:', 'Service questions become bookings.'],
-  ['Coaching centres:', 'Course enquiries become counselling calls.'],
+  ['Healthcare & Clinical Practices:', 'Patient enquiries, appointment coordination, reminders and rescheduling.'],
+  ['Beauty & Personal Care:', 'Service discovery, consultation requests and appointment conversion.'],
+  ['Education & Professional Training:', 'Programme enquiries, course guidance and counselling-session bookings.'],
 ];
 
 function BuildSection() {
@@ -133,7 +133,7 @@ function BuildSection() {
         <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {[
             { h: 'What I Build', p: 'Core workflows.', items: BUILD_ITEMS },
-            { h: 'Industries', p: 'Where these fit.', items: HELP_ITEMS },
+            { h: 'Industry Applications', p: 'Operational workflows shaped around each sector.', items: HELP_ITEMS },
           ].map((col, ci) => (
             <Rise key={col.h} i={ci} className="border-t-2 border-[#F5DABF] pt-5">
             <div>
@@ -151,12 +151,12 @@ function BuildSection() {
           ))}
           <Rise i={2} className="border-t-2 border-[#F5DABF] pt-5">
           <div>
-            <h3 className="font-display text-2xl font-bold">Other Work</h3>
-            <p className="mt-2 text-sm font-medium leading-relaxed">Related builds.</p>
+            <h3 className="font-display text-2xl font-bold">Additional Solutions</h3>
+            <p className="mt-2 text-sm font-medium leading-relaxed">Specialised systems for focused business needs.</p>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#F5DABF]/85">
-              <li><strong className="font-semibold">Lead research &amp; scraping:</strong> find and qualify prospects.</li>
-              <li><strong className="font-semibold">Content repurposing:</strong> one video, many posts.</li>
-              <li><strong className="font-semibold">D2C workflow support:</strong> automations for lean teams.</li>
+              <li><strong className="font-semibold">Prospect Intelligence:</strong> structured lead research, discovery and qualification.</li>
+              <li><strong className="font-semibold">Content Distribution Workflows:</strong> adapt long-form content into platform-ready assets.</li>
+              <li><strong className="font-semibold">D2C Operations:</strong> practical automations for customer-facing workflows and lean teams.</li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#contact-section" className="rounded-sm bg-[#F5DABF] px-5 py-2.5 text-sm font-semibold text-[#0F3D3A] transition hover:bg-[#8c2a35]">
