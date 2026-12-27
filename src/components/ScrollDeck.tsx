@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { captureAsh } from './ashText';
+import { attachPaging } from './deckPaging';
 import './scroll-deck.css';
 
 /**
@@ -34,7 +35,6 @@ export default function ScrollDeck() {
     document.body.appendChild(probe);
 
     let tracks: Track[] = [];
-    let hold = 0;
     let wipe = 0;
     let frame = 0;
     let dirty = true;
@@ -59,17 +59,18 @@ export default function ScrollDeck() {
     const measure = () => {
       const previous = tracks.length ? where() : null;
       const screen = probe.offsetHeight || window.innerHeight;
-      hold = Math.round(screen * 0.18);
       wipe = Math.round(screen * 0.95);
       let at = 0;
       tracks = panels.map((el) => {
-        const inner = Math.max(0, el.offsetHeight - screen);
+        // A sliver of overflow is only padding; it should not cost an extra scroll.
+        const extra = el.offsetHeight - screen;
+        const inner = extra > 64 ? extra : 0;
         const track = { el, start: at, inner };
-        at += hold + inner + wipe;
+        at += inner + wipe;
         return track;
       });
       const last = tracks[tracks.length - 1];
-      page.style.setProperty('height', `${last.start + hold + last.inner + window.innerHeight}px`, 'important');
+      page.style.setProperty('height', `${last.start + last.inner + window.innerHeight}px`, 'important');
       if (previous) {
         const next = tracks[previous.i].start + previous.rel;
         if (Math.abs(next - window.scrollY) > 1) window.scrollTo({ top: next, behavior: 'instant' });
@@ -90,12 +91,9 @@ export default function ScrollDeck() {
       const height = window.innerHeight;
       const { i, rel } = where();
       const current = tracks[i];
-      const readEnd = hold + current.inner;
       const next = tracks[i + 1];
-      const p = next ? Math.min(1, Math.max(0, (rel - readEnd) / wipe)) : 0;
-      // The first section needs no resting space before it starts to move.
-      const lead = i === 0 ? 0 : hold / 2;
-      const offset = Math.min(current.inner, Math.max(0, rel - lead));
+      const p = next ? Math.min(1, Math.max(0, (rel - current.inner) / wipe)) : 0;
+      const offset = Math.min(current.inner, Math.max(0, rel));
       const changing = p > 0 && p < 1;
       // Non-text parts (videos, cards, photo) fade quietly around the ash.
       const leaving = Math.max(0, 1 - p / 0.45);
@@ -143,7 +141,7 @@ export default function ScrollDeck() {
       let top = 0;
       for (let node: HTMLElement | null = target; node && node !== track.el; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
       const within = top < window.innerHeight * 0.5 ? 0 : Math.min(track.inner, top - 96);
-      return track.start + (index === 0 ? within : within + hold / 2);
+      return track.start + within;
     };
 
     const goTo = (hash: string) => {
@@ -151,9 +149,12 @@ export default function ScrollDeck() {
       const top = target ? positionOf(target) : null;
       if (top === null) return false;
       // Jump directly: smooth scrolling would replay every transition on the way.
+      paging.stop();
       window.scrollTo({ top, behavior: 'instant' });
       return true;
     };
+
+    const paging = attachPaging(() => tracks);
 
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -200,6 +201,7 @@ export default function ScrollDeck() {
       document.removeEventListener('focusin', onFocus);
       probe.remove();
       clearAsh();
+      paging.destroy();
       root.classList.remove('et-deck');
       page.style.removeProperty('height');
       page.style.removeProperty('--deck-giant-x');
