@@ -1646,3 +1646,45 @@ html, body, #root, .et-page {
 @keyframes trust-in { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 800px) { .trust-cases { grid-template-columns: 1fr; } .trust-answer { padding: 1.5rem; min-height: 14rem; } .trust-data > div { grid-template-columns: 1fr; gap: .25rem; } .trust-steps { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .trust-answer { animation: none; } }
+
+ 
+/* Editorial section hand-off: each section stays in the viewport while the
+   next one rises over it, like the previous page is being quietly erased. */
+.et-page > #about-section > .hero-intro,
+.et-page > #about-section > .about-intro,
+.et-page > #build-section,
+.et-page > #demos-section,
+.et-page > #projects-section,
+.et-page > #pricing-section,
+.et-page > #trust-section,
+.et-page > #faq-section,
+.et-page > #contact-section,
+.et-page > footer {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+.et-page > #about-section > .hero-intro { z-index: 1; }
+.et-page > #about-section > .about-intro { z-index: 2; background: #F5DABF !important; }
+.et-page > #build-section { z-index: 3; background: #F5DABF !important; }
+.et-page > #demos-section { z-index: 4; background: #F5DABF !important; }
+.et-page > #projects-section { z-index: 5; background: #F5DABF !important; }
+.et-page > #pricing-section { z-index: 6; background: #F5DABF !important; }
+.et-page > #trust-section { z-index: 7; background: #F5DABF !important; }
+.et-page > #faq-section { z-index: 8; background: #F5DABF !important; }
+.et-page > #contact-section { z-index: 9; background: #F5DABF !important; }
+.et-page > footer { z-index: 10; background: #F5DABF !important; }
+@media (prefers-reduced-motion: reduce) {
+  .et-page > #about-section > .hero-intro,
+  .et-page > #about-section > .about-intro,
+  .et-page > #build-section,
+  .et-page > #demos-section,
+  .et-page > #projects-section,
+  .et-page > #pricing-section,
+  .et-page > #trust-section,
+  .et-page > #faq-section,
+  .et-page > #contact-section,
+  .et-page > footer {
+    position: static;
+  }
+}
