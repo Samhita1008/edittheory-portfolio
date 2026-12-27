@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 const CASES = [
   ['The answer is not known', 'It does not guess.', 'The customer is told a person will confirm, and your team gets the question with the chat history.'],
@@ -23,23 +23,6 @@ const STEPS = [
 
 export default function TrustSection() {
   const [open, setOpen] = useState(0);
-  const caseScrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const updateCaseFromScroll = () => {
-      const element = caseScrollRef.current;
-      if (!element) return;
-      const rect = element.getBoundingClientRect();
-      const scrollRange = element.offsetHeight - window.innerHeight;
-      if (scrollRange <= 0) return;
-      const progress = Math.min(0.999, Math.max(0, -rect.top / scrollRange));
-      const nextCase = Math.min(CASES.length - 1, Math.floor(progress * CASES.length));
-      setOpen(current => current === nextCase ? current : nextCase);
-    };
-    window.addEventListener('scroll', updateCaseFromScroll, { passive: true });
-    updateCaseFromScroll();
-    return () => window.removeEventListener('scroll', updateCaseFromScroll);
-  }, []);
 
   return (
     <section id="trust-section" className="trust">
@@ -47,19 +30,15 @@ export default function TrustSection() {
         <p className="trust-kicker">BEFORE YOU TRUST A SYSTEM</p>
         <h2 className="font-display">What happens when it matters.</h2>
 
-        <div className="trust-case-scroll" ref={caseScrollRef}>
-          <div className="trust-case-sticky">
-            <div className="trust-cases">
-              <div className="trust-tabs">
-                {CASES.map(([title], i) => (
-                  <button key={title} type="button" aria-pressed={open === i} onClick={() => setOpen(i)}>{title}</button>
-                ))}
-              </div>
-              <div className="trust-answer" key={open} aria-live="polite">
-                <strong className="font-display">{CASES[open][1]}</strong>
-                <span>{CASES[open][2]}</span>
-              </div>
-            </div>
+        <div className="trust-cases">
+          <div className="trust-tabs">
+            {CASES.map(([title], i) => (
+              <button key={title} type="button" aria-pressed={open === i} onClick={() => setOpen(i)}>{title}</button>
+            ))}
+          </div>
+          <div className="trust-answer" key={open} aria-live="polite">
+            <strong className="font-display">{CASES[open][1]}</strong>
+            <span>{CASES[open][2]}</span>
           </div>
         </div>
 
