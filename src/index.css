@@ -1646,28 +1646,3 @@ html, body, #root, .et-page {
 @keyframes trust-in { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 800px) { .trust-cases { grid-template-columns: 1fr; } .trust-answer { padding: 1.5rem; min-height: 14rem; } .trust-data > div { grid-template-columns: 1fr; gap: .25rem; } .trust-steps { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .trust-answer { animation: none; } }
-
-
-/* Scroll-led case sequence in "What happens when it matters" */
-#trust-section .trust-case-scroll {
-  height: 320vh;
-  position: relative;
-}
-#trust-section .trust-case-sticky {
-  position: sticky;
-  top: 12vh;
-  height: 76vh;
-  display: flex;
-  align-items: center;
-}
-#trust-section .trust-cases {
-  width: 100%;
-}
-@media (max-width: 800px) {
-  #trust-section .trust-case-scroll { height: 280vh; }
-  #trust-section .trust-case-sticky { top: 10vh; height: 80vh; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #trust-section .trust-case-scroll { height: auto; }
-  #trust-section .trust-case-sticky { position: static; height: auto; }
-}
