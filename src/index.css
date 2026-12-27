@@ -1596,3 +1596,16 @@ html, body, #root, .et-page {
 .ex-hero .ex-hero-desc { color: #6C151E !important; }
 .ex-hero .ex-hero-links a:last-child { color: #6C151E !important; border-bottom-color: rgba(108,21,30,.4); }
 .ex-hero .ex-hero-footnote, .ex-hero .ex-hero-footnote * { color: #0F3D3A !important; }
+
+
+/* Subtle one-time fade for the hero headline; no movement. */
+@keyframes ex-hero-headline-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ex-hero h1 {
+  animation: ex-hero-headline-fade 900ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-hero h1 { animation: none; }
+}
