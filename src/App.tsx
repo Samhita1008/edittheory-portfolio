@@ -160,7 +160,7 @@ function BuildSection() {
               <li><strong className="font-semibold">D2C Operations:</strong> practical automations for customer-facing workflows and lean teams.</li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#contact-section" className="rounded-sm bg-[#6C151E] px-5 py-2.5 text-sm font-semibold text-[#F5DABF] transition hover:bg-[#8c2a35]">
+              <a href="#contact-section" className="rounded-sm bg-[#6C151E] px-5 py-2.5 text-sm font-semibold !text-[#F5DABF] transition hover:bg-[#8c2a35]">
                 Get in touch
               </a>
             </div>
