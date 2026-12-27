@@ -9,6 +9,7 @@ import { VideoModal } from './components/VideoPlayer';
 import { ImageViewer, ViewerImage } from './components/ImageViewer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import LineField from './components/LineField';
+import TrustSection from './components/TrustSection';
 import HeroZoom, { STAGE_STOPS, scrollToStage } from './components/HeroZoom';
 
 const LOGO = '/images/Edit Theory.png';
@@ -405,20 +406,10 @@ export default function App() {
             </ul>
             <a href="#contact-section" className="mt-7 inline-flex rounded-sm bg-[#6C151E] px-6 py-3 text-sm font-bold text-[#F5DABF] transition hover:bg-[#8c2a35]">Discuss a project</a>
           </div>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {[
-              ['When something fails', 'If the assistant is unsure or a customer is upset, the conversation goes to your team. Failure cases, including a service being down, are planned and tested before launch.'],
-              ['Your data', 'Customer data stays in accounts your business controls wherever possible. We agree what is collected, where it goes and who can see it.'],
-              ['How I work with you', 'Clear updates, prompt replies and a realistic timeline, agreed before work starts.'],
-            ].map(([title, text]) => (
-              <div key={title} className="border-t-2 border-[#6C151E] pt-5">
-                <h3 className="font-display text-xl font-bold">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed">{text}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
+
+      <TrustSection />
 
       {/* FAQ */}
       <section id="faq-section" className="relative overflow-hidden bg-[#6C151E] px-4 py-24 sm:px-8 backdrop-blur-md">
