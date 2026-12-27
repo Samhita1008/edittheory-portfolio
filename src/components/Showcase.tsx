@@ -46,9 +46,18 @@ function Tile({ entry, onWatch, onOpen }: CardProps) {
           aria-label={`Play ${entry.title}`}
           className="group relative block aspect-video w-full overflow-hidden rounded-sm bg-black"
         >
-          <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(245,218,191,0.18),transparent_55%),linear-gradient(135deg,#241014,#6C151E_55%,#18090c)]" />
-          <span aria-hidden="true" className="absolute inset-x-8 bottom-6 top-6 rounded-sm border border-[#F5DABF]/15" />
-          <span className="absolute inset-0 flex items-center justify-center bg-black/10 transition group-hover:bg-black/5">
+          <video
+            src={url}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+          <span aria-hidden="true" className="absolute inset-0 bg-black/25 transition group-hover:bg-black/10" />
+          <span className="absolute inset-0 flex items-center justify-center transition">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#F5DABF] text-[#6C151E] shadow-xl sm:h-24 sm:w-24">
               <Play className="ml-1 h-9 w-9 fill-current sm:h-10 sm:w-10" aria-hidden="true" />
             </span>
