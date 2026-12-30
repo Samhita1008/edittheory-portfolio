@@ -1646,3 +1646,20 @@ html, body, #root, .et-page {
 @keyframes trust-in { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 800px) { .trust-cases { grid-template-columns: 1fr; } .trust-answer { padding: 1.5rem; min-height: 14rem; } .trust-data > div { grid-template-columns: 1fr; gap: .25rem; } .trust-steps { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .trust-answer { animation: none; } }
+
+
+/* Comfortable native page scrolling and anchor navigation. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep native wheel, trackpad and touch scrolling responsive; no scroll hijacking. */
+body {
+  overscroll-behavior-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
